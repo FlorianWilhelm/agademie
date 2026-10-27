@@ -870,6 +870,8 @@ BEH.push(...BEH2);GLOSS.push(...GLOSS2);
  ['abz','anz','Welche Farbe hat der Dienstanzug der Luftwaffe?','Blau','Dazu ein hellblaues Hemd und das blaue Schiffchen.',['Grau','Oliv','Weiß']],
  ['abz','anz','Welche Farbe hat der Dienstanzug der Marine?','Dunkelblau','Im Sommer südlich des 40. Breitengrads auch Weiß.',['Grau','Hellblau','Schwarz']],
  ['abz','anz','Welcher Anzug ist in der Regel der Tagesdienstanzug?','Der Feldanzug','In manchen Dienststellen, etwa im Verteidigungsministerium, ist es der Dienstanzug.',['Der Dienstanzug','Der Große Dienstanzug','Der Kampfanzug']],
+ ['abz','anz','Wie heißt das Tarnmuster des Feldanzugs?','Flecktarn','Fünf Farben, getragen seit 1991.',['MultiCam','Splittertarn','Woodland']],
+ ['abz','anz','Welches Tarnmuster soll Flecktarn ablösen?','Multitarn','Sechs Farben für alle Klimazonen, bisher vor allem bei Spezialkräften. Die Umrüstung soll ab 2028 beginnen.',['MultiCam','Splittertarn','Schneetarn']],
  ['abz','anz','Worin unterscheidet sich der Feldanzug von Heer, Luftwaffe und Marine?','Nur in den Abzeichen an der Schulterklappe','Das Heer trägt die Litze in Waffenfarbe, die Luftwaffe die Schwinge.',['Im Tarnmuster','In der Farbe der Feldbluse','Gar nicht']],
  ['abz','anz','Wo zeigen Marineangehörige am Dienstanzug ihren Dienstgrad?','An den Ärmeln','Kragenspiegel gibt es in der Marine nicht.',['Auf Kragenspiegeln','Nur auf der Mütze','Auf der Brusttasche']],
  ['abz','anz','Was ist an Bord der Tagesdienstanzug der Marine?','Der Bord- und Gefechtsanzug',null,['Der Feldanzug','Der Sommeranzug, weiß','Der Dienstanzug']],
@@ -1148,8 +1150,9 @@ const LESSONS=[
  {id:'anzuege',t:'Feldanzug und Dienstanzug',d:'Welcher Anzug wann getragen wird und woran man die Teilstreitkraft erkennt',b:()=>`
   <p>Im Alltag begegnen einem vor allem zwei Anzüge. Im Feldanzug sehen alle fast gleich aus. Am Dienstanzug erkennt man Heer, Luftwaffe und Marine schon von Weitem.</p>
   <h3>Feldanzug: für alle gleich</h3>
-  <p>Der Feldanzug ist in der Regel der Tagesdienstanzug: Feldmütze, Feldbluse und Feldhose im fünffarbigen Flecktarn, dazu Kampfstiefel.</p>
+  <p>Der Feldanzug ist in der Regel der Tagesdienstanzug: Feldmütze, Feldbluse und Feldhose, dazu Kampfstiefel. Das Tarnmuster heißt <em>Flecktarn</em>. Es hat fünf Farben und wird seit 1991 getragen. Für heiße, trockene Einsatzgebiete gibt es eine dreifarbige Variante.</p>
   ${suits([['feld','Feldanzug']])}
+  <p>Die Bundeswehr hat 2025 beschlossen, Flecktarn durch <em>Multitarn</em> abzulösen. Das neue Muster hat sechs Farben und soll in allen Klimazonen taugen, bisher tragen es vor allem Spezialkräfte. Die Umrüstung der Truppe soll ab 2028 beginnen, bis dahin bleibt Flecktarn das gewohnte Bild.</p>
   <p>Alle Teilstreitkräfte tragen denselben Feldanzug. Unterschiede gibt es nur an der Schulterklappe: Im Heer sitzt dort die Litze in Waffenfarbe, in der Luftwaffe die Schwinge unter dem Dienstgradabzeichen. Für Ausbildung, Übung und Einsatz gibt es zusätzlich einen eigenen Kampfanzug mit Kälte- und Nässeschutz.</p>
   <p>Fliegendes und technisches Personal der Luftwaffe trägt außerdem einen Flugdienstanzug. Auf Schiffen und Booten ist der blaue Bord- und Gefechtsanzug der Tagesdienstanzug der Marine.</p>
   <h3>Dienstanzug: drei Farben</h3>
