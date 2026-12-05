@@ -11,6 +11,7 @@ per `changes.sh` in `index.html`, die Hilfe-Seite der App zeigt sie an.
 - Neue Lektion „Vom Bedarf zur Nutzung“ über das Beschaffungsverfahren Projektbezogene Bedarfsdeckung und Nutzung (PBN) nach der AR A-1500/3: Beschaffungsvarianten, Leitprinzipien, die Phasen des Regelverfahrens, vereinfachtes Vorgehen bis 500.000 Euro, Clusterlogik, Entwicklungslösungen und Sofortinitiative für den Einsatz. Mit Lernkarten und einem eigenen Abschnitt unter Nachschlagen → Begriffe
 - Lektion „Wer braucht, wer beschafft“: nennt jetzt die PBN als Verfahren für größere Vorhaben statt des abgelösten CPM. Die Karte zum CPM gehört nun zur neuen PBN-Lektion
 - Für Suchmaschinen: Jede Lektion gibt es zusätzlich als eigene Seite unter florianwilhelm.info/agademie/grundlagen/, dazu eine Übersicht aller Lektionen und eine Sitemap. Von dort geht es mit Lernkarten und Quiz in die App. Die Startseite heißt jetzt „AGAdemie: Bundeswehr-Grundwissen für Zivilisten“ und hat eine treffendere Beschreibung
+- Quizfragen zu Rüstungsvorhaben, Sicherheitsüberprüfung und NATO-Beistand: Die Auswahlantworten nutzen nur noch Abkürzungen, die die jeweilige Lektion einführt. Die Lektion „Abkürzungen im Dienstalltag“ nennt zusätzlich Gefr und Fw als Bausteine der Dienstgradkürzel
 
 ## 0.17.1 (2026-10-27)
 
