@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wer braucht, wer beschafft · AGAdemie</title>
+<meta name="description" content="Bedarfsträger, Bedarfsdecker und die wichtigsten Stellen">
+<link rel="canonical" href="https://florianwilhelm.info/agademie/grundlagen/beschaffung/">
+<meta name="theme-color" content="#0f1c33">
+<link rel="icon" href="../../icons/favicon.ico" sizes="48x48">
+<link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<link rel="manifest" href="../../icons/site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AGAdemie">
+<meta property="og:url" content="https://florianwilhelm.info/agademie/grundlagen/beschaffung/">
+<meta property="og:title" content="Wer braucht, wer beschafft · AGAdemie">
+<meta property="og:description" content="Bedarfsträger, Bedarfsdecker und die wichtigsten Stellen">
+<meta property="og:image" content="https://florianwilhelm.info/agademie/social/banner-1200x630.png?v=2">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+<script data-goatcounter="https://agademie.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AGAdemie","item":"https://florianwilhelm.info/agademie/"},{"@type":"ListItem","position":2,"name":"Grundlagen","item":"https://florianwilhelm.info/agademie/grundlagen/"},{"@type":"ListItem","position":3,"name":"Wer braucht, wer beschafft","item":"https://florianwilhelm.info/agademie/grundlagen/beschaffung/"}]}</script>
+<style>
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:500;font-display:swap;src:url(../../fonts/barlow-condensed-500.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(../../fonts/barlow-condensed-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(../../fonts/barlow-condensed-700.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:400 600;font-display:swap;src:url(../../fonts/source-sans-3.woff2) format("woff2")}
+:root{
+  --bg:#eef2f5; --surface:#ffffff; --ink:#0f1c33; --muted:#51627a; --line:#c4cfdb;
+  --accent:#2fd6d0; --accent-ink:#0a6f6b; --warn:#f2c21b; --bad:#c2410c; --frame:#0f1c33;
+  --head:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Source Sans 3","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1a2e; --surface:#152640; --ink:#e7edf4; --muted:#9aabc2; --line:#2b4266;
+    --accent-ink:#2fd6d0; --frame:#cfe0f0; --bad:#fb8a5a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1a2e; --surface:#152640; --ink:#e7edf4; --muted:#9aabc2; --line:#2b4266;
+  --accent-ink:#2fd6d0; --frame:#cfe0f0; --bad:#fb8a5a;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent-ink)}
+.app{max-width:640px;margin:0 auto;padding:0 16px 96px;min-height:100%}
+header.top{display:flex;align-items:center;gap:14px;padding:22px 0 14px}
+header.top svg{flex:none}
+h1{font:700 clamp(24px,6.5vw,30px)/1.05 var(--head);margin:0;letter-spacing:.01em}
+header.top p{margin:4px 0 0;color:var(--muted);font-size:15px}
+h1 .ver{font:400 13px var(--body);color:var(--muted);letter-spacing:0;margin-left:4px;white-space:nowrap}
+/* AGA im Titel und die Anfangsbuchstaben der Langform in der Akzentfarbe, wie im Banner */
+.aga{color:var(--accent-ink)}
+header.top p strong{color:var(--ink);font-weight:600}
+/* Nur für Screenreader: eingefärbte Einzelbuchstaben werden sonst teils getrennt vorgelesen */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.topic{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;margin:4px 0 18px}
+.topic[hidden]{display:none}
+.topic .t{flex:1;min-width:0}
+.topic .k{display:block;font-size:13px;color:var(--muted)}
+.topic .n{display:block;font:600 21px/1.15 var(--head)}
+.topic .chev{flex:none;width:22px;height:22px;color:var(--muted)}
+.bar{height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--accent)}
+dialog{border:0;padding:0;background:var(--surface);color:var(--ink);width:min(560px,100%);max-height:85vh;border-radius:14px 14px 0 0;margin:auto auto 0;box-shadow:0 -8px 40px rgba(0,0,0,.35)}
+@media (min-width:700px){dialog{border-radius:12px;margin:auto}}
+dialog::backdrop{background:rgba(8,16,30,.55)}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 8px}
+.sheet-head h2{margin:0}
+.sheet-head button{border:0;background:none;font-size:15px;color:var(--accent-ink);font-weight:600;padding:6px}
+.tlist{list-style:none;margin:0;padding:0 8px 18px}
+.tlist button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:11px 12px}
+.tlist button[aria-current="true"]{background:var(--bg);box-shadow:inset 4px 0 0 var(--accent)}
+.tlist .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.tlist .nm{font:600 19px/1.2 var(--head)}
+.tlist .no{display:inline-block;min-width:1.6em;color:var(--muted)}
+.tlist .ct{font-size:13px;color:var(--muted);white-space:nowrap}
+.fig{display:flex;justify-content:center;margin-top:16px}
+.help h2{margin-top:24px}
+.help .back+h2{margin-top:10px}
+.help h3:not(.lg){font:600 20px/1.2 var(--head);margin:16px 0 4px}
+.help .callout{margin:14px 0}
+.help p{margin:0 0 10px}
+.changes{margin:0 0 10px;padding-left:20px;font-size:15px;color:var(--muted)}
+.changes li{margin:2px 0}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:15px;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* Karte als taktisches Zeichen: Rahmen plus Größenzeichen darüber */
+.card{background:var(--surface);border:2px solid var(--line);border-radius:10px;min-height:240px;padding:26px 22px;display:flex;flex-direction:column;justify-content:center}
+.card .deckname{font-size:14px;color:var(--muted);margin:0 0 10px}
+.q{font:600 27px/1.15 var(--head);margin:0}
+.ans{margin-top:20px;padding-top:18px;border-top:1.5px dashed var(--line)}
+.ans .a{font:700 25px/1.15 var(--head);color:var(--accent-ink);margin:0}
+.ans .full{font:600 18px/1.25 var(--head);color:var(--accent-ink);margin:4px 0 0}
+.note{color:var(--muted);font-size:15px;margin:8px 0 0}
+.ans svg{display:block;margin-top:8px;color:var(--frame)}
+.actions{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;border:0;border-radius:6px;padding:14px 12px;font:600 19px/1 var(--head);letter-spacing:.02em}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.ok{background:var(--accent);color:#06302e}
+.btn.again{background:var(--warn);color:#2b2200}
+.btn.ghost{background:transparent;border:1.5px solid var(--line)}
+.boxes{display:flex;gap:4px;margin-top:22px}
+.boxes div{flex:1;text-align:center;font-size:12px;color:var(--muted);line-height:1.2}
+.boxes b{display:block;font:600 18px/1.1 var(--head);color:var(--ink)}
+.boxes span{display:block;height:6px;border-radius:3px;background:var(--line);margin-bottom:4px}
+.boxes span.f{background:var(--accent)}
+.hint{font-size:13px;color:var(--muted);margin-top:10px}
+.opts{display:grid;gap:8px;margin-top:16px}
+.opt{text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:6px;padding:12px 14px;font-size:17px;display:flex;align-items:center;gap:12px}
+.opt.right{border-color:var(--accent);box-shadow:inset 6px 0 0 var(--accent)}
+.opt.wrong{border-color:var(--bad);box-shadow:inset 6px 0 0 var(--bad)}
+.opt:disabled{cursor:default}
+.opts.img{grid-template-columns:repeat(4,1fr)}
+.opts.img .opt{justify-content:center;padding:10px 4px}
+.insgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:12px 8px;margin-bottom:22px}
+.insgrid figure{margin:0;text-align:center;font-size:13px;line-height:1.25;min-width:0;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:anywhere} /* Trennstellen setzt trenn() */
+.insgrid svg{display:block;margin:0 auto 4px}
+h3.lg{font:600 18px/1.2 var(--head);margin:18px 0 8px;padding-bottom:4px;border-bottom:1.5px solid var(--line)}
+h4.dgg{font:600 14px/1.2 var(--head);color:var(--accent-ink);margin:0 0 8px}
+.insgrid+h4.dgg{margin-top:-8px}
+h2{font:600 22px/1.2 var(--head);margin:6px 0 10px}
+.score{font:700 64px/1 var(--head);margin:0}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:16px}
+.seg button{flex:1;border:0;background:var(--surface);padding:9px 4px;font-size:15px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.seg.sm{display:inline-flex;margin:0 0 12px}
+.seg.sm button{flex:none;padding:6px 16px;font-size:14px}
+.scroll{overflow-x:auto;border:1.5px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 16px/1.2 var(--head);background:var(--bg)}
+tr.grp td{font:600 15px/1.2 var(--head);color:var(--accent-ink);background:var(--bg);padding-top:12px}
+td.sym{color:var(--frame);width:64px}
+tr.oa td{color:var(--muted)}
+.tag{display:inline-block;font:600 11px/1 var(--body);letter-spacing:.04em;text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:2px 5px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+.small{font-size:13px;color:var(--muted)}
+.search{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:4px}
+.gloss[hidden],dl div[hidden]{display:none}
+dl{margin:0}
+dl div{padding:10px 0;border-bottom:1px solid var(--line)}
+dt{font:600 19px/1.2 var(--head)}
+dd{margin:2px 0 0;color:var(--muted)}
+.helpbtn{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--muted)}
+.helpbtn[aria-current="page"]{color:var(--ink);border-color:var(--accent)}
+.helpbtn.inst{background:var(--accent);border-color:var(--accent);color:#06302e}
+.helpbtn[hidden]{display:none}
+.tbtns{flex:none;display:flex;gap:8px}
+.lessons{list-style:none;margin:0;padding:0;counter-reset:l}
+.lessons li+li{margin-top:8px}
+.lessons button{width:100%;text-align:left;display:flex;gap:14px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px}
+.lessons .num{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 17px/1 var(--head);background:var(--bg);color:var(--muted)}
+.lessons .num.done{background:var(--accent);color:#06302e}
+.lessons .lt{display:block;font:600 20px/1.2 var(--head)}
+.lessons .ld{display:block;font-size:14px;color:var(--muted)}
+.intro{color:var(--muted);margin:0 0 16px}
+.lesson h2{font:700 30px/1.1 var(--head);margin:6px 0 14px}
+.lesson h3{font:600 20px/1.2 var(--head);margin:22px 0 4px}
+.lesson p{margin:0 0 12px}
+.help p,.lesson p,.callout{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:10 4 4;text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+.back{border:0;background:none;color:var(--accent-ink);font-weight:600;padding:4px 0;font-size:15px}
+.callout{background:var(--surface);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 14px;margin:16px 0;font-size:16px}
+.ladder{list-style:none;margin:8px 0 14px;padding:0;border:1.5px solid var(--line);border-radius:8px;background:var(--surface)}
+.ladder li{display:flex;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:15px}
+.ladder li:last-child{border-bottom:0}
+.ladder strong{flex:0 0 38%;font:600 17px/1.25 var(--head)}
+.ladder span{color:var(--muted)}
+.ladder strong:has(.tsym){display:flex;align-items:center;gap:10px;flex-basis:44%} /* breiter fürs Symbol, damit „Informations-“ auch auf 360 px passt */
+.tsym{flex:0 0 auto}
+.figs{display:flex;flex-wrap:wrap;gap:12px 10px;margin:10px 0 6px}
+.figs figure{margin:0;width:62px;text-align:center;font-size:12px;line-height:1.2;color:var(--muted);hyphens:manual;-webkit-hyphens:manual}
+.figs svg{display:block;margin:0 auto 4px}
+.lesson .actions{margin-top:22px;flex-direction:column}
+.pager,.duo{display:flex;gap:10px}
+.duo .btn{line-height:1.2}
+.pager .btn{line-height:1.2;padding:10px 12px;font-size:17px;max-width:calc(50% - 5px)} /* allein so breit wie neben dem anderen */
+.pager small{display:block;font:600 13px/1.2 var(--body);color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px}
+.pager .prev{text-align:left}.pager .prev small::before{content:"← "}
+.pager .next{text-align:right;margin-left:auto}.pager .next small::after{content:" →"}
+@media (max-width:559px){.pager{flex-direction:column}.pager .btn{margin-left:0;align-self:stretch;max-width:none}} /* lange Lektionstitel brauchen die volle Breite */
+nav.tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1.5px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabbar div{display:flex;max-width:640px;width:100%}
+nav.tabbar button{flex:1;border:0;background:none;padding:14px 2px;font:600 17px/1 var(--head);color:var(--muted)}
+nav.tabbar button[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 var(--accent)}
+@media (prefers-reduced-motion: no-preference){
+  .ans{animation:show .18s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+}
+#view [id]{scroll-margin-top:64px}
+/* Sprungleiste in Nachschlagen: bleibt beim Scrollen oben, markiert den aktuellen Abschnitt */
+.jump{position:sticky;top:0;z-index:2;display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;background:var(--bg);margin:0 -16px 8px;padding:8px 16px;border-bottom:1.5px solid var(--line)}
+.jump .chip{color:var(--ink)}
+.jump .chip[aria-current="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.jump .chip[hidden]{display:none}
+
+.brand{font:700 clamp(24px,6.5vw,30px)/1.05 var(--head);letter-spacing:.01em;color:var(--ink);text-decoration:none}
+.lesson h1{font:700 30px/1.1 var(--head);margin:6px 0 14px}
+a.btn{display:block;text-align:center;text-decoration:none;color:inherit}
+a.btn.primary{color:var(--bg)}
+.pager a.btn{text-align:inherit}
+a.back{display:inline-block;text-decoration:none}
+.lessons a{width:100%;display:flex;gap:14px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;color:inherit;text-decoration:none}
+.note{margin-top:28px}
+nav.tabbar a{flex:1;padding:14px 2px;font:600 17px/1 var(--head);color:var(--muted);text-align:center;text-decoration:none}
+nav.tabbar a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 var(--accent)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><div style="flex:1"><a class="brand" href="../../"><span class="aga">AGA</span>demie</a><p><span class="sr">Allgemeine Grundausbildung</span><strong aria-hidden="true"><span class="aga">A</span>llgemeine <span class="aga">G</span>rund<span class="aga">a</span>usbildung</strong> für Zivis: Bundeswehr-Grundwissen</p></div></header>
+  <main id="view"><div class="lesson"><a class="back" href="../">Alle Lektionen</a>
+  <p class="small" style="margin:10px 0 0">Lektion 17 von 19</p><h1>Wer braucht, wer beschafft</h1>
+  <p>Die Bundeswehr trennt zwei Rollen. Der Bedarfsträger formuliert, was gebraucht wird. Der Bedarfsdecker beschafft es. Für größere Vorhaben gilt seit 2024 die Projektbezogene Bedarfsdeckung und Nutzung (PBN), Nachfolgerin des Customer Product Management (CPM). Sie betrachtet ein Produkt vom Bedarf bis zur Aussonderung, die Lektion <a href="../../grundlagen/pbn/">Vom Bedarf zur Nutzung</a> stellt sie vor.</p>
+  <ol class="ladder">
+   <li><strong>BAAINBw</strong><span>Bundesamt für Ausrüstung, Informationstechnik und Nutzung der Bundeswehr, zivile Bundesoberbehörde in Koblenz, Bedarfsdecker der Streitkräfte. Größere Vorhaben laufen über die PBN, betriebsbedingte Bedarfe über den Einkauf der Bundeswehr.</span></li>
+   <li><strong>BWI</strong><span>BWI GmbH, das IT-Systemhaus der Bundeswehr, hundertprozentige Bundesgesellschaft. Betreibt und modernisiert die IT der Bundeswehr.</span></li>
+   <li><strong>ZDigBw</strong><span>Zentrum Digitalisierung der Bundeswehr und Fähigkeitsentwicklung Cyber- und Informationsraum, dem Kommando Cyber- und Informationsraum unterstellt, Bedarfsträger für das Teilportfolio Cyber/IT.</span></li>
+   <li><strong>CIHBw</strong><span>Cyber Innovation Hub der Bundeswehr, seit 2020 Abteilung der BWI. Testet neue Lösungen mit Nutzern aus der Truppe und übergibt Erfolgreiches an das ZDigBw zur Einführung.</span></li>
+   <li><strong>InnoZBw</strong><span>Innovationszentrum der Bundeswehr in Erding, seit Dezember 2025 dem BAAINBw unmittelbar nachgeordnet. Koordiniert die Innovationslandschaft der Bundeswehr, erschließt neue Technologien mit eigenen Testkampagnen, etwa zu Drohnen, und bereitet schnell skalierbare Beschaffungen vor. Anlaufstelle für Startups, eng verbunden mit CIHBw, ZDigBw und der Cyberagentur.</span></li>
+   <li><strong>BMWE</strong><span>Das Bundesministerium für Wirtschaft und Energie ist nach § 25 Sicherheitsüberprüfungsgesetz (SÜG) für den Geheimschutz in Unternehmen zuständig, also für den Sicherheitsbescheid, den eine Firma für eingestufte Aufträge braucht.</span></li>
+  </ol>
+  <p>Mit der Reformagenda Rüstung vom Mai 2026 wird das BAAINBw neu aufgestellt: gegliedert nach den Dimensionen Land, Luft, See, Cyber- und Informationsraum sowie Weltraum, mit flexiblen Projektteams statt starrer Hierarchie und neuen Standorten unter anderem in Bremen, Dresden und Brüssel. Der Hauptsitz bleibt Koblenz. Zum Innovationszentrum in Erding kommt ein zweites in Kiel. Im Ministerium steuert die Abteilung Rüstung die Beschaffung.</p>
+  <p>Auf der anderen Seite steht die Sicherheits- und Verteidigungsindustrie (SVI). Große europäische Vorhaben sind etwa das Future Combat Air System (FCAS), das Luftkampfsystem der nächsten Generation, und das Main Ground Combat System (MGCS), das deutsch-französische Landkampfsystem. Die Industrie organisiert sich in Verbänden wie dem Bundesverband der Deutschen Sicherheits- und Verteidigungsindustrie (BDSV) und dem Bundesverband der Deutschen Luft- und Raumfahrtindustrie (BDLI). Gesellschaften wie die Deutsche Gesellschaft für Wehrtechnik (DWT), Förderkreis Deutsches Heer (FKH) oder Deutsches Maritimes Institut (DMI) bringen Streitkräfte, Verwaltung, Politik und Industrie ins Gespräch. In der NATO berät die NATO Industrial Advisory Group (NIAG) aus Sicht der Industrie.</p>
+  <h3>Woher das Geld kommt</h3>
+  <p>Der Verteidigungshaushalt ist der Einzelplan 14 im Bundeshaushalt, beschlossen vom Bundestag. Vorhaben ab 25 Millionen Euro legt das Bundesministerium der Verteidigung (BMVg) vorher dem Haushaltsausschuss vor, die sogenannten 25-Millionen-Vorlagen. 2022 kam das kreditfinanzierte Sondervermögen Bundeswehr über 100 Milliarden Euro hinzu. Seit einer Grundgesetzänderung im März 2025 sind Verteidigungsausgaben oberhalb von 1 % des Bruttoinlandsprodukts (BIP) von der Schuldenbremse ausgenommen.</p>
+  <div class="callout">Lange galt in der NATO das Ziel, 2 % des BIP für Verteidigung auszugeben. Auf dem Gipfel in Den Haag 2025 vereinbarten die Verbündeten 5 % bis 2035: 3,5 % für die Kernverteidigung und 1,5 % für verteidigungsrelevante Infrastruktur und Resilienz.</div>
+  <div class="actions"><div class="duo"><a class="btn primary" href="../../#/lernkarten/beschaffung">Mit Lernkarten üben</a><a class="btn primary" href="../../#/quiz/beschaffung">Im Quiz prüfen</a></div>
+  <div class="pager"><a class="btn ghost prev" href="../geheimschutz/"><small>Zurück</small>Geheimschutz und Sicherheitsüberprüfung</a>
+  <a class="btn ghost next" href="../pbn/"><small>Weiter</small>Vom Bedarf zur Nutzung</a></div></div></div>
+  <p class="small note">AGAdemie ist ein privates Projekt und kein Angebot der Bundeswehr, des Bundesministeriums der Verteidigung oder einer anderen Dienststelle. Alle Inhalte beruhen auf öffentlich zugänglichen Quellen und können Fehler enthalten.</p>
+  </main>
+</div>
+<nav class="tabbar" aria-label="Bereich"><div>
+  <a href="../../#/grundlagen" aria-current="page">Grundlagen</a>
+  <a href="../../#/lernkarten">Lernkarten</a>
+  <a href="../../#/quiz">Quiz</a>
+  <a href="../../#/nachschlagen">Nachschlagen</a>
+</div></nav>
+</body>
+</html>

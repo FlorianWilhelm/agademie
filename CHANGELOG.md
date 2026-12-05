@@ -10,6 +10,7 @@ per `changes.sh` in `index.html`, die Hilfe-Seite der App zeigt sie an.
 - Neue Lektion „Truppenteile und Kurzbezeichnungen“: was ein Truppenteil ist, wie Truppenteile heißen, wie man Kurzbezeichnungen wie 1./ArtLehrBtl 345 liest, wie man Angaben zu Standort, Truppenteil, Truppengattung und Verwendung einordnet und warum Soldatinnen und Soldaten mit solchen Angaben zurückhaltend sind. Mit Lernkarten zu Ebenen, Kurzbezeichnungen und Angaben zur Einheit sowie einem eigenen Abschnitt unter Nachschlagen → Begriffe
 - Neue Lektion „Vom Bedarf zur Nutzung“ über das Beschaffungsverfahren Projektbezogene Bedarfsdeckung und Nutzung (PBN) nach der AR A-1500/3: Beschaffungsvarianten, Leitprinzipien, die Phasen des Regelverfahrens, vereinfachtes Vorgehen bis 500.000 Euro, Clusterlogik, Entwicklungslösungen und Sofortinitiative für den Einsatz. Mit Lernkarten und einem eigenen Abschnitt unter Nachschlagen → Begriffe
 - Lektion „Wer braucht, wer beschafft“: nennt jetzt die PBN als Verfahren für größere Vorhaben statt des abgelösten CPM. Die Karte zum CPM gehört nun zur neuen PBN-Lektion
+- Für Suchmaschinen: Jede Lektion gibt es zusätzlich als eigene Seite unter florianwilhelm.info/agademie/grundlagen/, dazu eine Übersicht aller Lektionen und eine Sitemap. Von dort geht es mit Lernkarten und Quiz in die App. Die Startseite heißt jetzt „AGAdemie: Bundeswehr-Grundwissen für Zivilisten“ und hat eine treffendere Beschreibung
 
 ## 0.17.1 (2026-10-27)
 

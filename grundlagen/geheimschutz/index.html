@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geheimschutz und Sicherheitsüberprüfung · AGAdemie</title>
+<meta name="description" content="Geheimhaltungsgrade, Ablauf der Überprüfung und Geheimschutz in Unternehmen">
+<link rel="canonical" href="https://florianwilhelm.info/agademie/grundlagen/geheimschutz/">
+<meta name="theme-color" content="#0f1c33">
+<link rel="icon" href="../../icons/favicon.ico" sizes="48x48">
+<link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<link rel="manifest" href="../../icons/site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AGAdemie">
+<meta property="og:url" content="https://florianwilhelm.info/agademie/grundlagen/geheimschutz/">
+<meta property="og:title" content="Geheimschutz und Sicherheitsüberprüfung · AGAdemie">
+<meta property="og:description" content="Geheimhaltungsgrade, Ablauf der Überprüfung und Geheimschutz in Unternehmen">
+<meta property="og:image" content="https://florianwilhelm.info/agademie/social/banner-1200x630.png?v=2">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+<script data-goatcounter="https://agademie.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AGAdemie","item":"https://florianwilhelm.info/agademie/"},{"@type":"ListItem","position":2,"name":"Grundlagen","item":"https://florianwilhelm.info/agademie/grundlagen/"},{"@type":"ListItem","position":3,"name":"Geheimschutz und Sicherheitsüberprüfung","item":"https://florianwilhelm.info/agademie/grundlagen/geheimschutz/"}]}</script>
+<style>
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:500;font-display:swap;src:url(../../fonts/barlow-condensed-500.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(../../fonts/barlow-condensed-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(../../fonts/barlow-condensed-700.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:400 600;font-display:swap;src:url(../../fonts/source-sans-3.woff2) format("woff2")}
+:root{
+  --bg:#eef2f5; --surface:#ffffff; --ink:#0f1c33; --muted:#51627a; --line:#c4cfdb;
+  --accent:#2fd6d0; --accent-ink:#0a6f6b; --warn:#f2c21b; --bad:#c2410c; --frame:#0f1c33;
+  --head:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Source Sans 3","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1a2e; --surface:#152640; --ink:#e7edf4; --muted:#9aabc2; --line:#2b4266;
+    --accent-ink:#2fd6d0; --frame:#cfe0f0; --bad:#fb8a5a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1a2e; --surface:#152640; --ink:#e7edf4; --muted:#9aabc2; --line:#2b4266;
+  --accent-ink:#2fd6d0; --frame:#cfe0f0; --bad:#fb8a5a;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent-ink)}
+.app{max-width:640px;margin:0 auto;padding:0 16px 96px;min-height:100%}
+header.top{display:flex;align-items:center;gap:14px;padding:22px 0 14px}
+header.top svg{flex:none}
+h1{font:700 clamp(24px,6.5vw,30px)/1.05 var(--head);margin:0;letter-spacing:.01em}
+header.top p{margin:4px 0 0;color:var(--muted);font-size:15px}
+h1 .ver{font:400 13px var(--body);color:var(--muted);letter-spacing:0;margin-left:4px;white-space:nowrap}
+/* AGA im Titel und die Anfangsbuchstaben der Langform in der Akzentfarbe, wie im Banner */
+.aga{color:var(--accent-ink)}
+header.top p strong{color:var(--ink);font-weight:600}
+/* Nur für Screenreader: eingefärbte Einzelbuchstaben werden sonst teils getrennt vorgelesen */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.topic{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;margin:4px 0 18px}
+.topic[hidden]{display:none}
+.topic .t{flex:1;min-width:0}
+.topic .k{display:block;font-size:13px;color:var(--muted)}
+.topic .n{display:block;font:600 21px/1.15 var(--head)}
+.topic .chev{flex:none;width:22px;height:22px;color:var(--muted)}
+.bar{height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--accent)}
+dialog{border:0;padding:0;background:var(--surface);color:var(--ink);width:min(560px,100%);max-height:85vh;border-radius:14px 14px 0 0;margin:auto auto 0;box-shadow:0 -8px 40px rgba(0,0,0,.35)}
+@media (min-width:700px){dialog{border-radius:12px;margin:auto}}
+dialog::backdrop{background:rgba(8,16,30,.55)}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 8px}
+.sheet-head h2{margin:0}
+.sheet-head button{border:0;background:none;font-size:15px;color:var(--accent-ink);font-weight:600;padding:6px}
+.tlist{list-style:none;margin:0;padding:0 8px 18px}
+.tlist button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:11px 12px}
+.tlist button[aria-current="true"]{background:var(--bg);box-shadow:inset 4px 0 0 var(--accent)}
+.tlist .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.tlist .nm{font:600 19px/1.2 var(--head)}
+.tlist .no{display:inline-block;min-width:1.6em;color:var(--muted)}
+.tlist .ct{font-size:13px;color:var(--muted);white-space:nowrap}
+.fig{display:flex;justify-content:center;margin-top:16px}
+.help h2{margin-top:24px}
+.help .back+h2{margin-top:10px}
+.help h3:not(.lg){font:600 20px/1.2 var(--head);margin:16px 0 4px}
+.help .callout{margin:14px 0}
+.help p{margin:0 0 10px}
+.changes{margin:0 0 10px;padding-left:20px;font-size:15px;color:var(--muted)}
+.changes li{margin:2px 0}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:15px;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* Karte als taktisches Zeichen: Rahmen plus Größenzeichen darüber */
+.card{background:var(--surface);border:2px solid var(--line);border-radius:10px;min-height:240px;padding:26px 22px;display:flex;flex-direction:column;justify-content:center}
+.card .deckname{font-size:14px;color:var(--muted);margin:0 0 10px}
+.q{font:600 27px/1.15 var(--head);margin:0}
+.ans{margin-top:20px;padding-top:18px;border-top:1.5px dashed var(--line)}
+.ans .a{font:700 25px/1.15 var(--head);color:var(--accent-ink);margin:0}
+.ans .full{font:600 18px/1.25 var(--head);color:var(--accent-ink);margin:4px 0 0}
+.note{color:var(--muted);font-size:15px;margin:8px 0 0}
+.ans svg{display:block;margin-top:8px;color:var(--frame)}
+.actions{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;border:0;border-radius:6px;padding:14px 12px;font:600 19px/1 var(--head);letter-spacing:.02em}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.ok{background:var(--accent);color:#06302e}
+.btn.again{background:var(--warn);color:#2b2200}
+.btn.ghost{background:transparent;border:1.5px solid var(--line)}
+.boxes{display:flex;gap:4px;margin-top:22px}
+.boxes div{flex:1;text-align:center;font-size:12px;color:var(--muted);line-height:1.2}
+.boxes b{display:block;font:600 18px/1.1 var(--head);color:var(--ink)}
+.boxes span{display:block;height:6px;border-radius:3px;background:var(--line);margin-bottom:4px}
+.boxes span.f{background:var(--accent)}
+.hint{font-size:13px;color:var(--muted);margin-top:10px}
+.opts{display:grid;gap:8px;margin-top:16px}
+.opt{text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:6px;padding:12px 14px;font-size:17px;display:flex;align-items:center;gap:12px}
+.opt.right{border-color:var(--accent);box-shadow:inset 6px 0 0 var(--accent)}
+.opt.wrong{border-color:var(--bad);box-shadow:inset 6px 0 0 var(--bad)}
+.opt:disabled{cursor:default}
+.opts.img{grid-template-columns:repeat(4,1fr)}
+.opts.img .opt{justify-content:center;padding:10px 4px}
+.insgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:12px 8px;margin-bottom:22px}
+.insgrid figure{margin:0;text-align:center;font-size:13px;line-height:1.25;min-width:0;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:anywhere} /* Trennstellen setzt trenn() */
+.insgrid svg{display:block;margin:0 auto 4px}
+h3.lg{font:600 18px/1.2 var(--head);margin:18px 0 8px;padding-bottom:4px;border-bottom:1.5px solid var(--line)}
+h4.dgg{font:600 14px/1.2 var(--head);color:var(--accent-ink);margin:0 0 8px}
+.insgrid+h4.dgg{margin-top:-8px}
+h2{font:600 22px/1.2 var(--head);margin:6px 0 10px}
+.score{font:700 64px/1 var(--head);margin:0}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:16px}
+.seg button{flex:1;border:0;background:var(--surface);padding:9px 4px;font-size:15px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.seg.sm{display:inline-flex;margin:0 0 12px}
+.seg.sm button{flex:none;padding:6px 16px;font-size:14px}
+.scroll{overflow-x:auto;border:1.5px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 16px/1.2 var(--head);background:var(--bg)}
+tr.grp td{font:600 15px/1.2 var(--head);color:var(--accent-ink);background:var(--bg);padding-top:12px}
+td.sym{color:var(--frame);width:64px}
+tr.oa td{color:var(--muted)}
+.tag{display:inline-block;font:600 11px/1 var(--body);letter-spacing:.04em;text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:2px 5px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+.small{font-size:13px;color:var(--muted)}
+.search{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:4px}
+.gloss[hidden],dl div[hidden]{display:none}
+dl{margin:0}
+dl div{padding:10px 0;border-bottom:1px solid var(--line)}
+dt{font:600 19px/1.2 var(--head)}
+dd{margin:2px 0 0;color:var(--muted)}
+.helpbtn{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--muted)}
+.helpbtn[aria-current="page"]{color:var(--ink);border-color:var(--accent)}
+.helpbtn.inst{background:var(--accent);border-color:var(--accent);color:#06302e}
+.helpbtn[hidden]{display:none}
+.tbtns{flex:none;display:flex;gap:8px}
+.lessons{list-style:none;margin:0;padding:0;counter-reset:l}
+.lessons li+li{margin-top:8px}
+.lessons button{width:100%;text-align:left;display:flex;gap:14px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px}
+.lessons .num{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 17px/1 var(--head);background:var(--bg);color:var(--muted)}
+.lessons .num.done{background:var(--accent);color:#06302e}
+.lessons .lt{display:block;font:600 20px/1.2 var(--head)}
+.lessons .ld{display:block;font-size:14px;color:var(--muted)}
+.intro{color:var(--muted);margin:0 0 16px}
+.lesson h2{font:700 30px/1.1 var(--head);margin:6px 0 14px}
+.lesson h3{font:600 20px/1.2 var(--head);margin:22px 0 4px}
+.lesson p{margin:0 0 12px}
+.help p,.lesson p,.callout{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:10 4 4;text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+.back{border:0;background:none;color:var(--accent-ink);font-weight:600;padding:4px 0;font-size:15px}
+.callout{background:var(--surface);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 14px;margin:16px 0;font-size:16px}
+.ladder{list-style:none;margin:8px 0 14px;padding:0;border:1.5px solid var(--line);border-radius:8px;background:var(--surface)}
+.ladder li{display:flex;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:15px}
+.ladder li:last-child{border-bottom:0}
+.ladder strong{flex:0 0 38%;font:600 17px/1.25 var(--head)}
+.ladder span{color:var(--muted)}
+.ladder strong:has(.tsym){display:flex;align-items:center;gap:10px;flex-basis:44%} /* breiter fürs Symbol, damit „Informations-“ auch auf 360 px passt */
+.tsym{flex:0 0 auto}
+.figs{display:flex;flex-wrap:wrap;gap:12px 10px;margin:10px 0 6px}
+.figs figure{margin:0;width:62px;text-align:center;font-size:12px;line-height:1.2;color:var(--muted);hyphens:manual;-webkit-hyphens:manual}
+.figs svg{display:block;margin:0 auto 4px}
+.lesson .actions{margin-top:22px;flex-direction:column}
+.pager,.duo{display:flex;gap:10px}
+.duo .btn{line-height:1.2}
+.pager .btn{line-height:1.2;padding:10px 12px;font-size:17px;max-width:calc(50% - 5px)} /* allein so breit wie neben dem anderen */
+.pager small{display:block;font:600 13px/1.2 var(--body);color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px}
+.pager .prev{text-align:left}.pager .prev small::before{content:"← "}
+.pager .next{text-align:right;margin-left:auto}.pager .next small::after{content:" →"}
+@media (max-width:559px){.pager{flex-direction:column}.pager .btn{margin-left:0;align-self:stretch;max-width:none}} /* lange Lektionstitel brauchen die volle Breite */
+nav.tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1.5px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabbar div{display:flex;max-width:640px;width:100%}
+nav.tabbar button{flex:1;border:0;background:none;padding:14px 2px;font:600 17px/1 var(--head);color:var(--muted)}
+nav.tabbar button[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 var(--accent)}
+@media (prefers-reduced-motion: no-preference){
+  .ans{animation:show .18s ease-out}
+  @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+}
+#view [id]{scroll-margin-top:64px}
+/* Sprungleiste in Nachschlagen: bleibt beim Scrollen oben, markiert den aktuellen Abschnitt */
+.jump{position:sticky;top:0;z-index:2;display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;background:var(--bg);margin:0 -16px 8px;padding:8px 16px;border-bottom:1.5px solid var(--line)}
+.jump .chip{color:var(--ink)}
+.jump .chip[aria-current="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.jump .chip[hidden]{display:none}
+
+.brand{font:700 clamp(24px,6.5vw,30px)/1.05 var(--head);letter-spacing:.01em;color:var(--ink);text-decoration:none}
+.lesson h1{font:700 30px/1.1 var(--head);margin:6px 0 14px}
+a.btn{display:block;text-align:center;text-decoration:none;color:inherit}
+a.btn.primary{color:var(--bg)}
+.pager a.btn{text-align:inherit}
+a.back{display:inline-block;text-decoration:none}
+.lessons a{width:100%;display:flex;gap:14px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;color:inherit;text-decoration:none}
+.note{margin-top:28px}
+nav.tabbar a{flex:1;padding:14px 2px;font:600 17px/1 var(--head);color:var(--muted);text-align:center;text-decoration:none}
+nav.tabbar a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 var(--accent)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><div style="flex:1"><a class="brand" href="../../"><span class="aga">AGA</span>demie</a><p><span class="sr">Allgemeine Grundausbildung</span><strong aria-hidden="true"><span class="aga">A</span>llgemeine <span class="aga">G</span>rund<span class="aga">a</span>usbildung</strong> für Zivis: Bundeswehr-Grundwissen</p></div></header>
+  <main id="view"><div class="lesson"><a class="back" href="../">Alle Lektionen</a>
+  <p class="small" style="margin:10px 0 0">Lektion 16 von 19</p><h1>Geheimschutz und Sicherheitsüberprüfung</h1>
+  <p>Informationen, die im öffentlichen Interesse geheim bleiben müssen, sind Verschlusssachen (VS). Das Sicherheitsüberprüfungsgesetz (SÜG) kennt vier Geheimhaltungsgrade. Je höher der Grad, desto gründlicher die Sicherheitsüberprüfung (SÜ), die Voraussetzung für den Zugang ist:</p>
+  <ol class="ladder">
+   <li><strong>VS – Nur für den Dienstgebrauch (VS-NfD)</strong><span>Keine SÜ, aber Belehrung über den Umgang. NATO RESTRICTED.</span></li>
+   <li><strong>VS – Vertraulich (VS-V)</strong><span>Ü1, einfache SÜ. NATO CONFIDENTIAL.</span></li>
+   <li><strong>GEHEIM</strong><span>Ü2, erweiterte SÜ. NATO SECRET.</span></li>
+   <li><strong>STRENG GEHEIM</strong><span>Ü3, erweiterte SÜ mit Sicherheitsermittlungen. COSMIC TOP SECRET.</span></li>
+  </ol>
+  <p>Wer sehr viele Unterlagen eines Grades bearbeitet, braucht die nächsthöhere Überprüfung: bei vielen VS-VERTRAULICH eine Ü2, bei vielen GEHEIM eine Ü3. Wie mit VS praktisch umzugehen ist, also Kennzeichnung, Aufbewahrung, Weitergabe und Vernichtung, regelt in Behörden die Verschlusssachenanweisung (VSA).</p>
+  <h3>Ablauf der Überprüfung</h3>
+  <p>Selbst beantragen kann man eine SÜ nicht. Sie setzt voraus, dass jemand eine sicherheitsempfindliche Tätigkeit konkret übernehmen soll, und die Person muss zustimmen. Die zuständige Stelle, die sie mit der Tätigkeit betrauen will, leitet die Überprüfung ein und entscheidet über das Ergebnis. Ermittelt wird von einer mitwirkenden Behörde: im Geschäftsbereich des Bundesministeriums der Verteidigung (BMVg) vom Militärischen Abschirmdienst (MAD), sonst vom Bundesamt für Verfassungsschutz (BfV). Am Anfang steht die Sicherheitserklärung mit Angaben zu Wohnsitzen, Familie, Finanzen und Auslandsaufenthalten, seit 2026 auch zu eigenen Internetseiten und Konten in sozialen Netzwerken.</p>
+  <ol class="ladder">
+   <li><strong>Ü1</strong><span>Abfragen bei den Verfassungsschutzbehörden, im Bundeszentralregister, beim Bundeskriminalamt, bei der Bundespolizei und den Nachrichtendiensten des Bundes, dazu eine Recherche in öffentlich zugänglichen Internetquellen einschließlich sozialer Netzwerke.</span></li>
+   <li><strong>Ü2</strong><span>Zusätzlich Prüfung der Identität und Anfragen bei der Polizei an den Wohnorten. Ehe- oder Lebenspartner werden mit ihrer Zustimmung einbezogen.</span></li>
+   <li><strong>Ü3</strong><span>Zusätzlich Sicherheitsermittlungen: Die mitwirkende Behörde befragt Referenzpersonen, die die Person selbst benennt, und weitere Auskunftspersonen.</span></li>
+  </ol>
+  <p>Ein Sicherheitsrisiko liegt vor, wenn tatsächliche Anhaltspunkte für eines von drei Dingen sprechen: Zweifel an der Zuverlässigkeit, eine besondere Gefährdung durch Anwerbeversuche fremder Nachrichtendienste, krimineller oder extremistischer Gruppen, etwa weil jemand erpressbar ist, oder Zweifel am Bekenntnis zur freiheitlichen demokratischen Grundordnung. Bevor so ein Risiko festgestellt wird, wird die Person angehört. Beim BfV dauerte eine Ü1 oder Ü2 im Jahr 2023 im Schnitt zwei bis drei Monate, eine Ü3 rund 16 Monate.</p>
+  <p>Den Zugang zu VS eines bestimmten Grades gewährt erst die Ermächtigung, verbunden mit einer Belehrung über die Pflichten, in Behörden durch den Geheimschutzbeauftragten. Nach fünf Jahren wird die Sicherheitserklärung aktualisiert, nach zehn Jahren die Überprüfung wiederholt. Dazwischen meldet die Person bestimmte Ereignisse von sich aus, etwa Kontakte zu fremden Nachrichtendiensten, Zwangsvollstreckungen oder Strafverfahren. Die Ermächtigung gilt für eine Tätigkeit bei einer Stelle und erlischt, wenn das Arbeitsverhältnis endet. Beim neuen Arbeitgeber kann eine neue SÜ entfallen, wenn die letzte gleich- oder höherwertige weniger als fünf Jahre zurückliegt.</p>
+  <div class="callout">Auch eine Ermächtigung berechtigt nicht automatisch zum Lesen. Es gilt „Kenntnis nur, wenn nötig“: Zugang erhält nur, wer die VS für die eigene Aufgabe braucht.</div>
+  <h3>Geheimschutz in Unternehmen</h3>
+  <p>Unternehmen, die selbst VS ab VS-VERTRAULICH erhalten sollen, betreut das Bundesministerium für Wirtschaft und Energie (BMWE). Grundlage ist das Geheimschutzhandbuch (GHB). Die Aufnahme in die Geheimschutzbetreuung kann ein Unternehmen nicht selbst beantragen. Vorschlagen muss sie ein VS-Auftraggeber für einen konkreten Auftrag, etwa eine Dienststelle der Bundeswehr oder ein schon betreutes Unternehmen, das einen Unterauftrag vergibt. Das Unternehmen schließt mit dem BMWE einen Vertrag und erkennt das GHB als verbindlich an. Die Betreuung ist kostenlos, die Schutzmaßnahmen zahlt das Unternehmen. Die Aufnahme dauert nach Angaben der Bundeswehr etwa sechs bis zwölf Monate. Verlangt werden:</p>
+  <ol class="ladder">
+   <li><strong>Sicherheits&shy;bevollmächtigter (SiBe)</strong><span>Beschäftigter in leitender Funktion, in Geheimschutzfragen direkt der Geschäftsleitung unterstellt, selbst ermächtigt und mit mindestens einem Vertreter. Verantwortet alle Maßnahmen zum Schutz der VS und beantragt die SÜ der Beschäftigten. Nicht vereinbar etwa mit Betriebsrat, Datenschutzbeauftragtem oder Personalverwaltung.</span></li>
+   <li><strong>Ermächtigte Leitung</strong><span>Eigentümer und Mitglieder der Geschäftsleitung brauchen eine Ermächtigung für den höchsten Geheimhaltungsgrad der Aufträge, für STRENG GEHEIM also eine Ü3. Wer schriftlich auf den Zugang zu VS verzichtet, kann ausgenommen werden.</span></li>
+   <li><strong>Offengelegte Eigentümer</strong><span>Gesellschafter und Beteiligungen werden dem BMWE gemeldet. Ob eine ausländische Beteiligung oder Einflussnahme die Betreuung zulässt, entscheidet es im Einzelfall.</span></li>
+   <li><strong>Überprüftes Personal</strong><span>Überprüft wird nur, wer für den Auftrag VS kennen muss. Zuständige Stelle ist das BMWE, ermittelt wird vom BfV, auch bei Aufträgen der Bundeswehr. Das Unternehmen erfährt nur, ob jemand ermächtigt wird, nicht die Gründe. Die Ermächtigungsurkunde stellt das BMWE aus, belehrt wird vom SiBe.</span></li>
+   <li><strong>Schutz im Haus</strong><span>Nur wer VS selbst aufbewahrt: ein VS-Verwalter, der jede VS in einem Bestandsverzeichnis erfasst, zugelassene Stahlschränke und Räume, die außerhalb der Arbeitszeit bewacht oder technisch überwacht werden. IT für VS braucht die Einwilligung des BMWE und Produkte mit Zulassung des Bundesamts für Sicherheit in der Informationstechnik (BSI).</span></li>
+  </ol>
+  <p>Sind die Voraussetzungen erfüllt, teilt das BMWE dem Auftraggeber im Sicherheitsbescheid mit, dass das Unternehmen VS erhalten und bearbeiten darf. Er nennt den SiBe und zeigt in Kategorien, bis zu welchem Grad das Personal ermächtigt ist und ob das Unternehmen VS selbst aufbewahren und mit IT verarbeiten darf. Der Bescheid ist vertraulich, auch die Betreuung selbst darf nicht für Werbung genutzt werden. Bei Aufträgen mit dem Ausland tritt an seine Stelle die Facility Security Clearance (FSC).</p>
+  <p>Nicht jedes Unternehmen braucht eine Geheimschutzbetreuung. Sehen Beschäftigte VS nur beim Auftraggeber ein, kann die Behörde sie selbst überprüfen und ermächtigen. Für VS-NfD gibt es weder Betreuung noch Sicherheitsbescheid noch SÜ: Der Auftraggeber macht das VS-NfD-Merkblatt zum Teil des Vertrags, die Beschäftigten werden belehrt und unterschreiben eine Verpflichtung. Verschlüsselt wird nur mit Produkten, die das BSI zugelassen hat.</p>
+  <p>Neben dem Geheimschutz gibt es den vorbeugenden personellen Sabotageschutz. Wer an einer sicherheitsempfindlichen Stelle einer lebens- oder verteidigungswichtigen Einrichtung arbeitet, etwa in Unternehmensteilen, die wehrtechnisches Material bauen, warten oder reparieren, wird mit einer Ü2 überprüft, auch ohne Zugang zu VS.</p>
+  <div class="actions"><div class="duo"><a class="btn primary" href="../../#/lernkarten/geheimschutz">Mit Lernkarten üben</a><a class="btn primary" href="../../#/quiz/geheimschutz">Im Quiz prüfen</a></div>
+  <div class="pager"><a class="btn ghost prev" href="../kuerzel/"><small>Zurück</small>Abkürzungen im Dienstalltag</a>
+  <a class="btn ghost next" href="../beschaffung/"><small>Weiter</small>Wer braucht, wer beschafft</a></div></div></div>
+  <p class="small note">AGAdemie ist ein privates Projekt und kein Angebot der Bundeswehr, des Bundesministeriums der Verteidigung oder einer anderen Dienststelle. Alle Inhalte beruhen auf öffentlich zugänglichen Quellen und können Fehler enthalten.</p>
+  </main>
+</div>
+<nav class="tabbar" aria-label="Bereich"><div>
+  <a href="../../#/grundlagen" aria-current="page">Grundlagen</a>
+  <a href="../../#/lernkarten">Lernkarten</a>
+  <a href="../../#/quiz">Quiz</a>
+  <a href="../../#/nachschlagen">Nachschlagen</a>
+</div></nav>
+</body>
+</html>

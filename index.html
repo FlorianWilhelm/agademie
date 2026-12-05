@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AGAdemie</title>
-<meta name="description" content="Privates Projekt: Bundeswehr-Grundwissen für Zivilisten. Kein Angebot der Bundeswehr oder des BMVg.">
+<title>AGAdemie: Bundeswehr-Grundwissen für Zivilisten</title>
+<meta name="description" content="Bundeswehr-Grundwissen für Zivilisten: Dienstgrade, Abzeichen, Gliederung, Abkürzungen und Beschaffung in Lektionen, Lernkarten und Quiz. Privates Projekt, kein Angebot der Bundeswehr.">
+<link rel="canonical" href="https://florianwilhelm.info/agademie/">
 <meta name="theme-color" content="#0f1c33">
 <link rel="icon" href="icons/favicon.ico" sizes="48x48">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
@@ -1834,6 +1835,7 @@ function renderHelp(){
   <p class="small">Alle Änderungen im <a href="https://github.com/FlorianWilhelm/agademie/blob/main/CHANGELOG.md">Changelog</a>.</p>`:''}
   </div>`;
 }
+const HOME_TITLE=document.title;
 function render(){
   renderTopic();
   document.getElementById('instBtn').hidden=standalone()||(mode==='help'&&!installEvt);
@@ -1844,7 +1846,7 @@ function render(){
   if(mode==='ref'&&refTab==='abz') setHl(hl);
   spy();
   const sub=lesson&&mode==='basics'?LESSONS.find(l=>l.id===lesson).t:mode==='ref'?v.querySelector('[aria-pressed="true"]').textContent:{basics:'Grundlagen',learn:'Lernkarten',quiz:'Quiz',help:'Hilfe'}[mode];
-  document.title=sub+' · AGAdemie';
+  document.title=mode==='basics'&&!lesson?HOME_TITLE:sub+' · AGAdemie'; // Startseite behält den vollen Titel für Suchmaschinen
 }
 function filterGloss(){
   const q=glossQ.trim().toLowerCase();let any=false;

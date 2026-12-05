@@ -44,9 +44,13 @@ daraus eine installierbare PWA, die nach dem ersten Aufruf auch offline läuft.
 Die Schriften (Barlow Condensed, Source Sans 3, beide SIL Open Font License)
 liegen in `fonts/`, es werden also keine Daten an Dritte wie Google Fonts übertragen.
 
+Die App nutzt Adressen mit `#`, die Suchmaschinen nicht als eigene Seiten lesen. Deshalb erzeugt
+`node pages.mjs` (Node.js nötig) aus den Lektionen in `index.html` für jede Lektion eine statische Seite unter
+`grundlagen/<id>/`, eine Übersicht unter `grundlagen/` und die `sitemap.xml`. Diese Dateien nie von Hand ändern.
+
 Änderungen kommen in [CHANGELOG.md](CHANGELOG.md) unter „Unveröffentlicht“.
 Neue Versionen erscheinen über `./release.sh 0.2`: Das Skript setzt Version und
-Datum (YYYY-MM-DD) in `index.html` und im Changelog, committet, legt den Tag `v0.2`
+Datum (YYYY-MM-DD) in `index.html` und im Changelog, erzeugt per `pages.mjs` die Lektionsseiten und `sitemap.xml`, committet, legt den Tag `v0.2`
 an und pusht. Die Hilfe-Seite zeigt so immer die Version des aktuellen Tags und
 die letzten Einträge aus dem Changelog.
 
