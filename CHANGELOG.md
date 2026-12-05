@@ -4,7 +4,7 @@ Neue Einträge kommen unter „Unveröffentlicht“. `release.sh` ersetzt die Ü
 beim Veröffentlichen durch Version und Datum und schreibt die letzten drei Versionen
 per `changes.sh` in `index.html`, die Hilfe-Seite der App zeigt sie an.
 
-## Unveröffentlicht
+## 1.0 (2026-12-05)
 
 - Lektion „Feldanzug und Dienstanzug“: Das Tarnmuster Flecktarn wird jetzt ausdrücklich vorgestellt, dazu der beschlossene Nachfolger Multitarn mit dem Beginn der Umrüstung ab 2028. Zwei neue Lernkarten fragen nach beiden Mustern
 - Neue Lektion „Truppenteile und Kurzbezeichnungen“: was ein Truppenteil ist, wie Truppenteile heißen, wie man Kurzbezeichnungen wie 1./ArtLehrBtl 345 liest, wie man Angaben zu Standort, Truppenteil, Truppengattung und Verwendung einordnet und warum Soldatinnen und Soldaten mit solchen Angaben zurückhaltend sind. Mit Lernkarten zu Ebenen, Kurzbezeichnungen und Angaben zur Einheit sowie einem eigenen Abschnitt unter Nachschlagen → Begriffe
