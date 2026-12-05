@@ -19,10 +19,12 @@ Strukturen verstehen wollen.
 * Dienstgrade, Abzeichen und Anreden
 * Waffenfarben (Litze, Kragenspiegel) und Barettfarben
 * Gliederung vom Trupp zur Division, Großverbände, NATO-Größenzeichen
+* Truppenteile, Kurzbezeichnungen wie 1./ArtLehrBtl 345 und Angaben zur Einheit einordnen
 * Stabsabteilungen (J1 bis J9)
 * Führungsbegriffe: Raum, Bewegung, Verzögern, Ausweichen, Lösen, dazu wirken und andere Umschreibungen
 * Abkürzungen, Buchstabieralphabet und Datum-Zeit-Gruppe
 * Beschaffung und Haushalt: Bedarfsträger, BAAINBw, BWI, Einzelplan 14, Sondervermögen
+* Beschaffungsverfahren PBN: Phasen, Auswahlentscheidung, vereinfachtes Vorgehen, Clusterlogik, Sofortinitiative für den Einsatz
 * Digitalisierung: C4ISR, Multi-Domain Operations, Wirkkette (Sensor-to-Shooter), Core, Fog, Edge, offene Architekturen
 * Anrede, ungeschriebene Regeln, Gelöbnis, Zeremonien und Auszeichnungen
 
