@@ -4,6 +4,10 @@ Neue Einträge kommen unter „Unveröffentlicht“. `release.sh` ersetzt die Ü
 beim Veröffentlichen durch Version und Datum und schreibt die letzten drei Versionen
 per `changes.sh` in `index.html`, die Hilfe-Seite der App zeigt sie an.
 
+## Unveröffentlicht
+
+- Lektion „Anrede und Umgang“: Die fünf Stufen des Ehrenzeichens der Bundeswehr sind jetzt als stilisierte Zeichnungen zu sehen, von der Ehrenmedaille bis zum Ehrenkreuz für Tapferkeit mit dem Eichenlaub auf dem Band
+
 ## 1.0.1 (2026-12-24)
 
 - Hilfe: Neuer Abschnitt „Autor und Impressum“ mit Links auf Impressum und Datenschutzerklärung. Die Lektionsseiten unter florianwilhelm.info/agademie/grundlagen/ verlinken beides am Seitenende
