@@ -7,7 +7,8 @@ per `changes.sh` in `index.html`, die Hilfe-Seite der App zeigt sie an.
 ## Unveröffentlicht
 
 - Lektion „Anrede und Umgang“: Die fünf Stufen des Ehrenzeichens der Bundeswehr sind jetzt als stilisierte Zeichnungen zu sehen, von der Ehrenmedaille bis zum Ehrenkreuz für Tapferkeit mit dem Eichenlaub auf dem Band
-- Lektion „Anrede und Umgang“: Auszeichnungen und Abzeichen haben jetzt eigene Abschnitte am Ende der Lektion, getrennt von Gelöbnis und Zeremonien. Neu erklärt sind die Bandschnalle als Kurzfassung der Medaille, das Deutsche Sportabzeichen und das Leistungsabzeichen der Bundeswehr, jeweils mit Zeichnungen
+- Lektion „Anrede und Umgang“: Auszeichnungen und Abzeichen haben jetzt eigene Abschnitte am Ende der Lektion, getrennt von Gelöbnis und Zeremonien. Neu erklärt sind die Bandschnalle als Kurzfassung der Medaille, das Deutsche Sportabzeichen, das Leistungsabzeichen der Bundeswehr und das Springerabzeichen, jeweils mit Zeichnungen
+- Lektion „Anrede und Umgang“: Zwei weitere ungeschriebene Regeln, „Wirkung geht vor Deckung“ und die Bitte um eine gerechte Bestrafung
 
 ## 1.0.1 (2026-12-24)
 
