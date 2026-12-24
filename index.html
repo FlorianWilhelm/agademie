@@ -1835,6 +1835,8 @@ function renderHelp(){
   <p>Aufrufe der Seite zählt <a href="https://www.goatcounter.com">GoatCounter</a>, damit sichtbar wird, wie viele Menschen AGAdemie nutzen. Gezählt wird ohne Cookies und ohne gespeicherte IP-Adresse. Der Lernstand bleibt auf dem Gerät.</p>
   <h2>Lizenz</h2>
   <p>Code unter MIT, Inhalte unter CC BY 4.0. Quelltext auf <a href="https://github.com/FlorianWilhelm/agademie">GitHub</a>.</p>
+  <h2 id="impressum">Autor und Impressum</h2>
+  <p>AGAdemie ist ein privates Projekt von <a href="https://florianwilhelm.info/de/">Florian Wilhelm</a>. Es gelten das <a href="https://florianwilhelm.info/de/impressum/">Impressum</a> und die <a href="https://florianwilhelm.info/de/privacy/">Datenschutzerklärung</a> von florianwilhelm.info.</p>
   ${CHANGES.length?`<h2 id="neu">Was ist neu</h2>${CHANGES.map(c=>`<h3 class="lg">Version ${esc(c.v)} <span class="small">${esc(c.d)}</span></h3>
   <ul class="changes">${c.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`).join('')}
   <p class="small">Alle Änderungen im <a href="https://github.com/FlorianWilhelm/agademie/blob/main/CHANGELOG.md">Changelog</a>.</p>`:''}

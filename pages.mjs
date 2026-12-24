@@ -94,6 +94,7 @@ function page({ up, url, title, desc, crumbs, body }) {
   <header class="top"><div style="flex:1"><a class="brand" href="${up}"><span class="aga">AGA</span>demie</a><p><span class="sr">Allgemeine Grundausbildung</span><strong aria-hidden="true"><span class="aga">A</span>llgemeine <span class="aga">G</span>rund<span class="aga">a</span>usbildung</strong> für Zivis: Bundeswehr-Grundwissen</p></div></header>
   <main id="view">${body}
   <p class="small note">AGAdemie ist ein privates Projekt und kein Angebot der Bundeswehr, des Bundesministeriums der Verteidigung oder einer anderen Dienststelle. Alle Inhalte beruhen auf öffentlich zugänglichen Quellen und können Fehler enthalten.</p>
+  <p class="small"><a href="https://florianwilhelm.info/de/">Florian Wilhelm</a> · <a href="https://florianwilhelm.info/de/impressum/">Impressum</a> · <a href="https://florianwilhelm.info/de/privacy/">Datenschutz</a></p>
   </main>
 </div>
 <nav class="tabbar" aria-label="Bereich"><div>
