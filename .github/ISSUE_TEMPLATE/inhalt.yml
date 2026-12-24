@@ -1,12 +1,10 @@
 name: Fehler im Inhalt
 description: Etwas in einer Lektion, Lernkarte oder Quizfrage ist falsch, veraltet oder missverständlich
-title: "Inhalt: "
 labels: ["documentation"]
 body:
   - type: markdown
     attributes:
-      value: |
-        Danke für den Hinweis! Dieses Formular ist öffentlich. Bitte nur öffentlich zugängliche Informationen eintragen, keine dienstlichen Details.
+      value: Danke für den Hinweis! Bitte keine dienstlichen Details eintragen.
   - type: textarea
     id: stelle
     attributes:

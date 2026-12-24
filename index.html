@@ -1652,8 +1652,8 @@ function questionHTML(c){
 
 /* ---------- Fehler melden: vorausgefüllte E-Mail (ohne Konto) oder GitHub-Formular aus .github/ISSUE_TEMPLATE ---------- */
 const issueUrl=(form,felder)=>'https://github.com/FlorianWilhelm/agademie/issues/new?'+new URLSearchParams({template:form+'.yml',...felder});
-const mailUrl=(titel,stelle)=>'mailto:agademie@florianwilhelm.info?subject='+encodeURIComponent('AGAdemie: '+titel)+'&body='+encodeURIComponent('Was stimmt nicht?\n\n\n\n'+stelle).replace(/%0A/g,'%0D%0A');
-const reportHTML=(titel,stelle,ver)=>`<p class="small report">Fehler gefunden? <a href="${esc(mailUrl(titel,stelle+(ver?'\nVersion: '+ver:'')))}">Per E-Mail melden</a> <a href="${esc(issueUrl('inhalt',{title:'Inhalt: '+titel,stelle,...(ver?{version:ver}:{})}))}" target="_blank" rel="noopener">Auf GitHub melden</a></p>`;
+const mailUrl=(titel,stelle)=>'mailto:agademie@florianwilhelm.info?subject='+encodeURIComponent('AGAdemie: '+titel)+'&body='+encodeURIComponent((stelle.startsWith('Version')?'':'Was stimmt nicht?')+'\n\n\n\n'+stelle).replace(/%0A/g,'%0D%0A');
+const reportHTML=(titel,stelle,ver)=>`<p class="small report">Fehler gefunden? <a href="${esc(mailUrl(titel,stelle+(ver?'\nVersion: '+ver:'')))}">Per E-Mail melden</a> <a href="${esc(issueUrl('inhalt',{title:titel,stelle,...(ver?{version:ver}:{})}))}" target="_blank" rel="noopener">Auf GitHub melden</a></p>`;
 const reportCard=c=>reportHTML(topicName(c.lesson),`Lektion: ${topicName(c.lesson)}\nFrage: ${c.q}\nAntwort: ${c.a}`,VERSION);
 
 /* ---------- Ansichten ---------- */
@@ -1817,8 +1817,8 @@ function renderHelp(){
   <p>AGA steht für Allgemeine Grundausbildung. AGAdemie ist die zivile Variante: für alle, die mit der Bundeswehr zusammenarbeiten und ihre Sprache und Strukturen verstehen wollen.</p>
   <div class="callout"><strong>Kein Angebot der Bundeswehr.</strong> AGAdemie ist ein privates Projekt. Es ist kein Angebot, keine Veröffentlichung und keine offizielle Anwendung der Bundeswehr, des Bundesministeriums der Verteidigung oder einer anderen Dienststelle und steht mit ihnen in keiner Verbindung. Alle Inhalte beruhen auf öffentlich zugänglichen Quellen und können Fehler enthalten. Verbindlich sind allein die offiziellen Quellen.</div>
   <h2 id="fehler">Fehler melden</h2>
-  <p>Unter jeder Lektion, jeder aufgedeckten Lernkarte und jeder beantworteten Quizfrage lässt sich ein Fehler melden. Die Stelle ist dann schon eingetragen, ein Satz dazu genügt.</p>
-  <p>Alles andere, auch Probleme mit der App: <a href="${esc(mailUrl('Rückmeldung','Version: '+VERSION))}">per E-Mail</a> oder mit GitHub-Konto als <a href="${esc(issueUrl('app',{version:VERSION}))}" target="_blank" rel="noopener">öffentliche Meldung auf GitHub</a>.</p>
+  <p>Etwas stimmt nicht, ist veraltet oder unverständlich? Schreiben Sie mir, ein kurzer Satz reicht. Am schnellsten geht es direkt dort, wo es Ihnen auffällt: Unter jeder Lektion, Lernkarte und Quizfrage steht „Fehler gefunden?“. Bei Karten und Fragen erscheint die Zeile, sobald die Antwort zu sehen ist.</p>
+  <p>Etwas funktioniert nicht oder Sie haben eine Idee? Schreiben Sie mir <a href="${esc(mailUrl('Rückmeldung','Version: '+VERSION))}">eine E-Mail</a>. Wer GitHub nutzt, kann es auch <a href="${esc(issueUrl('app',{version:VERSION}))}" target="_blank" rel="noopener">dort melden</a>.</p>
   <h2>Inhalte der App</h2>
   <p>Grundwissen über die Bundeswehr: ihre Stellung im Staat, Strategie, Doktrin und Führen mit Auftrag, NATO und Heimatschutz, Dienstgrade und Abzeichen, Uniformen, Waffen- und Barettfarben, Gliederung, Truppenteile und ihre Kurzbezeichnungen, Stabsabteilungen, Führungsbegriffe, Behörden und Haushalt, das Beschaffungsverfahren PBN, das Ministerium und die Amtsbezeichnungen der Beamten, Anrede, Abkürzungen, NATO-Alphabet, Geheimschutz und die Begriffe der militärischen Digitalisierung. Insgesamt ${n} Karten zu ${LESSONS.length} Lektionen.</p>
   <h3>Grundlagen</h3>

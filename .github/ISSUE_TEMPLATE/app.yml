@@ -1,11 +1,10 @@
 name: Problem mit der App
 description: Etwas funktioniert nicht oder wird falsch angezeigt
-title: "App: "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
-      value: Danke für den Hinweis! Dieses Formular ist öffentlich.
+      value: Danke für den Hinweis!
   - type: textarea
     id: problem
     attributes:
