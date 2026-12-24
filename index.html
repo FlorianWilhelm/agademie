@@ -729,9 +729,10 @@ function suit(k,W=60){
 }
 const suits=items=>`<div class="figs">${items.map(([k,c])=>`<figure style="width:96px">${suit(k,90)}<figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>`;
 // Ehrenzeichen der Bundeswehr schematisch: Medaille oder Kreuz am Band Gold-Rot-Schwarz-Rot-Gold, für Tapferkeit mit Eichenlaub auf dem Band
-let honorN=0;
-function honor(k,W=62){
-  const id='honor'+(++honorN),[c,d]={med:['#b08d57','#5f4522'],bronze:['#b08d57','#5f4522'],silber:['#c3c8cd','#565d66'],gold:['#e0b83c','#7a5a10'],tapf:['#e0b83c','#7a5a10']}[k];
+const METALL={bronze:['#b08d57','#5f4522'],silber:['#c3c8cd','#565d66'],gold:['#e0b83c','#7a5a10']};
+METALL.med=METALL.bronze;METALL.tapf=METALL.gold;
+function honorParts(k){
+  const [c,d]=METALL[k];
   const arm='M25.6 73 Q25 60 19.5 54 H40.5 Q35 60 34.4 73 Z',in4='M27.6 68 Q27.3 61.5 24.6 57 H35.4 Q32.7 61.5 32.4 68 Z';
   const turn=f=>[0,90,180,270].map(r=>`<g transform="rotate(${r} 30 80)">${f}</g>`).join('');
   // Schild: Kranz am Rand, darin das Eiserne Kreuz mit dem Bundesadler
@@ -742,10 +743,36 @@ function honor(k,W=62){
     :turn(`<path d="${arm}" fill="${c}" stroke="${d}" stroke-width=".9" stroke-linejoin="round"/>`)+turn(`<path d="${in4}" fill="none" stroke="${d}" stroke-width=".8"/>`)+shield;
   const leaf='M30 25.4 Q27.5 23.6 27.2 21.4 Q25.6 21.8 25.2 20 Q23.4 20.4 23 22 Q21.2 20.6 20 21.2 Q19.2 19.6 17 19.4 Q17.6 21.4 19 22.2 Q18.8 23.8 20.6 24.4 Q20.8 26.2 22.8 26 Q23.8 27.8 25.6 26.8 Q27.6 27.8 30 26.8 Z';
   const oak=k==='tapf'?[1,-1].map(m=>`<path transform="translate(30 0) scale(${m} 1) translate(-30 0)" d="${leaf}" fill="#f0cf63" stroke="${d}" stroke-width=".5" stroke-linejoin="round"/>`).join(''):'';
+  return {d,shield,body,oak};
+}
+let honorN=0;
+function honor(k,W=62){
+  const id='honor'+(++honorN),{d,body,oak}=honorParts(k);
   return `<svg width="${W}" height="${W*108/60}" viewBox="0 0 60 108" aria-hidden="true"><defs><clipPath id="${id}"><path d="M14 1 H46 V35 L36 49 H24 L14 35 Z"/></clipPath></defs>
    <g clip-path="url(#${id})"><rect x="14" width="32" height="50" fill="#d9ab35"/><rect x="19" width="22" height="50" fill="#c8202b"/><rect x="23" width="14" height="50" fill="#1b1b1b"/></g>
    <path d="M14 1 H46 V35 L36 49 H24 L14 35 Z" fill="none" stroke="var(--line)" stroke-width="1"/>${oak}
    <circle cx="30" cy="51.4" r="2.2" fill="none" stroke="${d}" stroke-width="1.3"/>${body}</svg>`;
+}
+// Bandschnalle: kurzes Stück desselben Bandes mit der Auszeichnung in klein; Sportabzeichen in den olympischen Farben
+function ribbonBar(k,W=96){
+  const sport=k==='sport',[c,d]=METALL[sport?'bronze':k],{shield,body,oak}=honorParts(sport?'bronze':k);
+  const stripes=(sport?[['#2f86c9',0,7],['#e6c229',7,7],['#1b1b1b',14,32],['#2f9150',46,7],['#c8202b',53,7]]
+    :[['#d9ab35',0,8],['#c8202b',8,7],['#1b1b1b',15,30],['#c8202b',45,7],['#d9ab35',52,8]]).map(([f,x,w])=>`<rect x="${x}" width="${w}" height="26" fill="${f}"/>`).join('');
+  const pin=sport?`<ellipse cx="30" cy="13" rx="9.6" ry="11.4" fill="#1b1b1b" stroke="${c}" stroke-width="2.2"/><ellipse cx="30" cy="13" rx="9.6" ry="11.4" fill="none" stroke="${d}" stroke-width="1" stroke-dasharray="1 1.2"/><text x="30" y="15.2" text-anchor="middle" textLength="14.5" lengthAdjust="spacingAndGlyphs" font-family="sans-serif" font-weight="700" font-size="6.4" fill="${c}">DOSB</text>`
+    :k==='tapf'?`<g transform="translate(30 13) scale(1.25) translate(-30 -23.4)">${oak}</g>`
+    :k==='med'?`<g transform="translate(30 13) scale(.92) translate(-30 -80)">${shield}</g>`
+    :`<g transform="translate(30 13) scale(.44) translate(-30 -80)">${body}</g>`;
+  return `<svg width="${W}" height="${W*26/60}" viewBox="0 0 60 26" aria-hidden="true">${stripes}${pin}<rect x=".5" y=".5" width="59" height="25" fill="none" stroke="var(--line)"/></svg>`;
+}
+// Leistungsabzeichen: Bundesadler im ovalen Eichenlaubkranz
+function perfBadge(k,W=58){
+  const [c,d]=METALL[k],both=f=>f+`<g transform="translate(60 0) scale(-1 1)">${f}</g>`;
+  const wing=`<path d="M26.5 27 Q22 25 20 19.5 Q17 17.5 15 20.5 Q12 33 13.5 48 L17 45.5 L18.5 49 L21.5 45 L23.5 47 L27 41 Z" fill="${c}" stroke="${d}" stroke-width=".9" stroke-linejoin="round"/><path d="M16.8 25 Q15.8 35 17 44 M20 27 Q19.2 36 20.6 44 M23.2 29 Q22.8 36 24 43" fill="none" stroke="${d}" stroke-width=".8"/><path d="M27 47 L20 53 M22.5 50.8 L18.4 51 M22.5 50.8 L22.6 55" stroke="${d}" stroke-width="3" stroke-linecap="round"/><path d="M27 47 L20 53 M22.5 50.8 L18.4 51 M22.5 50.8 L22.6 55" stroke="${c}" stroke-width="1.5" stroke-linecap="round"/>`;
+  // Blätter entlang des Kranzes, von unten nach oben zeigend
+  const leaves=both(Array.from({length:12},(_,i)=>{const a=(97+i*14.8)*Math.PI/180,x=30+24.5*Math.cos(a),y=37+31.5*Math.sin(a),w=Math.atan2(31.5*Math.cos(a),-24.5*Math.sin(a))*180/Math.PI;
+    return `<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${w.toFixed(0)})" d="M-4 0 Q-2 -4.4 4.6 -3 Q3.4 -1 5 0 Q3.4 1 4.6 3 Q-2 4.4 -4 0 Z" fill="${c}" stroke="${d}" stroke-width=".7"/>`}).join(''));
+  return `<svg width="${W}" height="${W*74/60}" viewBox="0 0 60 74" aria-hidden="true"><ellipse cx="30" cy="37" rx="24.5" ry="31.5" fill="none" stroke="${d}" stroke-width="6"/>${leaves}${both(wing)}
+   <path d="M30 14 Q34.5 13.6 34.6 18 Q34 22 35 27 Q36.4 36 33 44 L36 57 L30 60 L24 57 L27 44 Q23.6 36 25 27 Q26.6 23 27 20.4 L22.6 19.6 Q25 14.4 30 14 Z" fill="${c}" stroke="${d}" stroke-width=".9" stroke-linejoin="round"/><circle cx="29.2" cy="17.6" r=".9" fill="${d}"/><path d="M30 47 V57" stroke="${d}" stroke-width=".8"/></svg>`;
 }
 const dot=c=>`<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="10" fill="${c}" stroke="var(--line)" stroke-width="1.5"/></svg>`;
 WAFF.slice(0,12).forEach(([f,,t,n])=>add('abz','wf','Waffenfarbe der '+t,f,n));
@@ -1284,15 +1311,12 @@ const LESSONS=[
   <p>Die Barettfarbe fasst mehrere Truppengattungen zu Gruppen zusammen. Grün tragen Jäger und Panzergrenadiere, Schwarz Panzer und Aufklärer, Bordeauxrot Fallschirmjäger, Kommando Spezialkräfte (KSK) und Heeresflieger. Korallenrot steht für die meisten unterstützenden Truppen wie Artillerie, Pioniere und Fernmelder. Die genaue Truppengattung zeigt das Metallabzeichen am Barett.</p>
   <p>Die Gebirgsjäger tragen statt des Baretts die Bergmütze. Wer zum Cyber- und Informationsraum gehört, trägt unabhängig von der Truppengattung ein marineblaues Barett.</p>
   <div class="callout">Luftwaffe und Marine haben keine Truppengattungen und deshalb auch keine bunten Litzen. Die Luftwaffe trägt meist das blaue Schiffchen, die Marine hat am Dienstanzug keine Kragenspiegel. Alle Farben stehen unter <a href="#/nachschlagen/abzeichen/waffenfarben">Nachschlagen → Waffenfarben</a>.</div>`},
- {id:'anrede',t:'Anrede und Umgang',d:'Anrede, Zeremonien, ungeschriebene Regeln, Auftreten und Sprache im Dienst',b:()=>`
+ {id:'anrede',t:'Anrede und Umgang',d:'Anrede, Zeremonien, ungeschriebene Regeln, Sprache und Auszeichnungen',b:()=>`
   <p>Angesprochen wird mit Herr oder Frau und dem Dienstgrad, gegebenenfalls mit Nachnamen: „Herr Oberstleutnant“, „Frau Hauptmann Müller“. Dienstgrade bleiben grammatisch männlich, eine „Hauptfrau“ gibt es nicht.</p>
   <p>Alle Generale werden mit „Herr General“ bzw. „Frau General“ angesprochen, auch Brigadegeneral, Generalmajor und Generalleutnant. Der Plural lautet in der Bundeswehr Generale. Ranghöchster Soldat ist der Generalinspekteur der Bundeswehr.</p>
   <p>Sanitätsoffiziere werden mit ihrem eigenen Dienstgrad angesprochen, etwa „Herr Oberstabsarzt“ oder „Frau Generalarzt“.</p>
   <h3>Gelöbnis, Eid und Zeremonien</h3>
   <p>Wehrdienstleistende legen ein feierliches Gelöbnis ab, Soldaten auf Zeit und Berufssoldaten schwören den Diensteid (§ 9 Soldatengesetz). Die höchste militärische Zeremonie ist der Große Zapfenstreich, etwa zur Verabschiedung von Bundespräsidenten, Bundeskanzlern oder Verteidigungsministern.</p>
-  <p>An der Uniform zeigen Tätigkeitsabzeichen eine Qualifikation oder Verwendung, etwa als Fallschirmspringer. Die Einsatzmedaille erhält, wer an einem Auslandseinsatz teilgenommen hat. Das Ehrenzeichen der Bundeswehr gibt es als Ehrenmedaille und als Ehrenkreuz in Bronze, Silber und Gold. Die höchste Stufe ist seit 2008 das Ehrenkreuz der Bundeswehr für Tapferkeit.</p>
-  <div class="figs">${[['med','Ehren­medaille'],['bronze','Ehrenkreuz in Bronze'],['silber','Ehrenkreuz in Silber'],['gold','Ehrenkreuz in Gold'],['tapf','Ehrenkreuz für Tapferkeit']].map(([k,c])=>`<figure style="width:80px">${honor(k)}<figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>
-  <p>Alle Stufen hängen am gleichen Band in Schwarz, Rot und Gold. Das Ehrenkreuz für Tapferkeit sieht aus wie das Ehrenkreuz in Gold, trägt aber zusätzlich goldenes Eichenlaub auf dem Band.</p>
   <h3>Ungeschriebene Regeln</h3>
   <p>Neben Gesetzen und Vorschriften prägen Merksätze den Alltag, die jeder Soldat schon in der Grundausbildung hört. Meist stehen sie in keiner Vorschrift. Sie fassen Erfahrungen aus Ausbildung und Einsatz in wenige Worte und werden von Ausbildern an jeden neuen Jahrgang weitergegeben. Wer sie kennt, versteht, warum Soldaten oft früher da sind, auch Kleinigkeiten melden oder gelassen bleiben, wenn sich der Plan ändert.</p>
   <ol class="ladder">
@@ -1320,7 +1344,26 @@ const LESSONS=[
    <li><strong>Direktes Feedback</strong><span>Kritik wird ohne Beschönigung ausgesprochen und gilt der Sache, nicht der Person. Nach Übungen werden Fehler in einer Auswertung offen benannt. Daher stammt das Wort „Manöverkritik“, das längst auch außerhalb der Bundeswehr gebraucht wird.</span></li>
    <li><strong>Lieber entscheiden als zögern</strong><span>Eine Entscheidung trotz Unsicherheit gilt als besser als keine. Schon preußische Vorschriften vom Anfang des 20. Jahrhunderts hielten fest, dass „Unterlassen und Versäumnis eine schwerere Belastung bilden als Fehlgreifen in der Wahl der Mittel“.</span></li>
    <li><strong>Wirkung nach außen</strong><span>Der Ton wirkt auf Außenstehende oft schroff, ist aber selten persönlich gemeint. Umgekehrt gilt langes Drumherumreden in der Truppe schnell als unklar oder unsicher.</span></li>
-  </ol>`},
+  </ol>
+  <h3>Auszeichnungen und Abzeichen</h3>
+  <p>An der Uniform lässt sich ablesen, was jemand geleistet hat oder kann. Vier Arten begegnen einem oft:</p>
+  <ol class="ladder">
+   <li><strong>Ehrenzeichen der Bundeswehr</strong><span>Für treue Pflichterfüllung, besondere Leistungen und Tapferkeit</span></li>
+   <li><strong>Einsatz&shy;medaille</strong><span>Für die Teilnahme an einem Auslandseinsatz</span></li>
+   <li><strong>Leistungs&shy;abzeichen</strong><span>Für bestandene Prüfungen in Fitness und soldatischem Können</span></li>
+   <li><strong>Tätigkeits&shy;abzeichen</strong><span>Zeigt eine Qualifikation oder Verwendung, etwa als Fallschirmspringer</span></li>
+  </ol>
+  <h3>Das Ehrenzeichen: fünf Stufen</h3>
+  <p>Das Ehrenzeichen der Bundeswehr gibt es als Ehrenmedaille und als Ehrenkreuz in Bronze, Silber und Gold. Die höchste Stufe ist seit 2008 das Ehrenkreuz der Bundeswehr für Tapferkeit.</p>
+  <div class="figs">${[['med','Ehren­medaille'],['bronze','Ehrenkreuz in Bronze'],['silber','Ehrenkreuz in Silber'],['gold','Ehrenkreuz in Gold'],['tapf','Ehrenkreuz für Tapferkeit']].map(([k,c])=>`<figure style="width:80px">${honor(k)}<figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>
+  <p>Alle Stufen hängen am gleichen Band in Schwarz, Rot und Gold. Das Ehrenkreuz für Tapferkeit sieht aus wie das Ehrenkreuz in Gold, trägt aber zusätzlich goldenes Eichenlaub auf dem Band.</p>
+  <h3>Die Bandschnalle: Medaille in Kurzfassung</h3>
+  <p>Am Dienstanzug sieht man meist nicht die ganze Medaille, sondern nur die <em>Bandschnalle</em>. Sie ist die Kurzfassung, ähnlich einem Vorschaubild: ein schmales Stück desselben Bandes, darauf die Auszeichnung in klein. Beim Ehrenkreuz für Tapferkeit sitzt dort statt des kleinen Kreuzes das Eichenlaub. Wer mehrere Auszeichnungen hat, trägt die Bänder nebeneinander über der linken Brusttasche.</p>
+  <div class="figs">${[['med','Ehren­medaille'],['gold','Ehrenkreuz in Gold'],['tapf','Ehrenkreuz für Tapferkeit'],['sport','Deutsches Sport­abzeichen']].map(([k,c])=>`<figure style="width:104px">${ribbonBar(k)}<figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>
+  <p>Auch das Deutsche Sportabzeichen, eine zivile Auszeichnung des Deutschen Olympischen Sportbunds (DOSB), darf als Bandschnalle an der Uniform getragen werden.</p>
+  <h3>Das Leistungsabzeichen: Bronze, Silber, Gold</h3>
+  <p>Auf der linken Brusttasche sitzt das <em>Leistungsabzeichen</em> der Bundeswehr: der Bundesadler im ovalen Eichenlaubkranz. Es ist kein Orden, sondern der Nachweis bestandener Prüfungen, darunter Marsch mit Gepäck, Fitnesstest, Kleiderschwimmen und Schießen. Die schwächste Einzelleistung bestimmt, ob es Bronze, Silber oder Gold wird.</p>
+  <div class="figs">${[['bronze','Bronze'],['silber','Silber'],['gold','Gold']].map(([k,c])=>`<figure style="width:62px">${perfBadge(k)}<figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>`},
  {id:'ministerium',t:'Ministerium und Verwaltung',d:'Aufbau des Ministeriums, Amtsbezeichnungen, Erlass und Weisung, Versetzungen',b:()=>`
   <p>Nicht jeder in der Bundeswehr trägt Uniform. Im Verteidigungsministerium und in den Bundesämtern arbeiten Soldaten, Beamte und Tarifbeschäftigte Tür an Tür, oft im selben Referat. Dort gelten eigene Regeln für Aufbau, Ämter und Arbeitsweise.</p>
   <h3>Die Leitung des Ministeriums</h3>
