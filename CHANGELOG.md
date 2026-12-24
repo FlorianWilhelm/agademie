@@ -4,7 +4,7 @@ Neue Einträge kommen unter „Unveröffentlicht“. `release.sh` ersetzt die Ü
 beim Veröffentlichen durch Version und Datum und schreibt die letzten drei Versionen
 per `changes.sh` in `index.html`, die Hilfe-Seite der App zeigt sie an.
 
-## Unveröffentlicht
+## 1.0.1 (2026-12-24)
 
 - Hilfe: Neuer Abschnitt „Autor und Impressum“ mit Links auf Impressum und Datenschutzerklärung. Die Lektionsseiten unter florianwilhelm.info/agademie/grundlagen/ verlinken beides am Seitenende
 
