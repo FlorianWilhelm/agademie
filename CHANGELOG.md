@@ -4,6 +4,11 @@ Neue Einträge kommen unter „Unveröffentlicht“. `release.sh` ersetzt die Ü
 beim Veröffentlichen durch Version und Datum und schreibt die letzten drei Versionen
 per `changes.sh` in `index.html`, die Hilfe-Seite der App zeigt sie an.
 
+## Unveröffentlicht
+
+- Lektion „Anrede und Umgang“: Die beiden Sonderformen des Ehrenkreuzes mit rotem Rand, in Silber und in Gold, sind jetzt erklärt und gezeichnet
+- Lektion „Anrede und Umgang“: Neuer Abschnitt zur Einsatzmedaille am Beispiel Afghanistan (ISAF), mit Zeichnungen, den Stufen nach Einsatztagen und der Stufe „Gefecht“
+
 ## 1.1 (2026-12-24)
 
 - Lektion „Anrede und Umgang“: Die fünf Stufen des Ehrenzeichens der Bundeswehr sind jetzt als stilisierte Zeichnungen zu sehen, von der Ehrenmedaille bis zum Ehrenkreuz für Tapferkeit mit dem Eichenlaub auf dem Band

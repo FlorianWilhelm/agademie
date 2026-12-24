@@ -732,9 +732,9 @@ function suit(k,W=60){
 const suits=items=>`<div class="figs">${items.map(([k,c])=>`<figure style="width:96px">${suit(k,90)}<figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>`;
 // Ehrenzeichen der Bundeswehr schematisch: Medaille oder Kreuz am Band Gold-Rot-Schwarz-Rot-Gold, für Tapferkeit mit Eichenlaub auf dem Band
 const METALL={bronze:['#b08d57','#5f4522'],silber:['#c3c8cd','#565d66'],gold:['#e0b83c','#7a5a10']};
-METALL.med=METALL.bronze;METALL.tapf=METALL.gold;
+METALL.med=METALL.bronze;METALL.tapf=METALL.goldrot=METALL.gold;METALL.silberrot=METALL.silber; // …rot: Sonderform mit rotem Rand
 function honorParts(k){
-  const [c,d]=METALL[k];
+  const [c,d]=METALL[k],red=k.endsWith('rot');
   const arm='M25.6 73 Q25 60 19.5 54 H40.5 Q35 60 34.4 73 Z',in4='M27.6 68 Q27.3 61.5 24.6 57 H35.4 Q32.7 61.5 32.4 68 Z';
   const turn=f=>[0,90,180,270].map(r=>`<g transform="rotate(${r} 30 80)">${f}</g>`).join('');
   // Schild: Kranz am Rand, darin das Eiserne Kreuz mit dem Bundesadler
@@ -742,7 +742,7 @@ function honorParts(k){
     +turn('<path d="M29 79 Q28.6 75 27 73 H33 Q31.4 75 31 79 Z" fill="none" stroke="'+d+'" stroke-width=".5"/>')
     +`<path d="M30 75.2 L31.3 76 L30.8 77 Q33 75.8 34.6 76.6 Q34.8 80 31.6 82 L32.6 84.6 L30 83.8 L27.4 84.6 L28.4 82 Q25.2 80 25.4 76.6 Q27 75.8 29.2 77 L28.9 75.8 Z" fill="${d}"/>`;
   const body=k==='med'?`<g transform="translate(30 76) scale(1.95) translate(-30 -80)">${shield}</g>`
-    :turn(`<path d="${arm}" fill="${c}" stroke="${d}" stroke-width=".9" stroke-linejoin="round"/>`)+turn(`<path d="${in4}" fill="none" stroke="${d}" stroke-width=".8"/>`)+shield;
+    :turn(`<path d="${arm}" fill="${red?'#c8202b':c}" stroke="${d}" stroke-width=".9" stroke-linejoin="round"/>`)+turn(`<path d="${in4}" fill="${red?c:'none'}" stroke="${d}" stroke-width=".8"/>`)+shield;
   const leaf='M30 25.4 Q27.5 23.6 27.2 21.4 Q25.6 21.8 25.2 20 Q23.4 20.4 23 22 Q21.2 20.6 20 21.2 Q19.2 19.6 17 19.4 Q17.6 21.4 19 22.2 Q18.8 23.8 20.6 24.4 Q20.8 26.2 22.8 26 Q23.8 27.8 25.6 26.8 Q27.6 27.8 30 26.8 Z';
   const oak=k==='tapf'?[1,-1].map(m=>`<path transform="translate(30 0) scale(${m} 1) translate(-30 0)" d="${leaf}" fill="#f0cf63" stroke="${d}" stroke-width=".5" stroke-linejoin="round"/>`).join(''):'';
   return {d,shield,body,oak};
@@ -766,16 +766,33 @@ function ribbonBar(k,W=96){
     :`<g transform="translate(30 13) scale(.44) translate(-30 -80)">${body}</g>`;
   return `<svg width="${W}" height="${W*26/60}" viewBox="0 0 60 26" aria-hidden="true">${stripes}${pin}<rect x=".5" y=".5" width="59" height="25" fill="none" stroke="var(--line)"/></svg>`;
 }
+// Bundesadler, gemeinsam für Leistungsabzeichen und Einsatzmedaille
+function eagle(c,d){
+  const wing=`<path d="M26.5 27 Q22 25 20 19.5 Q17 17.5 15 20.5 Q12 33 13.5 48 L17 45.5 L18.5 49 L21.5 45 L23.5 47 L27 41 Z" fill="${c}" stroke="${d}" stroke-width=".9" stroke-linejoin="round"/><path d="M16.8 25 Q15.8 35 17 44 M20 27 Q19.2 36 20.6 44 M23.2 29 Q22.8 36 24 43" fill="none" stroke="${d}" stroke-width=".8"/><path d="M27 47 L20 53 M22.5 50.8 L18.4 51 M22.5 50.8 L22.6 55" stroke="${d}" stroke-width="3" stroke-linecap="round"/><path d="M27 47 L20 53 M22.5 50.8 L18.4 51 M22.5 50.8 L22.6 55" stroke="${c}" stroke-width="1.5" stroke-linecap="round"/>`;
+  return `${wing}<g transform="translate(60 0) scale(-1 1)">${wing}</g><path d="M30 14 Q34.5 13.6 34.6 18 Q34 22 35 27 Q36.4 36 33 44 L36 57 L30 60 L24 57 L27 44 Q23.6 36 25 27 Q26.6 23 27 20.4 L22.6 19.6 Q25 14.4 30 14 Z" fill="${c}" stroke="${d}" stroke-width=".9" stroke-linejoin="round"/><circle cx="29.2" cy="17.6" r=".9" fill="${d}"/><path d="M30 47 V57" stroke="${d}" stroke-width=".8"/>`;
+}
 // Leistungsabzeichen: Bundesadler im ovalen Eichenlaubkranz
 function perfBadge(k,W=58){
   const [c,d]=METALL[k],both=f=>f+`<g transform="translate(60 0) scale(-1 1)">${f}</g>`;
-  const wing=`<path d="M26.5 27 Q22 25 20 19.5 Q17 17.5 15 20.5 Q12 33 13.5 48 L17 45.5 L18.5 49 L21.5 45 L23.5 47 L27 41 Z" fill="${c}" stroke="${d}" stroke-width=".9" stroke-linejoin="round"/><path d="M16.8 25 Q15.8 35 17 44 M20 27 Q19.2 36 20.6 44 M23.2 29 Q22.8 36 24 43" fill="none" stroke="${d}" stroke-width=".8"/><path d="M27 47 L20 53 M22.5 50.8 L18.4 51 M22.5 50.8 L22.6 55" stroke="${d}" stroke-width="3" stroke-linecap="round"/><path d="M27 47 L20 53 M22.5 50.8 L18.4 51 M22.5 50.8 L22.6 55" stroke="${c}" stroke-width="1.5" stroke-linecap="round"/>`;
   // Blätter entlang des Kranzes, von unten nach oben zeigend
   const leaves=both(Array.from({length:12},(_,i)=>{const a=(97+i*14.8)*Math.PI/180,x=30+24.5*Math.cos(a),y=37+31.5*Math.sin(a),w=Math.atan2(31.5*Math.cos(a),-24.5*Math.sin(a))*180/Math.PI;
     return `<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${w.toFixed(0)})" d="M-4 0 Q-2 -4.4 4.6 -3 Q3.4 -1 5 0 Q3.4 1 4.6 3 Q-2 4.4 -4 0 Z" fill="${c}" stroke="${d}" stroke-width=".7"/>`}).join(''));
-  return `<svg width="${W}" height="${W*74/60}" viewBox="0 0 60 74" aria-hidden="true"><ellipse cx="30" cy="37" rx="24.5" ry="31.5" fill="none" stroke="${d}" stroke-width="6"/>${leaves}${both(wing)}
-   <path d="M30 14 Q34.5 13.6 34.6 18 Q34 22 35 27 Q36.4 36 33 44 L36 57 L30 60 L24 57 L27 44 Q23.6 36 25 27 Q26.6 23 27 20.4 L22.6 19.6 Q25 14.4 30 14 Z" fill="${c}" stroke="${d}" stroke-width=".9" stroke-linejoin="round"/><circle cx="29.2" cy="17.6" r=".9" fill="${d}"/><path d="M30 47 V57" stroke="${d}" stroke-width=".8"/></svg>`;
+  return `<svg width="${W}" height="${W*74/60}" viewBox="0 0 60 74" aria-hidden="true"><ellipse cx="30" cy="37" rx="24.5" ry="31.5" fill="none" stroke="${d}" stroke-width="6"/>${leaves}${eagle(c,d)}</svg>`;
 }
+// Einsatzmedaille: rotes Band mit schwarz-rot-goldenem Saum, darauf die Spange mit dem Namen des Einsatzes
+const opStripes=(x,w,h)=>[['#1b1b1b',0,1],['#c8202b',.085,.83],['#d9ab35',.18,.64],['#c8202b',.27,.46]].map(([f,a,b])=>`<rect x="${x+w*a}" width="${w*b}" height="${h}" fill="${f}"/>`).join('');
+const opClasp=(k,t,y,w,h)=>{const [c,d]=METALL[k];return `<rect x="${30-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx=".6" fill="${d}" stroke="${c}" stroke-width="1"/><text x="30" y="${y+h*.27}" text-anchor="middle" textLength="${w*.74}" font-family="sans-serif" font-weight="700" font-size="${h*.74}" fill="${c}">${t}</text>`};
+let opN=0;
+function opMedal(k,t,W=62){
+  const id='op'+(++opN),[c,d]=METALL[k],rib='M14 1 H46 V35 L36 49 H24 L14 35 Z';
+  const leaves=Array.from({length:14},(_,i)=>{const a=(100+i*11.6)*Math.PI/180,x=30+18.4*Math.cos(a),y=75+18.4*Math.sin(a);
+    return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="1.9" ry=".9" transform="rotate(${(a*180/Math.PI+90+(i%2?24:-24)).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${d}"/>`}).join('');
+  return `<svg width="${W}" height="${W*108/60}" viewBox="0 0 60 108" aria-hidden="true"><defs><clipPath id="${id}"><path d="${rib}"/></clipPath></defs>
+   <g clip-path="url(#${id})">${opStripes(14,32,50)}</g><path d="${rib}" fill="none" stroke="var(--line)" stroke-width="1"/>${opClasp(k,t,17,22,8)}
+   <circle cx="30" cy="51.4" r="2.2" fill="none" stroke="${d}" stroke-width="1.3"/><circle cx="30" cy="75" r="21.4" fill="${c}" stroke="${d}" stroke-width="1.4"/>${leaves}<g transform="translate(60 0) scale(-1 1)">${leaves}</g>
+   <g transform="translate(30 75) scale(.6) translate(-30 -37)">${eagle(c,d)}</g></svg>`;
+}
+const opBar=(k,t,W=96)=>`<svg width="${W}" height="${W*26/60}" viewBox="0 0 60 26" aria-hidden="true">${opStripes(0,60,26)}${opClasp(k,t,13,33,10.5)}<rect x=".5" y=".5" width="59" height="25" fill="none" stroke="var(--line)"/></svg>`;
 // Springerabzeichen: Fallschirm im Eichenlaubkranz zwischen zwei Schwingen
 function jumpBadge(k,W=100){
   const [c,d]=METALL[k];
@@ -1370,9 +1387,16 @@ const LESSONS=[
   <p>Das Ehrenzeichen der Bundeswehr gibt es als Ehrenmedaille und als Ehrenkreuz in Bronze, Silber und Gold. Die höchste Stufe ist seit 2008 das Ehrenkreuz der Bundeswehr für Tapferkeit.</p>
   <div class="figs">${[['med','Ehren­medaille'],['bronze','Ehrenkreuz in Bronze'],['silber','Ehrenkreuz in Silber'],['gold','Ehrenkreuz in Gold'],['tapf','Ehrenkreuz für Tapferkeit']].map(([k,c])=>`<figure style="width:80px">${honor(k)}<figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>
   <p>Alle Stufen hängen am gleichen Band in Schwarz, Rot und Gold. Das Ehrenkreuz für Tapferkeit sieht aus wie das Ehrenkreuz in Gold, trägt aber zusätzlich goldenes Eichenlaub auf dem Band.</p>
+  <p>Ebenfalls 2008 kamen zwei Sonderformen mit rotem Rand hinzu. Sie würdigen herausragende Einzeltaten: in Silber ohne Gefahr für Leib und Leben, in Gold unter Gefahr für das eigene Leben.</p>
+  <div class="figs">${[['silberrot','Silber mit rotem Rand'],['goldrot','Gold mit rotem Rand']].map(([k,c])=>`<figure style="width:80px">${honor(k)}<figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>
+  <h3>Die Einsatzmedaille: Beispiel Afghanistan</h3>
+  <p>Die Einsatzmedaille gibt es seit 1996. Vorn zeigt sie den Bundesadler mit Lorbeerzweigen, das rote Band hat einen schwarz-rot-goldenen Saum. Ein Metallstreifen auf dem Band, die Spange, nennt den Einsatz. Inzwischen gibt es mehr als 90 verschiedene Einsatzmedaillen.</p>
+  <div class="figs">${[['bronze','Bronze: 30 Tage'],['silber','Silber: 360 Tage'],['gold','Gold: 690 Tage']].map(([k,c])=>`<figure style="width:80px">${opMedal(k,'ISAF')}<figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>
+  <p>Im Beispiel steht dort ISAF, kurz für International Security Assistance Force. So hieß bis Ende 2014 der internationale Einsatz in Afghanistan, der größte in der Geschichte der Bundeswehr. Die Stufe richtet sich nach den Tagen im Einsatz, die nicht am Stück geleistet sein müssen.</p>
+  <p>Eine besondere Stufe ist seit 2010 die Einsatzmedaille „Gefecht“. Sie geht auf die Kämpfe in Afghanistan zurück und hängt nicht von der Zahl der Einsatztage ab.</p>
   <h3>Die Bandschnalle: Medaille in Kurzfassung</h3>
-  <p>Am Dienstanzug sieht man meist nicht die ganze Medaille, sondern nur die <em>Bandschnalle</em>. Sie ist die Kurzfassung, ähnlich einem Vorschaubild: ein schmales Stück desselben Bandes, darauf die Auszeichnung in klein. Beim Ehrenkreuz für Tapferkeit sitzt dort statt des kleinen Kreuzes das Eichenlaub. Wer mehrere Auszeichnungen hat, trägt die Bänder nebeneinander über der linken Brusttasche.</p>
-  <div class="figs">${[['med','Ehren­medaille'],['gold','Ehrenkreuz in Gold'],['tapf','Ehrenkreuz für Tapferkeit'],['sport','Deutsches Sport­abzeichen']].map(([k,c])=>`<figure style="width:104px">${ribbonBar(k)}<figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>
+  <p>Am Dienstanzug sieht man meist nicht die ganze Medaille, sondern nur die <em>Bandschnalle</em>. Sie ist die Kurzfassung, ähnlich einem Vorschaubild: ein schmales Stück desselben Bandes, darauf die Auszeichnung in klein. Beim Ehrenkreuz für Tapferkeit sitzt dort statt des kleinen Kreuzes das Eichenlaub, bei der Einsatzmedaille die Spange. Wer mehrere Auszeichnungen hat, trägt die Bänder nebeneinander über der linken Brusttasche.</p>
+  <div class="figs">${[['med','Ehren­medaille'],['gold','Ehrenkreuz in Gold'],['tapf','Ehrenkreuz für Tapferkeit'],['isaf','Einsatz­medaille ISAF'],['sport','Deutsches Sport­abzeichen']].map(([k,c])=>`<figure style="width:104px">${k==='isaf'?opBar('bronze','ISAF'):ribbonBar(k)}<figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>
   <p>Auch das Deutsche Sportabzeichen, eine zivile Auszeichnung des Deutschen Olympischen Sportbunds (DOSB), darf als Bandschnalle an der Uniform getragen werden.</p>
   <h3>Das Leistungsabzeichen: Bronze, Silber, Gold</h3>
   <p>Auf der linken Brusttasche sitzt das <em>Leistungsabzeichen</em> der Bundeswehr: der Bundesadler im ovalen Eichenlaubkranz. Es ist kein Orden, sondern der Nachweis bestandener Prüfungen, darunter Marsch mit Gepäck, Fitnesstest, Kleiderschwimmen und Schießen. Die schwächste Einzelleistung bestimmt, ob es Bronze, Silber oder Gold wird.</p>
