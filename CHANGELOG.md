@@ -7,6 +7,7 @@ per `changes.sh` in `index.html`, die Hilfe-Seite der App zeigt sie an.
 ## 1.0.1 (2026-12-24)
 
 - Hilfe: Neuer Abschnitt „Autor und Impressum“ mit Links auf Impressum und Datenschutzerklärung. Die Lektionsseiten unter florianwilhelm.info/agademie/grundlagen/ verlinken beides am Seitenende
+- Fehler melden geht jetzt direkt an der Stelle: Unter jeder Lektion, aufgedeckten Lernkarte und beantworteten Quizfrage öffnet ein Link eine E-Mail oder ein Formular auf GitHub, in denen die Stelle schon eingetragen ist. Per E-Mail ist kein Konto nötig
 
 ## 1.0 (2026-12-05)
 

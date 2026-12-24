@@ -97,6 +97,8 @@ dialog::backdrop{background:rgba(8,16,30,.55)}
 .help h3:not(.lg){font:600 20px/1.2 var(--head);margin:16px 0 4px}
 .help .callout{margin:14px 0}
 .help p{margin:0 0 10px}
+.report{margin:18px 0 0;text-align:center}
+.report a{display:inline-block;padding:11px 6px}
 .changes{margin:0 0 10px;padding-left:20px;font-size:15px;color:var(--muted)}
 .changes li{margin:2px 0}
 .chip{flex:none;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:15px;white-space:nowrap}
@@ -237,6 +239,7 @@ document.getElementById('ver').textContent=`v${VERSION} · ${UPDATED}`;
 const CHANGES=[
 {v:"1.0.1",d:"2026-12-24",items:[
 "Hilfe: Neuer Abschnitt „Autor und Impressum“ mit Links auf Impressum und Datenschutzerklärung. Die Lektionsseiten unter florianwilhelm.info/agademie/grundlagen/ verlinken beides am Seitenende",
+"Fehler melden geht jetzt direkt an der Stelle: Unter jeder Lektion, aufgedeckten Lernkarte und beantworteten Quizfrage öffnet ein Link eine E-Mail oder ein Formular auf GitHub, in denen die Stelle schon eingetragen ist. Per E-Mail ist kein Konto nötig",
 ]},
 {v:"1.0",d:"2026-12-05",items:[
 "Lektion „Feldanzug und Dienstanzug“: Das Tarnmuster Flecktarn wird jetzt ausdrücklich vorgestellt, dazu der beschlossene Nachfolger Multitarn mit dem Beginn der Umrüstung ab 2028. Zwei neue Lernkarten fragen nach beiden Mustern",
@@ -1647,6 +1650,12 @@ function questionHTML(c){
   return h;
 }
 
+/* ---------- Fehler melden: vorausgefüllte E-Mail (ohne Konto) oder GitHub-Formular aus .github/ISSUE_TEMPLATE ---------- */
+const issueUrl=(form,felder)=>'https://github.com/FlorianWilhelm/agademie/issues/new?'+new URLSearchParams({template:form+'.yml',...felder});
+const mailUrl=(titel,stelle)=>'mailto:agademie@florianwilhelm.info?subject='+encodeURIComponent('AGAdemie: '+titel)+'&body='+encodeURIComponent('Was stimmt nicht?\n\n\n\n'+stelle).replace(/%0A/g,'%0D%0A');
+const reportHTML=(titel,stelle,ver)=>`<p class="small report">Fehler gefunden? <a href="${esc(mailUrl(titel,stelle+(ver?'\nVersion: '+ver:'')))}">Per E-Mail melden</a> <a href="${esc(issueUrl('inhalt',{title:'Inhalt: '+titel,stelle,...(ver?{version:ver}:{})}))}" target="_blank" rel="noopener">Auf GitHub melden</a></p>`;
+const reportCard=c=>reportHTML(topicName(c.lesson),`Lektion: ${topicName(c.lesson)}\nFrage: ${c.q}\nAntwort: ${c.a}`,VERSION);
+
 /* ---------- Ansichten ---------- */
 const sure=cs=>cs.filter(c=>boxOf(c)>=3).length;
 function topicRows(){
@@ -1680,7 +1689,7 @@ function renderLearn(){
   const ans=revealed?`<div class="ans"><p class="a">${c.kind==='symrev'||c.kind.startsWith('abzrev')?'':esc(c.a)}</p>${full?`<p class="full">${esc(full)}</p>`:''}${c.kind.startsWith('abzrev')?`<div class="fig">${insignia(c.a,84)}</div>`:''}${c.kind==='symrev'?`<div class="fig" style="color:var(--frame)">${unitSym(c.a,72)}</div>`:''}${c.note?`<p class="note">${esc(c.note)}</p>`:''}</div>`:'';
   const act=revealed?`<div class="actions"><button class="btn again" data-act="again">Nochmal</button><button class="btn ok" data-act="ok">Gewusst</button></div>`
                     :`<div class="actions"><button class="btn primary" data-act="reveal">Antwort zeigen</button></div>`;
-  return `<div class="card"><p class="deckname">${esc(topicName(c.lesson))}, Fach ${boxOf(c)+1} von 5</p>${questionHTML(c)}${ans}</div>${act}${boxesHTML()}`;
+  return `<div class="card"><p class="deckname">${esc(topicName(c.lesson))}, Fach ${boxOf(c)+1} von 5</p>${questionHTML(c)}${ans}</div>${act}${boxesHTML()}${revealed?reportCard(c):''}`;
 }
 function newQuiz(){
   const qs=shuffle(pool()).slice(0,10).map(c=>({c,opts:shuffle([c.a,...distractors(c)]),chosen:null}));
@@ -1702,7 +1711,7 @@ function renderQuiz(){
      <p class="deckname">Frage ${quiz.i+1} von ${quiz.qs.length}, ${esc(topicName(q.c.lesson))}</p>${questionHTML(q.c)}
      ${done&&q.c.note?`<p class="note" style="margin-top:14px">${esc(q.c.note)}</p>`:''}</div>
      <div class="opts${isImg?' img':''}">${opts}</div>
-     ${done?`<div class="actions"><button class="btn primary" data-act="next">${quiz.i+1<quiz.qs.length?'Nächste Frage':'Ergebnis zeigen'}</button></div>`:''}`;
+     ${done?`<div class="actions"><button class="btn primary" data-act="next">${quiz.i+1<quiz.qs.length?'Nächste Frage':'Ergebnis zeigen'}</button></div>${reportCard(q.c)}`:''}`;
 }
 const oaTag=' <abbr class="tag" title="Offizieranwärter">OA</abbr>';
 const insFig=(t,n,c=n)=>`<figure>${insignia(t+':'+n,52)}<figcaption>${esc(trenn(c))}</figcaption></figure>`;
@@ -1786,7 +1795,7 @@ function renderBasics(){
       <p class="small" style="margin:10px 0 0">Lektion ${i+1} von ${LESSONS.length}</p><h2>${esc(L.t)}</h2>${L.b()}
       <div class="actions"><div class="duo"><button class="btn primary" data-practice="${L.id}">Mit Lernkarten üben</button><button class="btn primary" data-practice="${L.id}" data-pm="quiz">Im Quiz prüfen</button></div>
       <div class="pager">${pv?`<button class="btn ghost prev" data-lesson="${pv.id}"><small>Zurück</small>${esc(pv.t)}</button>`:''}
-      ${nx?`<button class="btn ghost next" data-lesson="${nx.id}"><small>Weiter</small>${esc(nx.t)}</button>`:''}</div></div></div>`;
+      ${nx?`<button class="btn ghost next" data-lesson="${nx.id}"><small>Weiter</small>${esc(nx.t)}</button>`:''}</div></div>${reportHTML(L.t,'Lektion: '+L.t,VERSION)}</div>`;
   }
   const n=LESSONS.filter(l=>store.read[l.id]).length;
   return `<p class="intro">${LESSONS.length} kurze Lektionen vermitteln das Grundwissen. Danach festigen Lernkarten und Quiz das Gelernte. ${n} von ${LESSONS.length} gelesen.</p>
@@ -1806,7 +1815,10 @@ function renderHelp(){
   return `<div class="help"><button class="back" data-back="1">Zurück zu ${{basics:'Grundlagen',learn:'Lernkarten',quiz:'Quiz',ref:'Nachschlagen'}[MODES[helpFrom.split('/')[1]]]}</button>
   <h2>Was ist AGAdemie?</h2>
   <p>AGA steht für Allgemeine Grundausbildung. AGAdemie ist die zivile Variante: für alle, die mit der Bundeswehr zusammenarbeiten und ihre Sprache und Strukturen verstehen wollen.</p>
-  <div class="callout"><strong>Kein Angebot der Bundeswehr.</strong> AGAdemie ist ein privates Projekt. Es ist kein Angebot, keine Veröffentlichung und keine offizielle Anwendung der Bundeswehr, des Bundesministeriums der Verteidigung oder einer anderen Dienststelle und steht mit ihnen in keiner Verbindung. Alle Inhalte beruhen auf öffentlich zugänglichen Quellen und können Fehler enthalten. Verbindlich sind allein die offiziellen Quellen. Fehler gefunden? Gern als <a href="https://github.com/FlorianWilhelm/agademie/issues">Issue auf GitHub</a> melden.</div>
+  <div class="callout"><strong>Kein Angebot der Bundeswehr.</strong> AGAdemie ist ein privates Projekt. Es ist kein Angebot, keine Veröffentlichung und keine offizielle Anwendung der Bundeswehr, des Bundesministeriums der Verteidigung oder einer anderen Dienststelle und steht mit ihnen in keiner Verbindung. Alle Inhalte beruhen auf öffentlich zugänglichen Quellen und können Fehler enthalten. Verbindlich sind allein die offiziellen Quellen.</div>
+  <h2 id="fehler">Fehler melden</h2>
+  <p>Unter jeder Lektion, jeder aufgedeckten Lernkarte und jeder beantworteten Quizfrage lässt sich ein Fehler melden. Die Stelle ist dann schon eingetragen, ein Satz dazu genügt.</p>
+  <p>Alles andere, auch Probleme mit der App: <a href="${esc(mailUrl('Rückmeldung','Version: '+VERSION))}">per E-Mail</a> oder mit GitHub-Konto als <a href="${esc(issueUrl('app',{version:VERSION}))}" target="_blank" rel="noopener">öffentliche Meldung auf GitHub</a>.</p>
   <h2>Inhalte der App</h2>
   <p>Grundwissen über die Bundeswehr: ihre Stellung im Staat, Strategie, Doktrin und Führen mit Auftrag, NATO und Heimatschutz, Dienstgrade und Abzeichen, Uniformen, Waffen- und Barettfarben, Gliederung, Truppenteile und ihre Kurzbezeichnungen, Stabsabteilungen, Führungsbegriffe, Behörden und Haushalt, das Beschaffungsverfahren PBN, das Ministerium und die Amtsbezeichnungen der Beamten, Anrede, Abkürzungen, NATO-Alphabet, Geheimschutz und die Begriffe der militärischen Digitalisierung. Insgesamt ${n} Karten zu ${LESSONS.length} Lektionen.</p>
   <h3>Grundlagen</h3>

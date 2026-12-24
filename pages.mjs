@@ -32,6 +32,7 @@ let lessons;
 try {
   lessons = vm.runInContext('LESSONS.map(l=>({id:l.id,t:l.t,d:l.d,html:l.b()}))', ctx);
 } catch (e) { console.error('Lektionen ließen sich nicht lesen:', e.message); process.exit(1); }
+const reportHTML = vm.runInContext('reportHTML', ctx); // ohne Version, sonst änderte sich jede Seite bei jedem Release
 const ids = new Set(lessons.map(l => l.id));
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -57,7 +58,7 @@ a.back{display:inline-block;text-decoration:none}
 nav.tabbar a{flex:1;padding:14px 2px;font:600 17px/1 var(--head);color:var(--muted);text-align:center;text-decoration:none}
 nav.tabbar a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 var(--accent)}`;
 
-function page({ up, url, title, desc, crumbs, body }) {
+function page({ up, url, title, desc, crumbs, body, report }) {
   const css = style.replace(/url\(fonts\//g, `url(${up}fonts/`) + extraCss;
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) };
@@ -93,6 +94,7 @@ function page({ up, url, title, desc, crumbs, body }) {
 <div class="app">
   <header class="top"><div style="flex:1"><a class="brand" href="${up}"><span class="aga">AGA</span>demie</a><p><span class="sr">Allgemeine Grundausbildung</span><strong aria-hidden="true"><span class="aga">A</span>llgemeine <span class="aga">G</span>rund<span class="aga">a</span>usbildung</strong> für Zivis: Bundeswehr-Grundwissen</p></div></header>
   <main id="view">${body}
+  ${reportHTML(...report)}
   <p class="small note">AGAdemie ist ein privates Projekt und kein Angebot der Bundeswehr, des Bundesministeriums der Verteidigung oder einer anderen Dienststelle. Alle Inhalte beruhen auf öffentlich zugänglichen Quellen und können Fehler enthalten.</p>
   <p class="small"><a href="https://florianwilhelm.info/de/">Florian Wilhelm</a> · <a href="https://florianwilhelm.info/de/impressum/">Impressum</a> · <a href="https://florianwilhelm.info/de/privacy/">Datenschutz</a></p>
   </main>
@@ -115,7 +117,7 @@ const home = ['AGAdemie', BASE], basics = ['Grundlagen', BASE + 'grundlagen/'];
 out.set('grundlagen/index.html', page({
   up: '../', url: BASE + 'grundlagen/', title: 'Alle Lektionen · AGAdemie',
   desc: `Die ${lessons.length} Lektionen der AGAdemie: Bundeswehr-Grundwissen für Zivilisten, von Dienstgraden und Gliederung bis zu Beschaffung und Digitalisierung.`,
-  crumbs: [home, basics],
+  crumbs: [home, basics], report: ['Alle Lektionen', 'Seite: Alle Lektionen'],
   body: `<div class="lesson">
   <h1>Alle Lektionen</h1>
   <p class="intro">${lessons.length} kurze Lektionen vermitteln das Grundwissen über die Bundeswehr. Lernkarten und Quiz zu jeder Lektion gibt es in der App.</p>
@@ -129,6 +131,7 @@ lessons.forEach((l, i) => {
   const pv = lessons[i - 1], nx = lessons[i + 1], url = BASE + 'grundlagen/' + l.id + '/';
   out.set(`grundlagen/${l.id}/index.html`, page({
     up: '../../', url, title: l.t + ' · AGAdemie', desc: l.d, crumbs: [home, basics, [l.t, url]],
+    report: [l.t, 'Lektion: ' + l.t],
     body: `<div class="lesson"><a class="back" href="../">Alle Lektionen</a>
   <p class="small" style="margin:10px 0 0">Lektion ${i + 1} von ${lessons.length}</p><h1>${esc(l.t)}</h1>${links(l.html, '../../')}
   <div class="actions"><div class="duo"><a class="btn primary" href="../../#/lernkarten/${l.id}">Mit Lernkarten üben</a><a class="btn primary" href="../../#/quiz/${l.id}">Im Quiz prüfen</a></div>

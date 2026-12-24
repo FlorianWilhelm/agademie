@@ -1,0 +1,25 @@
+name: Problem mit der App
+description: Etwas funktioniert nicht oder wird falsch angezeigt
+title: "App: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Danke für den Hinweis! Dieses Formular ist öffentlich.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Was ist passiert?
+      description: Was wurde angetippt, was war zu sehen, was wurde erwartet? Screenshots lassen sich hier einfügen.
+    validations:
+      required: true
+  - type: input
+    id: geraet
+    attributes:
+      label: Gerät und Browser
+      placeholder: z. B. iPhone 15 mit Safari, als App installiert
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Steht oben neben dem Titel der App.

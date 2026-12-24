@@ -1,0 +1,31 @@
+name: Fehler im Inhalt
+description: Etwas in einer Lektion, Lernkarte oder Quizfrage ist falsch, veraltet oder missverständlich
+title: "Inhalt: "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke für den Hinweis! Dieses Formular ist öffentlich. Bitte nur öffentlich zugängliche Informationen eintragen, keine dienstlichen Details.
+  - type: textarea
+    id: stelle
+    attributes:
+      label: Wo steht es?
+      description: Lektion, Lernkarte oder Quizfrage. Aus der App heraus ist das schon ausgefüllt.
+  - type: textarea
+    id: fehler
+    attributes:
+      label: Was stimmt nicht?
+      description: Gern gleich mit der richtigen Angabe.
+    validations:
+      required: true
+  - type: input
+    id: quelle
+    attributes:
+      label: Quelle
+      description: Link oder Dokument, falls vorhanden. Muss öffentlich zugänglich sein.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Steht oben neben dem Titel der App.
