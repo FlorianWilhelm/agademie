@@ -1301,7 +1301,7 @@ const LESSONS=[
   <h3>Sanitätsoffiziere: der Äskulapstab</h3>
   <p>Sanitätsoffiziere tragen das Abzeichen der Offiziere auf derselben Ebene, dazu den Äskulapstab. In Heer und Luftwaffe heißen sie gleich:</p>
   ${figs([['san:Stabsarzt','Stabsarzt'],['san:Oberstabsarzt','Oberstabsarzt'],['san:Oberfeldarzt','Oberfeldarzt'],['san:Oberstarzt','Oberstarzt'],['san:Generalarzt','Generalarzt'],['san:Generalstabsarzt','Generalstabsarzt'],['san:Generaloberstabsarzt','Generaloberstabsarzt']])}
-  <p>In der Marine entfällt der Seestern und wird durch den Äskulapstab ersetzt. Die ersten beiden Dienstgrade heißen wie im Heer, ab dem Flottillenarzt hat die Marine eigene Namen:</p>
+  <p>In der Marine entfällt dafür der Seestern. Die ersten beiden Dienstgrade heißen wie im Heer, ab dem Flottillenarzt hat die Marine eigene Namen:</p>
   ${figs(SANM.map(n=>['sanmar:'+n,n]))}
   <p>Apotheker haben auf derselben Ebene eigene Bezeichnungen: Dem Flottillenarzt entspricht der Flottillenapotheker, im Heer und in der Luftwaffe dem Oberfeldarzt der Oberfeldapotheker.</p>
   <h3>Offizieranwärter: Kordel und Stern</h3>
@@ -1868,7 +1868,7 @@ function renderRef(){
     <h3 class="lg">Heer und Luftwaffe</h3>${hlSeg}<div class="insgrid" id="anwgrid">${anwGrid()}</div>
     <h3 class="lg">Marine</h3><div class="insgrid">${ANWM.map(([k,c])=>insFig('mar',k,c)).join('')}</div>`;
     h+=`<h2 id="sanitaet">Sanitätsoffiziere</h2>
-    <p class="small">Ärzte und Zahnärzte tragen den Äskulapstab über den Sternen. In der Marine entfällt der Seestern und wird durch den Äskulapstab ersetzt.</p>
+    <p class="small">Ärzte und Zahnärzte tragen den Äskulapstab über den Sternen, Apotheker und Veterinäre eine abgewandelte Form davon. In der Marine entfällt dafür der Seestern.</p>
     <h3 class="lg">Heer und Luftwaffe (Feldanzug)</h3>${hlSeg}<div class="insgrid" id="sangrid">${sanGrid()}</div>
     <h3 class="lg">Marine</h3><div class="insgrid">${INS.sanmar.map(([n])=>insFig('sanmar',n)).join('')}</div>
     <h3 class="lg">Bezeichnungen im Vergleich</h3>
