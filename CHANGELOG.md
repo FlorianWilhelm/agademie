@@ -9,6 +9,7 @@ per `changes.sh` in `index.html`, die Hilfe-Seite der App zeigt sie an.
 - Grundlagen: Über den Lektionen zeigt jetzt ein Balken, wie viele gelesen sind, daneben geht es direkt zur nächsten ungelesenen Lektion
 - Grundlagen: Gelesene Lektionen haben einen Haken, die nächste ist farbig markiert, und bei jeder Lektion steht, wie viele ihrer Karten schon sicher sitzen
 - Eine Lektion gilt erst als gelesen, wenn man an ihrem Ende ankommt, nicht schon beim Öffnen
+- Hilfe neu sortiert, das Wichtigste steht jetzt oben: Der Lernstand lässt sich gleich am Anfang zurücksetzen, danach folgen Bedienung, Fehler melden und Installation
 
 ## 1.2 (2026-12-27)
 

@@ -2020,13 +2020,12 @@ function renderHelp(){
   <h2>Was ist AGAdemie?</h2>
   <p>AGA steht für Allgemeine Grundausbildung. AGAdemie ist die zivile Variante: für alle, die mit der Bundeswehr zusammenarbeiten und ihre Sprache und Strukturen verstehen wollen.</p>
   <div class="callout"><strong>Kein Angebot der Bundeswehr.</strong> AGAdemie ist ein privates Projekt. Es ist kein Angebot, keine Veröffentlichung und keine offizielle Anwendung der Bundeswehr, des Bundesministeriums der Verteidigung oder einer anderen Dienststelle und steht mit ihnen in keiner Verbindung. Alle Inhalte beruhen auf öffentlich zugänglichen Quellen und können Fehler enthalten. Verbindlich sind allein die offiziellen Quellen.</div>
-  <h2 id="fehler">Fehler melden</h2>
-  <p>Etwas stimmt nicht, ist veraltet oder unverständlich? Schreiben Sie mir, ein kurzer Satz reicht. Am schnellsten geht es direkt dort, wo es Ihnen auffällt: Unter jeder Lektion, Lernkarte und Quizfrage steht „Fehler gefunden?“. Bei Karten und Fragen erscheint die Zeile, sobald die Antwort zu sehen ist.</p>
-  <p>Etwas funktioniert nicht oder Sie haben eine Idee? Schreiben Sie mir <a href="${esc(mailUrl('Rückmeldung','Version: '+VERSION))}">eine E-Mail</a>. Wer GitHub nutzt, kann es auch <a href="${esc(issueUrl('app',{version:VERSION}))}" target="_blank" rel="noopener">dort melden</a>.</p>
-  <h2>Inhalte der App</h2>
-  <p>Grundwissen über die Bundeswehr: ihre Stellung im Staat, Strategie, Doktrin und Führen mit Auftrag, NATO und Heimatschutz, Dienstgrade und Abzeichen, Uniformen, Waffen- und Barettfarben, Gliederung, Truppenteile und ihre Kurzbezeichnungen, Stabsabteilungen, Führungsbegriffe, Behörden und Haushalt, das Beschaffungsverfahren PBN, das Ministerium und die Amtsbezeichnungen der Beamten, Anrede, Abkürzungen, NATO-Alphabet, Geheimschutz und die Begriffe der militärischen Digitalisierung. Insgesamt ${n} Karten zu ${LESSONS.length} Lektionen.</p>
+  <h2 id="lernstand">Lernstand</h2>
+  <p>Gelesene Lektionen und der Stand der Karten werden nur auf diesem Gerät gespeichert. Auf einem anderen Gerät beginnen Sie neu, und das Löschen der Browserdaten setzt ihn zurück. Auf iPhone und iPad hat die installierte App einen eigenen Lernstand, getrennt von Safari.</p>
+  <button class="btn ghost" id="reset" style="flex:none;padding:10px 14px;font-size:16px">Lernstand zurücksetzen</button>
+  <h2>So funktioniert die App</h2>
   <h3>Grundlagen</h3>
-  <p>${LESSONS.length} Lektionen vermitteln das Wissen in sinnvoller Reihenfolge, mit Beispielen und Abzeichen. Am Ende jeder Lektion führen „Mit Lernkarten üben“ und „Im Quiz prüfen“ direkt zum passenden Thema. Wer dort ankommt, hat die Lektion gelesen, sie bekommt dann einen Haken. Die Übersicht zeigt außerdem, wie viele Karten schon sicher sitzen, und führt zur nächsten ungelesenen Lektion.</p>
+  <p>${LESSONS.length} Lektionen in sinnvoller Reihenfolge, mit Beispielen und Abzeichen. Am Ende jeder Lektion führen „Mit Lernkarten üben“ und „Im Quiz prüfen“ direkt zum passenden Thema. Wer dort ankommt, hat die Lektion gelesen, sie bekommt dann einen Haken. Die Übersicht zeigt außerdem, wie viele Karten schon sicher sitzen, und führt zur nächsten ungelesenen Lektion.</p>
   <h3>Thema wählen</h3>
   <p>Oben bei Lernkarten und Quiz steht das aktuelle Thema. Jede Lektion ist ein Thema. Antippen öffnet die Liste aller Themen in der Reihenfolge der Lektionen, mit ihrem Lernstand. „Alle Themen“ mischt alles.</p>
   <h3>Lernkarten</h3>
@@ -2036,17 +2035,19 @@ function renderHelp(){
   <p>Zehn Fragen mit je vier Antworten aus dem gewählten Thema. Bei Abzeichen-Fragen sind die Antworten Bilder. Richtige Antworten schieben die Karte ein Fach weiter, falsche zurück in Fach 1, Quiz und Lernkarten teilen sich also denselben Lernstand.</p>
   <h3>Nachschlagen</h3>
   <p>Übersichten zum schnellen Nachsehen: Dienstgradleiter mit Marine-Entsprechung und NATO-Rangcode, alle Abzeichen, Gliederung mit NATO-Größenzeichen, Stabsabteilungen und ein durchsuchbares Verzeichnis aller Abkürzungen samt NATO-Alphabet. Die Leiste „Springe zu“ führt direkt zu jedem Abschnitt.</p>
-  <h2>Wie belastbar die Inhalte sind</h2>
-  <p>Dienstgrade, Gliederung und Behördenangaben stammen von bundeswehr.de, Abzeichen und Dienstgradbezeichnungen aus der Anordnung des Bundespräsidenten über die Dienstgradbezeichnungen und die Uniform (2021), Waffen- und Barettfarben aus der BMVg-Broschüre „Bekleidung und Uniformen der Bundeswehr“ (April 2026), Rechtsrahmen aus Grundgesetz, Soldatengesetz, Parlamentsbeteiligungsgesetz und Wehrdienst-Modernisierungsgesetz, NATO-Angaben von nato.int, Disziplinarbefugnis aus der Wehrdisziplinarordnung, Geheimschutz aus SÜG, VSA und dem Geheimschutzhandbuch des Bundesministeriums für Wirtschaft und Energie, Strategiedokumente und Führungsebenen von bmvg.de und bundeswehr.de, Doktrinbegriffe nach dem NATO-Glossar AAP-06 und der AJP-01, Architekturbegriffe u. a. nach Fraunhofer IESE. NATO-Rangcodes folgen STANAG 2116, Größenzeichen NATO APP-6 in deutscher Lesart. Die Abzeichen sind nach der Anordnung des Bundespräsidenten vereinfacht nachgezeichnet. Stärkeangaben sind Größenordnungen, Führungsdienstgrade typische Besetzungen. Stand Oktober 2026.</p>
+  <h2 id="fehler">Fehler melden</h2>
+  <p>Etwas stimmt nicht, ist veraltet oder unverständlich? Schreiben Sie mir, ein kurzer Satz reicht. Am schnellsten geht es direkt dort, wo es Ihnen auffällt: Unter jeder Lektion, Lernkarte und Quizfrage steht „Fehler gefunden?“. Bei Karten und Fragen erscheint die Zeile, sobald die Antwort zu sehen ist.</p>
+  <p>Etwas funktioniert nicht oder Sie haben eine Idee? Schreiben Sie mir <a href="${esc(mailUrl('Rückmeldung','Version: '+VERSION))}">eine E-Mail</a>. Wer GitHub nutzt, kann es auch <a href="${esc(issueUrl('app',{version:VERSION}))}" target="_blank" rel="noopener">dort melden</a>.</p>
   <h2 id="app">Als App installieren</h2>
   ${standalone()?'<p>AGAdemie läuft gerade als App. Nach dem ersten Öffnen funktioniert sie auch ohne Internet.</p>':`<p>AGAdemie lässt sich wie eine App auf den Startbildschirm legen. Sie öffnet sich dann ohne Browserleiste und funktioniert nach dem ersten Öffnen auch ohne Internet.</p>
   ${installEvt?'<button class="btn" id="install" style="flex:none;padding:10px 14px;font-size:16px;margin-bottom:10px">Jetzt installieren</button>':''}
   <p><strong>iPhone und iPad:</strong> In Safari unten (bzw. oben) auf das Teilen-Symbol tippen, dann „Zum Home-Bildschirm“ und „Hinzufügen“.</p>
   <p><strong>Android:</strong> In Chrome oben rechts auf das Menü ⋮ tippen, dann „App installieren“ oder „Zum Startbildschirm hinzufügen“.</p>
   <p><strong>Rechner:</strong> In Chrome oder Edge auf das Installieren-Symbol rechts in der Adressleiste klicken. In Safari auf dem Mac: Menü „Ablage“, dann „Zum Dock hinzufügen“.</p>`}
-  <h2>Lernstand</h2>
-  <p>Der Lernstand wird nur auf diesem Gerät gespeichert. Auf einem anderen Gerät beginnen Sie neu, und das Löschen der Browserdaten setzt ihn zurück. Auf iPhone und iPad hat die installierte App einen eigenen Lernstand, getrennt von Safari.</p>
-  <button class="btn ghost" id="reset" style="flex:none;padding:10px 14px;font-size:16px">Lernstand zurücksetzen</button>
+  <h2>Inhalte der App</h2>
+  <p>Grundwissen über die Bundeswehr: ihre Stellung im Staat, Strategie, Doktrin und Führen mit Auftrag, NATO und Heimatschutz, Dienstgrade und Abzeichen, Uniformen, Waffen- und Barettfarben, Gliederung, Truppenteile und ihre Kurzbezeichnungen, Stabsabteilungen, Führungsbegriffe, Behörden und Haushalt, das Beschaffungsverfahren PBN, das Ministerium und die Amtsbezeichnungen der Beamten, Anrede, Abkürzungen, NATO-Alphabet, Geheimschutz und die Begriffe der militärischen Digitalisierung. Insgesamt ${n} Karten zu ${LESSONS.length} Lektionen.</p>
+  <h2>Wie belastbar die Inhalte sind</h2>
+  <p>Dienstgrade, Gliederung und Behördenangaben stammen von bundeswehr.de, Abzeichen und Dienstgradbezeichnungen aus der Anordnung des Bundespräsidenten über die Dienstgradbezeichnungen und die Uniform (2021), Waffen- und Barettfarben aus der BMVg-Broschüre „Bekleidung und Uniformen der Bundeswehr“ (April 2026), Rechtsrahmen aus Grundgesetz, Soldatengesetz, Parlamentsbeteiligungsgesetz und Wehrdienst-Modernisierungsgesetz, NATO-Angaben von nato.int, Disziplinarbefugnis aus der Wehrdisziplinarordnung, Geheimschutz aus SÜG, VSA und dem Geheimschutzhandbuch des Bundesministeriums für Wirtschaft und Energie, Strategiedokumente und Führungsebenen von bmvg.de und bundeswehr.de, Doktrinbegriffe nach dem NATO-Glossar AAP-06 und der AJP-01, Architekturbegriffe u. a. nach Fraunhofer IESE. NATO-Rangcodes folgen STANAG 2116, Größenzeichen NATO APP-6 in deutscher Lesart. Die Abzeichen sind nach der Anordnung des Bundespräsidenten vereinfacht nachgezeichnet. Stärkeangaben sind Größenordnungen, Führungsdienstgrade typische Besetzungen. Stand Oktober 2026.</p>
   <h2>Datenschutz</h2>
   <p>Aufrufe der Seite zählt <a href="https://www.goatcounter.com">GoatCounter</a>, damit sichtbar wird, wie viele Menschen AGAdemie nutzen. Gezählt wird ohne Cookies und ohne gespeicherte IP-Adresse. Der Lernstand bleibt auf dem Gerät.</p>
   <h2>Lizenz</h2>
@@ -2154,7 +2155,7 @@ document.addEventListener('click',e=>{
   else if(a==='next'){quiz.i++;render()}
   else if(a==='newquiz'){quiz=null;render()}
   if(t.id==='install'||t.id==='instBtn'){install();return}
-  if(t.id==='reset'&&confirm('Lernstand für alle Karten zurücksetzen?')){store={box:{},read:{}};save();cur=null;quiz=null;render()}
+  if(t.id==='reset'&&confirm('Lernstand zurücksetzen? Gelesene Lektionen und alle Karten beginnen wieder bei null. Das lässt sich nicht rückgängig machen.')){store={box:{},read:{}};save();cur=null;quiz=null;render()}
 });
 document.getElementById('sheet').addEventListener('click',e=>{if(e.target.id==='sheet') closeSheet()});
 document.addEventListener('keydown',e=>{
