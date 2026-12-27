@@ -4,6 +4,14 @@ Neue Einträge kommen unter „Unveröffentlicht“. `release.sh` ersetzt die Ü
 beim Veröffentlichen durch Version und Datum und schreibt die letzten drei Versionen
 per `changes.sh` in `index.html`, die Hilfe-Seite der App zeigt sie an.
 
+## Unveröffentlicht
+
+- Nachschlagen: Die Tabellen der Dienstgrade, Sanitätsoffiziere, Waffenfarben und Barettfarben passen auf dem Handy jetzt ganz auf den Bildschirm, seitliches Wischen ist dort nicht mehr nötig
+- Nachschlagen → Abzeichen → Anwärter: Es steht jetzt dabei, dass die Zeichnungen Beispiele sind und es dieselben Kennzeichen auch bei anderen Dienstgraden gibt. Obergefreiter OA ist ergänzt
+- Nachschlagen: Die Leiste mit den Abschnitten unter „Abzeichen“ und „Begriffe“ zeigt jetzt mit einem Verlauf und einem kleinen Pfeil am Rand, in welche Richtung man noch wischen kann. Der markierte Abschnitt bleibt beim Scrollen jetzt auch am großen Bildschirm immer in der Leiste sichtbar
+- Nachschlagen → Gliederung: Unter der Tabelle steht jetzt, warum sie bei der Division endet und wo es noch Korps gibt
+- Lektion „Vom Trupp zur Division“: Die Zeichen auf der Lagekarte heißen jetzt militärische Symbole, wie heute in der Bundeswehr üblich. Der frühere Name taktische Zeichen steht dabei
+
 ## 1.2 (2026-12-27)
 
 - Abzeichen der Marine korrigiert: Vom Leutnant zur See bis zum Admiral fehlte der goldfarbene Stern über den Ärmelstreifen. Er ist jetzt überall gezeichnet, in Lektion, Nachschlagen, Lernkarten und Quiz, und in der Lektion „Dienstgradabzeichen“ erklärt, samt der umgangssprachlichen Bezeichnung Seestern
