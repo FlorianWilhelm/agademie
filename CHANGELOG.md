@@ -4,7 +4,7 @@ Neue Einträge kommen unter „Unveröffentlicht“. `release.sh` ersetzt die Ü
 beim Veröffentlichen durch Version und Datum und schreibt die letzten drei Versionen
 per `changes.sh` in `index.html`, die Hilfe-Seite der App zeigt sie an.
 
-## Unveröffentlicht
+## 1.2.2 (2026-12-27)
 
 - Waffenfarben: Der Kragenspiegel der Generale ist nach dem Vorbild der echten Larisch-Stickerei neu gezeichnet, mit Schweif, gezackten Blättern und Ranken. Bisher war sie nur als eine Art Zweig angedeutet
 

@@ -262,10 +262,13 @@ nav.tabbar button[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0
 
 <script>
 /* ---------- Version: setzt release.sh passend zum Git-Tag, nicht von Hand ändern ---------- */
-const VERSION='1.2.1', UPDATED='2026-12-27';
+const VERSION='1.2.2', UPDATED='2026-12-27';
 document.getElementById('ver').textContent=`v${VERSION} · ${UPDATED}`;
 // Was ist neu: die letzten Versionen aus CHANGELOG.md, setzt release.sh zusammen mit der Version
 const CHANGES=[
+{v:"1.2.2",d:"2026-12-27",items:[
+"Waffenfarben: Der Kragenspiegel der Generale ist nach dem Vorbild der echten Larisch-Stickerei neu gezeichnet, mit Schweif, gezackten Blättern und Ranken. Bisher war sie nur als eine Art Zweig angedeutet",
+]},
 {v:"1.2.1",d:"2026-12-27",items:[
 "Nachschlagen: Die Tabellen der Dienstgrade, Sanitätsoffiziere, Waffenfarben und Barettfarben passen auf dem Handy jetzt ganz auf den Bildschirm, seitliches Wischen ist dort nicht mehr nötig",
 "Nachschlagen → Abzeichen → Anwärter: Es steht jetzt dabei, dass die Zeichnungen Beispiele sind und es dieselben Kennzeichen auch bei anderen Dienstgraden gibt. Obergefreiter OA ist ergänzt",
@@ -296,13 +299,6 @@ const CHANGES=[
 "Eine Lektion gilt erst als gelesen, wenn man an ihrem Ende ankommt, nicht schon beim Öffnen",
 "Hilfe neu sortiert, das Wichtigste steht jetzt oben: Der Lernstand lässt sich gleich am Anfang zurücksetzen, danach folgen Bedienung, Fehler melden und Installation. Die Anleitung zur Bedienung ist nur noch halb so lang",
 "Grundlagen: Zur nächsten Lektion und zurück zur Übersicht führen jetzt richtige Knöpfe statt Textlinks, und die Liste hat eine Überschrift. In der Lektion stehen Rückweg und „Lektion 1 von 20“ in einer Zeile",
-]},
-{v:"1.1",d:"2026-12-24",items:[
-"Lektion „Anrede und Umgang“: Die fünf Stufen des Ehrenzeichens der Bundeswehr sind jetzt als stilisierte Zeichnungen zu sehen, von der Ehrenmedaille bis zum Ehrenkreuz für Tapferkeit mit dem Eichenlaub auf dem Band",
-"Lektion „Anrede und Umgang“: Auszeichnungen und Abzeichen haben jetzt eigene Abschnitte am Ende der Lektion, getrennt von Gelöbnis und Zeremonien. Neu erklärt sind die Bandschnalle als Kurzfassung der Medaille, das Deutsche Sportabzeichen, das Leistungsabzeichen der Bundeswehr und das Springerabzeichen, jeweils mit Zeichnungen",
-"Lektion „Anrede und Umgang“: Zwei weitere ungeschriebene Regeln, „Wirkung geht vor Deckung“ und die Bitte um eine gerechte Bestrafung",
-"Lektion „Anrede und Umgang“: Die beiden Sonderformen des Ehrenkreuzes mit rotem Rand, in Silber und in Gold, sind jetzt erklärt und gezeichnet",
-"Lektion „Anrede und Umgang“: Neuer Abschnitt zur Einsatzmedaille am Beispiel Afghanistan (ISAF), mit Zeichnungen, den Stufen nach Einsatztagen und der Stufe „Gefecht“",
 ]},
 ]; // Ende CHANGES
 /* ---------- Daten ---------- */
