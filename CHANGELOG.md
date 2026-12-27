@@ -7,7 +7,7 @@ per `changes.sh` in `index.html`, die Hilfe-Seite der App zeigt sie an.
 ## Unveröffentlicht
 
 - Abzeichen der Marine korrigiert: Vom Leutnant zur See bis zum Admiral fehlte der goldfarbene Stern über den Ärmelstreifen. Er ist jetzt überall gezeichnet, in Lektion, Nachschlagen, Lernkarten und Quiz, und in der Lektion „Dienstgradabzeichen“ erklärt, samt der umgangssprachlichen Bezeichnung Seestern
-- Lektion „Dienstgradabzeichen“: Der Abschnitt zu den Sanitätsoffizieren steht jetzt nach der Marine und zeigt auch deren Dienstgrade vom Stabsarzt bis zum Admiraloberstabsarzt mit Abzeichen. Unter Nachschlagen → Abzeichen sind sie ebenfalls neu dabei. Lektion und Nachschlagen erklären, dass der Äskulapstab in der Marine ganz oben steht und der Seestern entfällt
+- Lektion „Dienstgradabzeichen“: Der Abschnitt zu den Sanitätsoffizieren steht jetzt nach der Marine und zeigt auch deren Dienstgrade vom Stabsarzt bis zum Admiraloberstabsarzt mit Abzeichen. Unter Nachschlagen → Abzeichen sind sie ebenfalls neu dabei. Lektion und Nachschlagen erklären, dass in der Marine der Seestern entfällt und durch den Äskulapstab ersetzt wird
 
 ## 1.1 (2026-12-24)
 
