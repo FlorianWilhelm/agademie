@@ -120,7 +120,7 @@ out.set('grundlagen/index.html', page({
   crumbs: [home, basics], report: ['Alle Lektionen', 'Seite: Alle Lektionen'],
   body: `<div class="lesson">
   <h1>Alle Lektionen</h1>
-  <p class="intro">${lessons.length} kurze Lektionen vermitteln das Grundwissen über die Bundeswehr. Lernkarten und Quiz zu jeder Lektion gibt es in der App.</p>
+  <p class="intro">Bundeswehr-Grundwissen für Zivilisten in ${lessons.length} kurzen Lektionen. Passende Lernkarten und ein Quiz gibt es in der App.</p>
   <ol class="lessons">${lessons.map((l, i) => `<li><a href="${l.id}/"><span class="num">${i + 1}</span>
    <span><span class="lt">${esc(l.t)}</span><span class="ld">${esc(l.d)}</span></span></a></li>`).join('')}</ol>
   <div class="actions"><a class="btn primary" href="../">App öffnen</a></div>

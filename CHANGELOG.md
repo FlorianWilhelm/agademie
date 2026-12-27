@@ -4,6 +4,12 @@ Neue Einträge kommen unter „Unveröffentlicht“. `release.sh` ersetzt die Ü
 beim Veröffentlichen durch Version und Datum und schreibt die letzten drei Versionen
 per `changes.sh` in `index.html`, die Hilfe-Seite der App zeigt sie an.
 
+## Unveröffentlicht
+
+- Grundlagen: Über den Lektionen steht jetzt der Lernstand mit Balken für gelesene Lektionen und sichere Karten, dazu ein Knopf zur nächsten ungelesenen Lektion
+- Grundlagen: Gelesene Lektionen haben einen Haken, und bei jeder Lektion steht, wie viele ihrer Karten schon sicher sitzen
+- Eine Lektion gilt erst als gelesen, wenn man an ihrem Ende ankommt, nicht schon beim Öffnen
+
 ## 1.2 (2026-12-27)
 
 - Abzeichen der Marine korrigiert: Vom Leutnant zur See bis zum Admiral fehlte der goldfarbene Stern über den Ärmelstreifen. Er ist jetzt überall gezeichnet, in Lektion, Nachschlagen, Lernkarten und Quiz, und in der Lektion „Dienstgradabzeichen“ erklärt, samt der umgangssprachlichen Bezeichnung Seestern

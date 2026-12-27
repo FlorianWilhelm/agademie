@@ -169,7 +169,17 @@ dd{margin:2px 0 0;color:var(--muted)}
 .lessons button{width:100%;text-align:left;display:flex;gap:14px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px}
 .lessons .num{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 17px/1 var(--head);background:var(--bg);color:var(--muted)}
 .lessons .num.done{background:var(--accent);color:#06302e}
-.lessons .lt{display:block;font:600 20px/1.2 var(--head)}
+.lessons .tx{flex:1;min-width:0}
+.lessons .lt{display:flex;justify-content:space-between;gap:10px;font:600 20px/1.2 var(--head)}
+.lessons .chk{flex:none;width:20px;height:20px;margin-top:2px;color:var(--accent-ink)}
+.lessons .lk{display:flex;align-items:center;gap:10px;margin-top:5px;font-size:13px;color:var(--muted)}
+.lessons .lk .bar{flex:0 1 120px;margin:0}
+.prog{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:14px;margin:0 0 18px}
+.prog .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:14px}
+.prog b{display:block;font:600 21px/1.15 var(--head)}
+.prog .bar{display:block}
+.prog .btn{display:block;width:100%;line-height:1.2;text-wrap:balance}
+.prog small{display:block;font:400 14px/1.3 var(--body);letter-spacing:0;opacity:.85;margin-bottom:2px}
 .lessons .ld{display:block;font-size:14px;color:var(--muted)}
 .intro{color:var(--muted);margin:0 0 16px}
 .lesson h2{font:700 30px/1.1 var(--head);margin:6px 0 14px}
@@ -1971,7 +1981,7 @@ function renderRef(){
 }
 function renderBasics(){
   if(lesson){
-    const i=LESSONS.findIndex(l=>l.id===lesson);const L=LESSONS[i];store.read[L.id]=1;save();
+    const i=LESSONS.findIndex(l=>l.id===lesson);const L=LESSONS[i];
     const pv=LESSONS[i-1],nx=LESSONS[i+1];
     return `<div class="lesson"><button class="back" data-lesson="">Alle Lektionen</button>
       <p class="small" style="margin:10px 0 0">Lektion ${i+1} von ${LESSONS.length}</p><h2>${esc(L.t)}</h2>${L.b()}
@@ -1979,10 +1989,24 @@ function renderBasics(){
       <div class="pager">${pv?`<button class="btn ghost prev" data-lesson="${pv.id}"><small>Zurück</small>${esc(pv.t)}</button>`:''}
       ${nx?`<button class="btn ghost next" data-lesson="${nx.id}"><small>Weiter</small>${esc(nx.t)}</button>`:''}</div></div>${reportHTML(L.t,'Lektion: '+L.t,VERSION)}</div>`;
   }
-  const n=LESSONS.filter(l=>store.read[l.id]).length;
-  return `<p class="intro">${LESSONS.length} kurze Lektionen vermitteln das Grundwissen. Danach festigen Lernkarten und Quiz das Gelernte. ${n} von ${LESSONS.length} gelesen.</p>
-   <ol class="lessons">${LESSONS.map((l,i)=>`<li><button data-lesson="${l.id}"><span class="num${store.read[l.id]?' done':''}" aria-label="${store.read[l.id]?'gelesen':'ungelesen'}">${i+1}</span>
-   <span><span class="lt">${esc(l.t)}</span><span class="ld">${esc(l.d)}</span></span></button></li>`).join('')}</ol>`;
+  const N=LESSONS.length,n=LESSONS.filter(l=>store.read[l.id]).length,[all,...rows]=topicRows(),next=LESSONS.findIndex(l=>!store.read[l.id]);
+  const stat=(k,m,t)=>`<div><b>${k} von ${m}</b><span class="small">${t}</span>${barHTML(k,m)}</div>`;
+  const go1=next<0?`<button class="btn primary" data-practice="all"><small>Als Nächstes</small>Mit Lernkarten üben</button>`
+    :`<button class="btn primary" data-lesson="${LESSONS[next].id}"><small>Weiter mit Lektion ${next+1}</small>${esc(LESSONS[next].t)}</button>`;
+  return (n||all.k?`<section class="prog" aria-label="Lernstand"><div class="two">${stat(n,N,'Lektionen gelesen')}${stat(all.k,all.n,'Karten sicher')}</div>${go1}</section>`
+    :`<p class="intro">Zu jeder Lektion gibt es passende Lernkarten und ein Quiz.</p>`)+`
+   <ol class="lessons">${LESSONS.map((l,i)=>{const rd=store.read[l.id],{k,n:m}=rows[i];return `<li><button data-lesson="${l.id}"><span class="num${rd?' done':''}">${i+1}</span>
+   <span class="tx"><span class="lt">${esc(l.t)}${rd?'<svg class="chk" viewBox="0 0 24 24" role="img" aria-label="gelesen"><path d="M5 12.5l4.7 4.7L19 7.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</span><span class="ld">${esc(l.d)}</span>${k?`<span class="lk">${barHTML(k,m)}<span>${k} von ${m} Karten sicher</span></span>`:''}</span></button></li>`}).join('')}</ol>`;
+}
+const barHTML=(k,m)=>`<span class="bar" aria-hidden="true"><i style="width:${100*k/m}%${k?';min-width:5px':''}"></i></span>`;
+let readObs=null;
+function watchRead(){ // Eine Lektion gilt erst als gelesen, wenn ihr Ende mit den Knöpfen zum Üben ins Bild kommt
+  if(readObs){readObs.disconnect();readObs=null}
+  const id=lesson,end=mode==='basics'&&id&&!store.read[id]&&document.querySelector('.lesson .actions');if(!end) return;
+  const done=()=>{store.read[id]=1;save()};
+  if(!('IntersectionObserver' in window)){done();return}
+  readObs=new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();done()}},{rootMargin:'0px 0px -80px 0px'}); // unten liegt die Navigation darüber
+  readObs.observe(end);
 }
 let installEvt=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -2004,7 +2028,7 @@ function renderHelp(){
   <h2>Inhalte der App</h2>
   <p>Grundwissen über die Bundeswehr: ihre Stellung im Staat, Strategie, Doktrin und Führen mit Auftrag, NATO und Heimatschutz, Dienstgrade und Abzeichen, Uniformen, Waffen- und Barettfarben, Gliederung, Truppenteile und ihre Kurzbezeichnungen, Stabsabteilungen, Führungsbegriffe, Behörden und Haushalt, das Beschaffungsverfahren PBN, das Ministerium und die Amtsbezeichnungen der Beamten, Anrede, Abkürzungen, NATO-Alphabet, Geheimschutz und die Begriffe der militärischen Digitalisierung. Insgesamt ${n} Karten zu ${LESSONS.length} Lektionen.</p>
   <h3>Grundlagen</h3>
-  <p>${LESSONS.length} Lektionen vermitteln das Wissen in sinnvoller Reihenfolge, mit Beispielen und Abzeichen. Am Ende jeder Lektion führen „Mit Lernkarten üben“ und „Im Quiz prüfen“ direkt zum passenden Thema. Gelesene Lektionen sind markiert.</p>
+  <p>${LESSONS.length} Lektionen vermitteln das Wissen in sinnvoller Reihenfolge, mit Beispielen und Abzeichen. Am Ende jeder Lektion führen „Mit Lernkarten üben“ und „Im Quiz prüfen“ direkt zum passenden Thema. Wer dort ankommt, hat die Lektion gelesen, sie bekommt dann einen Haken. Die Übersicht zeigt außerdem, wie viele Karten schon sicher sitzen, und führt zur nächsten ungelesenen Lektion.</p>
   <h3>Thema wählen</h3>
   <p>Oben bei Lernkarten und Quiz steht das aktuelle Thema. Jede Lektion ist ein Thema. Antippen öffnet die Liste aller Themen in der Reihenfolge der Lektionen, mit ihrem Lernstand. „Alle Themen“ mischt alles.</p>
   <h3>Lernkarten</h3>
@@ -2046,6 +2070,7 @@ function render(){
   if(mode==='ref'&&refTab==='beh') filterGloss();
   if(mode==='ref'&&refTab==='abz') setHl(hl);
   spy();
+  watchRead();
   const sub=lesson&&mode==='basics'?LESSONS.find(l=>l.id===lesson).t:mode==='ref'?v.querySelector('[aria-pressed="true"]').textContent:{basics:'Grundlagen',learn:'Lernkarten',quiz:'Quiz',help:'Hilfe'}[mode];
   document.title=mode==='basics'&&!lesson?HOME_TITLE:sub+' · AGAdemie'; // Startseite behält den vollen Titel für Suchmaschinen
 }
