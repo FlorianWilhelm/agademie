@@ -482,8 +482,8 @@ function insignia(key,W=60){
       else if(e==='mbl') s+=`<rect x="7" y="${wing?93.2:83}" width="46" height="5.5" fill="#cdb77c"/>`; // UA mit bestandenem Lehrgang: hellaltgoldene Tresse am unteren Ende, bei der Luftwaffe unter der Schwinge
       else if(e==='ua'||e==='ba'){ // Querbalken der Unteroffizier-/Maat- (einer) und Bootsmannanwärter (zwei)
         const sn=spec.find(x=>/^s\d$/.test(x)),n=sn?+sn[1]:0,arc=spec.includes('open')||spec.includes('closed');
-        let y=n?Y0-(wing?2:0)-gap(n-1)-4-9:arc?(wing?72:76):(wing?70:74);
-        for(let i=0;i<(e==='ba'?2:1);i++) s+=`<rect x="${arc?17.5:17}" y="${y-i*7}" width="${arc?25:26}" height="4" fill="${ink}"/>`}
+        const b=n?Y0-(wing?2:0)-gap(n-1)-7.8:arc?arcB-12.8:(wing?69.3:71.3),h=e==='ba'?4.8:6.4; // Unterkante und Dicke, ein einzelner Balken ist dicker
+        for(let i=0;i<(e==='ba'?2:1);i++) s+=`<rect x="${arc?17.5:17}" y="${b-h-i*8}" width="${arc?25:26}" height="${h}" fill="${ink}"/>`}
       else if(e==='star') s+=star(30,51,7.8); // Offizieranwärter: größer als bei den Offizieren, immer auf derselben Höhe
       else if(e==='ask') s+=staff();
       else if(e==='bar') s+=`<rect x="6.5" y="84.6" width="47" height="5.1" fill="${ink}"/>`;
@@ -1828,7 +1828,7 @@ const oaTag=' <abbr class="tag" title="Offizieranwärter">OA</abbr>';
 const insFig=(t,n,c=n)=>`<figure>${insignia(t+':'+n,52)}<figcaption>${esc(trenn(c))}</figcaption></figure>`;
 /* Anwärterkennzeichen als Zusatz zum Dienstgrad, Heer/Luftwaffe und Marine */
 const ANWHL=[['Gefreiter+silver','Gefreiter OA'],['Gefreiter+ua','Gefreiter UA'],['Stabsgefreiter+ua+mbl','Stabsgefreiter UA mbL'],['Gefreiter+fa','Gefreiter FA'],['Unteroffizier+fa','Unteroffizier FA']];
-const ANWM=[['Gefreiter+star','Gefreiter OA'],['Gefreiter+ua','Gefreiter MA'],['Gefreiter+ba','Gefreiter BA'],['Obermaat+ba','Obermaat BA']];
+const ANWM=[['Matrose+ua','Matrose MA'],['Matrose+ba','Matrose BA'],['Gefreiter+star','Gefreiter OA'],['Gefreiter+ua','Gefreiter MA'],['Gefreiter+ba','Gefreiter BA'],['Obermaat+ba','Obermaat BA']];
 function insGrid(t){
   let h='';
   for(const [lg,subs] of INSGRP){
