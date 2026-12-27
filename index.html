@@ -463,13 +463,13 @@ function insignia(key,W=60){
     const cord=wing&&spec.some(e=>e==='silver'||e==='fa'), tresse=wing&&spec.includes('mbl'); // Luftwaffe: Kordel und Tresse unter der Schwinge, dafür etwas längere Schlaufe
     s+=`<path d="M9 6 H51 L54 ${tresse?99:cord?97.5:94} H6 Z" fill="${board}"/>`;
     const chevTop=wing?64:68;
-    const Y0=68; // unterster Schrägstreifen, weitere kommen oben dazu
+    const Y0=66.8,TH=4.6,gap=i=>i*6.5+(i>2?1.8:0); // unterster Schrägstreifen, Streifendicke, Versatz der weiteren nach oben (ab dem 4. mit etwas mehr Abstand)
     const stripe=(y,th)=>{y-=wing?2:0;return `<path d="M17 ${y+8} L43 ${y-4} L43 ${y-4+th} L17 ${y+8+th} Z" fill="${ink}"/>`}; // Luftwaffe: Platz für die Schwinge
     spec.forEach(e=>{
       let m;
-      if((m=e.match(/^s(\d)$/))){const n=+m[1],gap=i=>i*6+(i>2?4.5:0);for(let i=0;i<n;i++) s+=stripe(Y0-gap(i),3.4)} // ab dem 4. Streifen mit Abstand
-      else if(e==='k') s+=stripe(Y0+3.4-11,11);
-      else if(e==='sk'){s+=stripe(Y0+3.4-22,3.4);s+=stripe(Y0+3.4-10,10)}
+      if((m=e.match(/^s(\d)$/))){for(let i=0;i<+m[1];i++) s+=stripe(Y0-gap(i),TH)}
+      else if(e==='k') s+=stripe(41,24);
+      else if(e==='sk'){s+=stripe(34.5,TH);s+=stripe(41.5,23.5)}
       else if(e==='open'||e==='closed'){
         s+=`<path d="M14.5 ${wing?84:88} V30 A15.5 15.5 0 0 1 45.5 30 V${wing?84:88}" fill="none" stroke="${ink}" stroke-width="6"/>`;
         if(e==='closed') s+=`<path d="M11.5 ${wing?81.5:85.5} H48.5" stroke="${ink}" stroke-width="6"/>`;
@@ -482,7 +482,7 @@ function insignia(key,W=60){
       else if(e==='mbl') s+=`<rect x="7" y="${wing?93.2:83}" width="46" height="5.5" fill="#cdb77c"/>`; // UA mit bestandenem Lehrgang: hellaltgoldene Tresse am unteren Ende, bei der Luftwaffe unter der Schwinge
       else if(e==='ua'||e==='ba'){ // Querbalken der Unteroffizier-/Maat- (einer) und Bootsmannanwärter (zwei)
         const sn=spec.find(x=>/^s\d$/.test(x)),n=sn?+sn[1]:0,arc=spec.includes('open')||spec.includes('closed');
-        let y=n?Y0-(wing?2:0)-((n-1)*6+(n>3?4.5:0))-4-9:arc?(wing?72:76):(wing?70:74);
+        let y=n?Y0-(wing?2:0)-gap(n-1)-4-9:arc?(wing?72:76):(wing?70:74);
         for(let i=0;i<(e==='ba'?2:1);i++) s+=`<rect x="${arc?21:17}" y="${y-i*7}" width="${arc?18:26}" height="4" fill="${ink}"/>`}
       else if(e==='star') s+=star(30,spec.includes('bar')?46:(spec.includes('c1')&&spec.includes('closed')?42:40),6);
       else if(e==='ask') s+=staff();
