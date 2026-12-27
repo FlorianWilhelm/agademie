@@ -17,6 +17,7 @@ per `changes.sh` in `index.html`, die Hilfe-Seite der App zeigt sie an.
 - Barettfarben korrigiert: Die Farbpunkte waren zu hell und sind jetzt an den dunkleren Barettstoff angeglichen, vor allem Korallenrot, Jägergrün und Bordeauxrot. Im Quiz haben gleichnamige Waffen- und Barettfarben jetzt jeweils ihren eigenen Farbton
 - Waffenfarben: Der goldgelbe Kragenspiegel der Luftwaffe ist neu dabei, mit Zeichnung in der Lektion „Waffenfarbe und Barett“ und unter Nachschlagen
 - Lektionen: Historische Hintergründe stehen jetzt in einem eigenen Kasten „Geschichte“ mit einer Schriftrolle als Zeichen, getrennt vom Lernstoff, etwa die Herkunft des Wortes Portepee. Alle Kästen sind jetzt auch ohne den Text davor verständlich
+- Lektion „Aufbau der Bundeswehr“: Was mit den Ebenen der Truppe gemeint ist, steht jetzt mit Beispiel dabei
 - Unteroffizieranwärter mit bestandenem Lehrgang (UA mbL) der Luftwaffe: Die Tresse sitzt jetzt über der Schwinge, zwischen Schwinge und Streifen
 
 ## 1.1 (2026-12-24)
