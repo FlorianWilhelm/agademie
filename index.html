@@ -497,11 +497,11 @@ function insignia(key,W=60){
         const b=n?Y0-(wing?2:0)-gap(n-1)-7.8:arc?arcB-12.8:(wing?69.3:71.3),h=e==='ba'?4.8:6.4; // Unterkante und Dicke, ein einzelner Balken ist dicker
         for(let i=0;i<(e==='ba'?2:1);i++) s+=`<rect x="${arc?17.5:17}" y="${b-h-i*8}" width="${arc?25:26}" height="${h}" fill="${ink}"/>`}
       else if(e==='star') s+=star(30,51,7.8); // Offizieranwärter: größer als bei den Offizieren, immer auf derselben Höhe
-      else if(e==='ask') s+=staff();
+      else if(e==='ask') s+=`<g transform="translate(30 7.4) scale(1 ${wing?.65:.72}) translate(-30 -12.2)">${staff()}</g>`; // ganz oben, über bis zu drei Sternen
       else if(e==='bar') s+=`<rect x="6.5" y="84.6" width="47" height="5.1" fill="${ink}"/>`;
       else if(e==='w'){ // Eichenlaub: zwei sichelförmige Wedel aus schmalen, gelappten Blättern, unten spitz zusammenlaufend
         const leaf='M0 0 C-.8 -.6 -1.4 -1.6 -1.1 -2.6 C-1.8 -3 -1.8 -4 -1.2 -4.4 C-1.7 -5 -1.4 -6 -.8 -6.2 C-.8 -7.2 -.3 -7.8 0 -8 C.3 -7.8 .8 -7.2 .8 -6.2 C1.4 -6 1.7 -5 1.2 -4.4 C1.8 -4 1.8 -3 1.1 -2.6 C1.4 -1.6 .8 -.6 0 0 Z';
-        const f=v=>v.toFixed(2),P=[[.8,88],[9,85.5],[20.5,79.5],[15.5,64.5]]; // Bézier-Stützpunkte des Zweigs (x nach außen)
+        const f=v=>v.toFixed(2),P=[[.8,88.5],[10,86.5],[21.2,78],[16.2,59.5]]; // Bézier-Stützpunkte des Zweigs (x nach außen)
         const bz=(u,k)=>{const v=1-u;return v*v*v*P[0][k]+3*v*v*u*P[1][k]+3*v*u*u*P[2][k]+u*u*u*P[3][k]};
         const db=(u,k)=>{const v=1-u;return 3*v*v*(P[1][k]-P[0][k])+6*v*u*(P[2][k]-P[1][k])+3*u*u*(P[3][k]-P[2][k])};
         let g='';
@@ -518,14 +518,14 @@ function insignia(key,W=60){
         s+=wing?`<g transform="translate(0 -4.5) translate(30 88) scale(.92) translate(-30 -88)">${g}</g>`:g; // Luftwaffe: über der Schwinge
       }
     });
-    const pip=(x,y)=>{const R=5.9,P=(a,r)=>(x+r*Math.cos(a)).toFixed(2)+','+(y+r*Math.sin(a)).toFixed(2),d=a=>R/(Math.abs(Math.cos(a))+Math.abs(Math.sin(a)));
-      let p=[],hi='';for(let i=0;i<40;i++){const a=i*Math.PI/20-Math.PI/2;p.push(P(a,i%2?d(a)*.78:d(a)*(i%10===0?1:1.06)))}
+    const pip=(x,y)=>{const R=wing?7.6:8,P=(a,r)=>(x+r*Math.cos(a)).toFixed(2)+','+(y+r*Math.sin(a)).toFixed(2),d=a=>R/(Math.abs(Math.cos(a))+Math.abs(Math.sin(a)));
+      let p=[],hi='';for(let i=0;i<40;i++){const a=i*Math.PI/20-Math.PI/2;p.push(P(a,i%2?d(a)*.87:d(a)*(i%10===0?1:1.06)))}
       for(let k=0;k<4;k++){const a=k*Math.PI/2-Math.PI/2;hi+=`<polygon points="${x},${y} ${P(a,R*.97)} ${P(a+Math.PI/4,R*.3)}" fill="#fff" fill-opacity=".25"/>`}
       return `<polygon points="${p.join(' ')}" fill="${ink}"/>`+hi}; // Raute mit gezackten Kanten und Graten zu den vier Spitzen
     const pm=spec.find(x=>/^p\d/.test(x));
-    if(pm){const hasW=spec.includes('w');const base=hasW?(wing?72.5:76):(wing?73.5:74);
-      if(pm==='p4s'){s+=pip(30,base-25)+pip(30,base-12.5)+pip(23.5,base)+pip(36.5,base)}
-      else{const n=+pm[1];for(let i=0;i<n;i++) s+=pip(30,base-i*12.5)}}
+    if(pm){const [base,step]=spec.includes('w')?(wing?[66,16.6]:[72.3,18.3]):(wing?[68.5,17.7]:[78.4,19.5]); // unterster Stern und Abstand nach Vorlage: vier Sterne füllen die Klappe, bei der Luftwaffe rücken sie wegen der Schwinge zusammen
+      if(pm==='p4s'){const dx=wing?8.8:9.2;s+=pip(30,base-2*step)+pip(30,base-step)+pip(30-dx,base)+pip(30+dx,base)}
+      else{const n=+pm[1];for(let i=0;i<n;i++) s+=pip(30,base-i*step)}}
     if(wing){ // Schwinge: breites, flaches Federband mit spitzen Enden, oben in der Mitte gekerbt, unten spitz
       const f=v=>v.toFixed(2);
       for(const side of [-1,1]){
