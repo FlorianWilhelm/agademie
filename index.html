@@ -821,6 +821,15 @@ function opMedal(k,t,W=62){
    <g transform="translate(30 75) scale(.6) translate(-30 -37)">${eagle(c,d)}</g></svg>`;
 }
 const opBar=(k,t,W=96)=>`<svg width="${W}" height="${W*26/60}" viewBox="0 0 60 26" aria-hidden="true">${opStripes(0,60,26)}${opClasp(k,t,13,33,10.5)}<rect x=".5" y=".5" width="59" height="25" fill="none" stroke="var(--line)"/></svg>`;
+// Schützenschnur: ovale Plakette mit Bundesadler, daran die geflochtene Schnur, die im Bogen zum Revers läuft; Marine: blaue Schnur
+function lanyard(k,W=100,mar=false){
+  const [c,d]=METALL[k],[s,e]=mar?['#2b4380','#7189c4']:['#d5d9dc','#7b838b'];
+  const P=[[25,58],[32,86],[76,100],[99,74]],at=t=>[0,1].map(i=>(1-t)**3*P[0][i]+3*(1-t)**2*t*P[1][i]+3*(1-t)*t*t*P[2][i]+t**3*P[3][i]);
+  const braid=Array.from({length:17},(_,i)=>{const t=i/16,[x,y]=at(t),[x2,y2]=at(t+.01),w=Math.atan2(y2-y,x2-x)*180/Math.PI;
+    return `<ellipse transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(w+(i%2?38:-38)).toFixed(0)})" rx="5.6" ry="3.1" fill="${s}" stroke="${e}" stroke-width=".9"/>`}).join('');
+  return `<svg width="${W}" height="${W*.88}" viewBox="0 0 114 100" aria-hidden="true"><path d="M24 48 L25 58 M99 74 Q104 66 103 54" fill="none" stroke="${e}" stroke-width="5" stroke-linecap="round"/><path d="M24 48 L25 58 M99 74 Q104 66 103 54" fill="none" stroke="${s}" stroke-width="3.2" stroke-linecap="round"/>${braid}
+   <ellipse cx="23" cy="26" rx="20.5" ry="24" fill="${s}" stroke="${e}" stroke-width="1"/><ellipse cx="23" cy="26" rx="17" ry="20.5" fill="${c}" stroke="${d}" stroke-width="1.2"/><g transform="translate(23 26) scale(.72) translate(-30 -37)">${eagle(d,c)}</g></svg>`;
+}
 // Springerabzeichen: Fallschirm im Eichenlaubkranz zwischen zwei Schwingen
 function jumpBadge(k,W=100){
   const [c,d]=METALL[k];
@@ -1440,6 +1449,11 @@ const LESSONS=[
   <h3>Das Leistungsabzeichen: Bronze, Silber, Gold</h3>
   <p>Auf der linken Brusttasche sitzt das <em>Leistungsabzeichen</em> der Bundeswehr: der Bundesadler im ovalen Eichenlaubkranz. Es ist kein Orden, sondern der Nachweis bestandener Prüfungen, darunter Marsch mit Gepäck, Fitnesstest, Kleiderschwimmen und Schießen. Die schwächste Einzelleistung bestimmt, ob es Bronze, Silber oder Gold wird.</p>
   <div class="figs">${[['bronze','Bronze'],['silber','Silber'],['gold','Gold']].map(([k,c])=>`<figure style="width:62px">${perfBadge(k)}<figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>
+  <h3>Die Schützenschnur: Auszeichnung für gutes Schießen</h3>
+  <p>Am Dienstanzug fällt die <em>Schützenschnur</em> sofort auf: eine geflochtene Schnur, die von der rechten Schulterklappe im Bogen zur Jackenöffnung läuft. Es gibt sie für besondere Leistungen im Schießen mit Gewehr und Pistole. Die ovale Plakette mit dem Bundesadler zeigt die Stufe: Bronze, Silber oder Gold. In Heer und Luftwaffe ist die Schnur silbergrau, in der Marine blau.</p>
+  <div class="figs">${[['bronze','Bronze'],['silber','Silber'],['gold','Gold'],['gold','Gold, Marine',true]].map(([k,c,m])=>`<figure style="width:104px">${lanyard(k,100,m)}<figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>
+  <p>Tragen dürfen sie nur Mannschaften und Unteroffiziere, Offiziere nicht. Nicht zu verwechseln ist sie mit der goldfarbenen Kordel an der rechten Schulter: Daran erkennt man den Kompaniefeldwebel, umgangssprachlich „Spieß“.</p>
+  ${hist(`Die Schützenschnur geht auf Preußen zurück. Als geflochtene Schnur stiftete sie Kaiser Wilhelm II. im Jahr 1894. In der Bundeswehr gibt es sie in der heutigen Form seit 1965.`)}
   <h3>Tätigkeitsabzeichen: Beispiel Fallschirmspringer</h3>
   <p>Tätigkeitsabzeichen sitzen am Dienstanzug über der rechten Brusttasche. Dort trägt man auch das <em>Springerabzeichen</em>: ein Fallschirm im Eichenlaubkranz zwischen zwei Schwingen. Genau genommen ist es ein Sonderabzeichen, getragen wird es wie ein Tätigkeitsabzeichen.</p>
   <div class="figs">${[['bronze','Bronze: 5 Sprünge'],['silber','Silber: 20 Sprünge'],['gold','Gold: 50 Sprünge']].map(([k,c])=>`<figure style="width:104px">${jumpBadge(k)}<figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>
