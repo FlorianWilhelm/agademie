@@ -172,6 +172,8 @@ dd{margin:2px 0 0;color:var(--muted)}
 h1,h2,h3{text-wrap:balance}
 .back{border:0;background:none;color:var(--accent-ink);font-weight:600;padding:4px 0;font-size:15px}
 .callout{background:var(--surface);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 14px;margin:16px 0;font-size:16px}
+.hist{border-left-color:var(--muted)} /* historischer Hintergrund, abgesetzt vom Lernstoff */
+.hist .lbl{display:flex;align-items:center;gap:7px;margin-bottom:4px;font:600 15px/1.2 var(--head);color:var(--muted)}
 .ladder{list-style:none;margin:8px 0 14px;padding:0;border:1.5px solid var(--line);border-radius:8px;background:var(--surface)}
 .ladder li{display:flex;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:15px}
 .ladder li:last-child{border-bottom:0}
@@ -221,7 +223,7 @@ nav.tabbar a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 var(
 <div class="app">
   <header class="top"><div style="flex:1"><a class="brand" href="../../"><span class="aga">AGA</span>demie</a><p><span class="sr">Allgemeine Grundausbildung</span><strong aria-hidden="true"><span class="aga">A</span>llgemeine <span class="aga">G</span>rund<span class="aga">a</span>usbildung</strong> für Zivis: Bundeswehr-Grundwissen</p></div></header>
   <main id="view"><div class="lesson"><a class="back" href="../">Alle Lektionen</a>
-  <p class="small" style="margin:10px 0 0">Lektion 16 von 19</p><h1>Geheimschutz und Sicherheitsüberprüfung</h1>
+  <p class="small" style="margin:10px 0 0">Lektion 17 von 20</p><h1>Geheimschutz und Sicherheitsüberprüfung</h1>
   <p>Informationen, die im öffentlichen Interesse geheim bleiben müssen, sind Verschlusssachen (VS). Das Sicherheitsüberprüfungsgesetz (SÜG) kennt vier Geheimhaltungsgrade. Je höher der Grad, desto gründlicher die Sicherheitsüberprüfung (SÜ), die Voraussetzung für den Zugang ist:</p>
   <ol class="ladder">
    <li><strong>VS – Nur für den Dienstgebrauch (VS-NfD)</strong><span>Keine SÜ, aber Belehrung über den Umgang. NATO RESTRICTED.</span></li>
@@ -239,7 +241,7 @@ nav.tabbar a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 var(
   </ol>
   <p>Ein Sicherheitsrisiko liegt vor, wenn tatsächliche Anhaltspunkte für eines von drei Dingen sprechen: Zweifel an der Zuverlässigkeit, eine besondere Gefährdung durch Anwerbeversuche fremder Nachrichtendienste, krimineller oder extremistischer Gruppen, etwa weil jemand erpressbar ist, oder Zweifel am Bekenntnis zur freiheitlichen demokratischen Grundordnung. Bevor so ein Risiko festgestellt wird, wird die Person angehört. Beim BfV dauerte eine Ü1 oder Ü2 im Jahr 2023 im Schnitt zwei bis drei Monate, eine Ü3 rund 16 Monate.</p>
   <p>Den Zugang zu VS eines bestimmten Grades gewährt erst die Ermächtigung, verbunden mit einer Belehrung über die Pflichten, in Behörden durch den Geheimschutzbeauftragten. Nach fünf Jahren wird die Sicherheitserklärung aktualisiert, nach zehn Jahren die Überprüfung wiederholt. Dazwischen meldet die Person bestimmte Ereignisse von sich aus, etwa Kontakte zu fremden Nachrichtendiensten, Zwangsvollstreckungen oder Strafverfahren. Die Ermächtigung gilt für eine Tätigkeit bei einer Stelle und erlischt, wenn das Arbeitsverhältnis endet. Beim neuen Arbeitgeber kann eine neue SÜ entfallen, wenn die letzte gleich- oder höherwertige weniger als fünf Jahre zurückliegt.</p>
-  <div class="callout">Auch eine Ermächtigung berechtigt nicht automatisch zum Lesen. Es gilt „Kenntnis nur, wenn nötig“: Zugang erhält nur, wer die VS für die eigene Aufgabe braucht.</div>
+  <div class="callout">Auch eine Ermächtigung für Verschlusssachen (VS) berechtigt nicht automatisch zum Lesen. Es gilt „Kenntnis nur, wenn nötig“: Zugang erhält nur, wer die VS für die eigene Aufgabe braucht.</div>
   <h3>Geheimschutz in Unternehmen</h3>
   <p>Unternehmen, die selbst VS ab VS-VERTRAULICH erhalten sollen, betreut das Bundesministerium für Wirtschaft und Energie (BMWE). Grundlage ist das Geheimschutzhandbuch (GHB). Die Aufnahme in die Geheimschutzbetreuung kann ein Unternehmen nicht selbst beantragen. Vorschlagen muss sie ein VS-Auftraggeber für einen konkreten Auftrag, etwa eine Dienststelle der Bundeswehr oder ein schon betreutes Unternehmen, das einen Unterauftrag vergibt. Das Unternehmen schließt mit dem BMWE einen Vertrag und erkennt das GHB als verbindlich an. Die Betreuung ist kostenlos, die Schutzmaßnahmen zahlt das Unternehmen. Die Aufnahme dauert nach Angaben der Bundeswehr etwa sechs bis zwölf Monate. Verlangt werden:</p>
   <ol class="ladder">

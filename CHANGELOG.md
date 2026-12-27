@@ -4,7 +4,7 @@ Neue Einträge kommen unter „Unveröffentlicht“. `release.sh` ersetzt die Ü
 beim Veröffentlichen durch Version und Datum und schreibt die letzten drei Versionen
 per `changes.sh` in `index.html`, die Hilfe-Seite der App zeigt sie an.
 
-## Unveröffentlicht
+## 1.2 (2026-12-27)
 
 - Abzeichen der Marine korrigiert: Vom Leutnant zur See bis zum Admiral fehlte der goldfarbene Stern über den Ärmelstreifen. Er ist jetzt überall gezeichnet, in Lektion, Nachschlagen, Lernkarten und Quiz, und in der Lektion „Dienstgradabzeichen“ erklärt, samt der umgangssprachlichen Bezeichnung Seestern
 - Lektion „Dienstgradabzeichen“: Der Abschnitt zu den Sanitätsoffizieren steht jetzt nach der Marine und zeigt auch deren Dienstgrade vom Stabsarzt bis zum Admiraloberstabsarzt mit Abzeichen, dazu ein Hinweis auf die Bezeichnungen der Apotheker. Unter Nachschlagen → Abzeichen sind sie ebenfalls neu dabei. Lektion und Nachschlagen erklären, dass in der Marine dafür der Seestern entfällt, und Nachschlagen nennt die abgewandelte Form des Äskulapstabs bei Apothekern und Veterinären

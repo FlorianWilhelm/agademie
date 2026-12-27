@@ -172,6 +172,8 @@ dd{margin:2px 0 0;color:var(--muted)}
 h1,h2,h3{text-wrap:balance}
 .back{border:0;background:none;color:var(--accent-ink);font-weight:600;padding:4px 0;font-size:15px}
 .callout{background:var(--surface);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 14px;margin:16px 0;font-size:16px}
+.hist{border-left-color:var(--muted)} /* historischer Hintergrund, abgesetzt vom Lernstoff */
+.hist .lbl{display:flex;align-items:center;gap:7px;margin-bottom:4px;font:600 15px/1.2 var(--head);color:var(--muted)}
 .ladder{list-style:none;margin:8px 0 14px;padding:0;border:1.5px solid var(--line);border-radius:8px;background:var(--surface)}
 .ladder li{display:flex;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:15px}
 .ladder li:last-child{border-bottom:0}
@@ -221,7 +223,7 @@ nav.tabbar a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 var(
 <div class="app">
   <header class="top"><div style="flex:1"><a class="brand" href="../../"><span class="aga">AGA</span>demie</a><p><span class="sr">Allgemeine Grundausbildung</span><strong aria-hidden="true"><span class="aga">A</span>llgemeine <span class="aga">G</span>rund<span class="aga">a</span>usbildung</strong> für Zivis: Bundeswehr-Grundwissen</p></div></header>
   <main id="view"><div class="lesson"><a class="back" href="../">Alle Lektionen</a>
-  <p class="small" style="margin:10px 0 0">Lektion 13 von 19</p><h1>Raum, Bewegung, Gefecht</h1>
+  <p class="small" style="margin:10px 0 0">Lektion 14 von 20</p><h1>Raum, Bewegung, Gefecht</h1>
   <p>Für Bewegungen und Gefechtshandlungen hat die Bundeswehr eigene Wörter. Sie klingen manchmal umständlich, sagen aber genau, was gemeint ist. Wer den Auftrag „verzögern“ bekommt statt „halten“, weiß ohne weitere Erklärung, dass er Gelände aufgeben darf, um Zeit zu gewinnen. Das Heer unterscheidet drei Gefechtsarten: Angriff, Verteidigung und Verzögerung.</p>
   <h3>Raum</h3>
   <p>Kräfte, Raum und Zeit sind die Größen, mit denen jede Planung rechnet. Raum meint Gelände als militärische Größe: Man kann ihn gewinnen, halten oder aufgeben und Raum gegen Zeit tauschen. „Im Raum Münster“ bezeichnet bewusst kein genaues Ziel, sondern ein Gebiet.</p>
@@ -267,7 +269,7 @@ nav.tabbar a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 var(
    <li><strong>Aufnahme</strong><span>Truppen in einer Stellung übernehmen eigene Kräfte, die zurückkommen, etwa Aufklärer oder die verzögernde Truppe.</span></li>
    <li><strong>Ablösen</strong><span>Eine Truppe übernimmt Raum und Auftrag einer anderen, die dann herausgelöst wird.</span></li>
   </ol>
-  <div class="callout">Diese Wörter beschönigen nichts, sie sind genauer als „Rückzug“. Sie halten fest, ob noch Feindberührung besteht, ob Zeit gewonnen werden soll und wer die Truppe aufnimmt. Vor allem zeigen sie, dass die Führung entscheidet, wann Raum aufgegeben wird.</div>
+  <div class="callout">Begriffe wie Verzögern, Ausweichen und Lösen beschönigen nichts, sie sind genauer als „Rückzug“. Sie halten fest, ob noch Feindberührung besteht, ob Zeit gewonnen werden soll und wer die Truppe aufnimmt. Vor allem zeigen sie, dass die Führung entscheidet, wann Raum aufgegeben wird.</div>
   <h3>Wirken und andere Umschreibungen</h3>
   <p>Wo es ums Töten und Sterben geht, wird die Sprache dagegen oft technisch. Das schafft Abstand und hält Meldungen sachlich. Von außen klingt es leicht verharmlosend.</p>
   <ol class="ladder">
@@ -280,7 +282,7 @@ nav.tabbar a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 var(
    <li><strong>Robustes Mandat</strong><span>Ein Einsatzauftrag, der Waffengewalt nicht nur zur Selbstverteidigung erlaubt, sondern auch, um den Auftrag durchzusetzen.</span></li>
    <li><strong>Kinetisch</strong><span>Mit Waffen und physischer Gewalt. Nicht kinetisch wirkt man etwa mit Störsendern, Cyberangriffen oder Information.</span></li>
   </ol>
-  <div class="callout">Wie schwer sich auch die Politik mit dem Wort Krieg tat, zeigt Afghanistan. Lange war vom Stabilisierungseinsatz die Rede. Ende 2009 sprach Verteidigungsminister Karl-Theodor zu Guttenberg von „kriegsähnlichen Zuständen“, 2010 sagte er, man könne umgangssprachlich von Krieg sprechen. Die Soldaten im Einsatz nannten es längst so.</div>
+  <div class="callout hist"><div class="lbl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17V5a2 2 0 0 0-2-2H4M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3M10 8h5M10 12.5h5"/></svg>Geschichte</div>Wie schwer sich die Politik mit dem Wort Krieg tat, zeigt Afghanistan. Lange war vom Stabilisierungseinsatz die Rede. Ende 2009 sprach Verteidigungsminister Karl-Theodor zu Guttenberg von „kriegsähnlichen Zuständen“, 2010 sagte er, man könne umgangssprachlich von Krieg sprechen. Die Soldaten im Einsatz nannten es längst so.</div>
   <div class="actions"><div class="duo"><a class="btn primary" href="../../#/lernkarten/gefecht">Mit Lernkarten üben</a><a class="btn primary" href="../../#/quiz/gefecht">Im Quiz prüfen</a></div>
   <div class="pager"><a class="btn ghost prev" href="../staebe/"><small>Zurück</small>Stäbe und Stabsabteilungen</a>
   <a class="btn ghost next" href="../buendnis/"><small>Weiter</small>NATO, EU und Heimatschutz</a></div></div></div>

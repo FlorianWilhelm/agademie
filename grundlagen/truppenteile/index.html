@@ -172,6 +172,8 @@ dd{margin:2px 0 0;color:var(--muted)}
 h1,h2,h3{text-wrap:balance}
 .back{border:0;background:none;color:var(--accent-ink);font-weight:600;padding:4px 0;font-size:15px}
 .callout{background:var(--surface);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 14px;margin:16px 0;font-size:16px}
+.hist{border-left-color:var(--muted)} /* historischer Hintergrund, abgesetzt vom Lernstoff */
+.hist .lbl{display:flex;align-items:center;gap:7px;margin-bottom:4px;font:600 15px/1.2 var(--head);color:var(--muted)}
 .ladder{list-style:none;margin:8px 0 14px;padding:0;border:1.5px solid var(--line);border-radius:8px;background:var(--surface)}
 .ladder li{display:flex;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:15px}
 .ladder li:last-child{border-bottom:0}
@@ -221,7 +223,7 @@ nav.tabbar a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 var(
 <div class="app">
   <header class="top"><div style="flex:1"><a class="brand" href="../../"><span class="aga">AGA</span>demie</a><p><span class="sr">Allgemeine Grundausbildung</span><strong aria-hidden="true"><span class="aga">A</span>llgemeine <span class="aga">G</span>rund<span class="aga">a</span>usbildung</strong> für Zivis: Bundeswehr-Grundwissen</p></div></header>
   <main id="view"><div class="lesson"><a class="back" href="../">Alle Lektionen</a>
-  <p class="small" style="margin:10px 0 0">Lektion 11 von 19</p><h1>Truppenteile und Kurzbezeichnungen</h1>
+  <p class="small" style="margin:10px 0 0">Lektion 12 von 20</p><h1>Truppenteile und Kurzbezeichnungen</h1>
   <p>Truppenteil ist der Sammelbegriff für Einheiten, Verbände und Großverbände, also für die Truppe selbst. Dienststelle ist weiter gefasst: Dazu gehören auch Kommandos, Ämter, Schulen und das Ministerium.</p>
   <p>Zur Erinnerung die Ebenen aus der Lektion <a href="../../grundlagen/gliederung/">Vom Trupp zur Division</a>: Teileinheit (Trupp bis Zug), Einheit (Kompanie, Batterie, Staffel), Verband (Bataillon und Regiment, in Luftwaffe und Marine auch das Geschwader) und Großverband (Brigade und Division).</p>
   <h3>Wie Truppenteile heißen</h3>
@@ -236,7 +238,7 @@ nav.tabbar a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 var(
    <li><strong>345</strong><span>Die Nummer des Verbands.</span></li>
   </ol>
   <p>Ausgeschrieben also: 1. Batterie des Artillerielehrbataillons 345. Ebenso steht 3./JgBtl 292 für die 3. Kompanie des Jägerbataillons 292 in Donaueschingen. Jg steht dabei für Jäger. Weitere Bausteine sind Kp für Kompanie, Rgt für Regiment, Brig für Brigade, Pz für Panzer, PzGren für Panzergrenadier, FschJg für Fallschirmjäger, GebJg für Gebirgsjäger, Pi für Pionier und Aufkl für Aufklärung. Alle stehen auch unter <a href="../../#/nachschlagen/begriffe/trt">Nachschlagen → Truppenteile</a>.</p>
-  <div class="callout">Namen und Standorte ändern sich. Das Artillerielehrbataillon 345 hieß bis 2007 Panzerartillerielehrbataillon 345 und lag bis 2014 in Kusel. Die Nummer stammt aus der Zeit, als es zur Panzerbrigade 34 gehörte. Nummern verraten daher oft eine frühere Gliederung, nicht die heutige.</div>
+  <div class="callout hist"><div class="lbl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17V5a2 2 0 0 0-2-2H4M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3M10 8h5M10 12.5h5"/></svg>Geschichte</div>Namen und Standorte von Truppenteilen ändern sich. Das Artillerielehrbataillon 345 hieß bis 2007 Panzerartillerielehrbataillon 345 und lag bis 2014 in Kusel. Die Nummer stammt aus der Zeit, als es zur Panzerbrigade 34 gehörte. Nummern verraten daher oft eine frühere Gliederung, nicht die heutige.</div>
   <h3>Angaben zur Einheit einordnen</h3>
   <p>In Signaturen, Vorstellungsrunden und Lebensläufen tauchen vier Arten von Angaben auf, die leicht durcheinandergeraten:</p>
   <ol class="ladder">

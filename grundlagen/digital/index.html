@@ -172,6 +172,8 @@ dd{margin:2px 0 0;color:var(--muted)}
 h1,h2,h3{text-wrap:balance}
 .back{border:0;background:none;color:var(--accent-ink);font-weight:600;padding:4px 0;font-size:15px}
 .callout{background:var(--surface);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 14px;margin:16px 0;font-size:16px}
+.hist{border-left-color:var(--muted)} /* historischer Hintergrund, abgesetzt vom Lernstoff */
+.hist .lbl{display:flex;align-items:center;gap:7px;margin-bottom:4px;font:600 15px/1.2 var(--head);color:var(--muted)}
 .ladder{list-style:none;margin:8px 0 14px;padding:0;border:1.5px solid var(--line);border-radius:8px;background:var(--surface)}
 .ladder li{display:flex;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:15px}
 .ladder li:last-child{border-bottom:0}
@@ -221,7 +223,7 @@ nav.tabbar a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 var(
 <div class="app">
   <header class="top"><div style="flex:1"><a class="brand" href="../../"><span class="aga">AGA</span>demie</a><p><span class="sr">Allgemeine Grundausbildung</span><strong aria-hidden="true"><span class="aga">A</span>llgemeine <span class="aga">G</span>rund<span class="aga">a</span>usbildung</strong> für Zivis: Bundeswehr-Grundwissen</p></div></header>
   <main id="view"><div class="lesson"><a class="back" href="../">Alle Lektionen</a>
-  <p class="small" style="margin:10px 0 0">Lektion 19 von 19</p><h1>Digitalisierung der Bundeswehr</h1>
+  <p class="small" style="margin:10px 0 0">Lektion 20 von 20</p><h1>Digitalisierung der Bundeswehr</h1>
   <p>Viele Begriffe der militärischen Digitalisierung stammen aus NATO und US-Streitkräften und werden auch im Deutschen auf Englisch verwendet. Die C-Kürzel bauen aufeinander auf:</p>
   <ol class="ladder">
    <li><strong>C2</strong><span>Command and Control, also Führung.</span></li>
@@ -237,12 +239,12 @@ nav.tabbar a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 var(
    <li><strong>OODA-Loop</strong><span>Observe, Orient, Decide, Act: Entscheidungszyklus nach dem US-Luftwaffenoberst John Boyd. Wer ihn schneller durchläuft als der Gegner, ist ihm voraus.</span></li>
    <li><strong>Kill Web</strong><span>Ein Netz statt einer festen Kette: Jeder Sensor kann jedes Wirkmittel bedienen. Grundidee von MDO und dem US-Vorhaben Joint All-Domain Command and Control (JADC2).</span></li>
   </ol>
-  <div class="callout">Dahinter steht eine Kette, die in der Bundeswehr immer wieder zu hören ist: Informationsüberlegenheit führt zu Führungsüberlegenheit, diese zu Wirkungsüberlegenheit. Wer früher ein besseres Lagebild hat, entscheidet schneller und besser und wirkt damit vor dem Gegner. Statt Führungsüberlegenheit heißt es auch Entscheidungsüberlegenheit, nach dem englischen <em>decision superiority</em>. Die KI-Konzeption des Verteidigungsministeriums vom August 2026 will alle drei mit künstlicher Intelligenz stärken.</div>
+  <div class="callout">Hinter dem Streben nach schnellen Wirkketten steht ein Gedanke, der in der Bundeswehr immer wieder zu hören ist: Informationsüberlegenheit führt zu Führungsüberlegenheit, diese zu Wirkungsüberlegenheit. Wer früher ein besseres Lagebild hat, entscheidet schneller und besser und wirkt damit vor dem Gegner. Statt Führungsüberlegenheit heißt es auch Entscheidungsüberlegenheit, nach dem englischen <em>decision superiority</em>. Die KI-Konzeption des Verteidigungsministeriums vom August 2026 will alle drei mit künstlicher Intelligenz stärken.</div>
   <h3>Core, Fog, Edge</h3>
   <p>Die IT der Bundeswehr wird in Ebenen beschrieben. Core sind die großen Rechenzentren, darunter die private Cloud der Bundeswehr (pCloudBw). Fog sind die IT-Systeme der obersten taktischen Ebene, etwa digitale Gefechtsstände. Edge ist die IT einzelner Waffensysteme, etwa an Bord einer Fregatte. Für die Landstreitkräfte steht das Vorhaben D-LBO, Digitalisierung landbasierter Operationen.</p>
   <h3>Offene Architekturen</h3>
   <p>Damit Systeme verschiedener Hersteller zusammenpassen und sich modernisieren lassen, setzen Streitkräfte auf offene Standards. Der Modular Open Systems Approach (MOSA) ist der übergreifende Ansatz des US-Verteidigungsministeriums, die Sensor Open Systems Architecture (SOSA) standardisiert Sensorik, das Future Airborne Capability Environment (FACE) die Avionik-Software, die NATO Generic Vehicle Architecture (NGVA) Landfahrzeuge, festgelegt im NATO-Standardisierungsabkommen STANAG 4754 (Standardization Agreement). Software Defined Defence (SDD) entkoppelt Software von Hardware, sodass neue Fähigkeiten per Update kommen können. Continuous Authorization to Operate (cATO) ersetzt die einmalige Betriebszulassung durch eine laufende.</p>
-  <div class="callout">Die Kürzel sind nicht immer einheitlich: C3 heißt in der NATO Consultation, Command and Control, anderswo Command, Control, Communications. Im Zweifel nachfragen, welche Lesart gemeint ist.</div>
+  <div class="callout">Kürzel rund um die Führung sind nicht immer einheitlich: C3 heißt in der NATO Consultation, Command and Control, anderswo Command, Control, Communications. Im Zweifel nachfragen, welche Lesart gemeint ist.</div>
   <div class="actions"><div class="duo"><a class="btn primary" href="../../#/lernkarten/digital">Mit Lernkarten üben</a><a class="btn primary" href="../../#/quiz/digital">Im Quiz prüfen</a></div>
   <div class="pager"><a class="btn ghost prev" href="../pbn/"><small>Zurück</small>Vom Bedarf zur Nutzung</a>
   </div></div></div>

@@ -172,6 +172,8 @@ dd{margin:2px 0 0;color:var(--muted)}
 h1,h2,h3{text-wrap:balance}
 .back{border:0;background:none;color:var(--accent-ink);font-weight:600;padding:4px 0;font-size:15px}
 .callout{background:var(--surface);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 14px;margin:16px 0;font-size:16px}
+.hist{border-left-color:var(--muted)} /* historischer Hintergrund, abgesetzt vom Lernstoff */
+.hist .lbl{display:flex;align-items:center;gap:7px;margin-bottom:4px;font:600 15px/1.2 var(--head);color:var(--muted)}
 .ladder{list-style:none;margin:8px 0 14px;padding:0;border:1.5px solid var(--line);border-radius:8px;background:var(--surface)}
 .ladder li{display:flex;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:15px}
 .ladder li:last-child{border-bottom:0}
@@ -221,7 +223,7 @@ nav.tabbar a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 var(
 <div class="app">
   <header class="top"><div style="flex:1"><a class="brand" href="../../"><span class="aga">AGA</span>demie</a><p><span class="sr">Allgemeine Grundausbildung</span><strong aria-hidden="true"><span class="aga">A</span>llgemeine <span class="aga">G</span>rund<span class="aga">a</span>usbildung</strong> für Zivis: Bundeswehr-Grundwissen</p></div></header>
   <main id="view"><div class="lesson"><a class="back" href="../">Alle Lektionen</a>
-  <p class="small" style="margin:10px 0 0">Lektion 3 von 19</p><h1>Von der Strategie zum Befehl</h1>
+  <p class="small" style="margin:10px 0 0">Lektion 3 von 20</p><h1>Von der Strategie zum Befehl</h1>
   <p>Zwischen einer Entscheidung der Bundesregierung und dem Befehl an eine Kompanie liegen mehrere Stufen. Jede übersetzt die Vorgaben der Stufe darüber in etwas Konkreteres: Aus politischen Zielen werden militärische Aufträge, aus Aufträgen Befehle.</p>
   <h3>Die Grundlagendokumente</h3>
   <p>Wofür die Bundeswehr da ist und wie sie sich aufstellt, legen Dokumente fest, die aufeinander aufbauen:</p>
@@ -251,8 +253,9 @@ nav.tabbar a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 var(
   </ol>
   <p>Die NATO ordnet ihre Doktrin in Stufen. An der Spitze steht als <em>Capstone</em> die AJP-01, <em>Allied Joint Doctrine</em>, aus der alle anderen abgeleitet sind. AJP steht für Allied Joint Publication. Darunter folgen als <em>Keystone</em> Grundlagenwerke für einzelne Bereiche, etwa AJP-3 für die Führung von Operationen, und darunter Werke für einzelne Aufgaben und Verfahren. Die Doktrin der Bündnispartner soll dazu passen. Im Heer stehen die Grundsätze der Truppenführung in einer Heeresdienstvorschrift (HDv), der Führungsvorschrift „Truppenführung von Landstreitkräften“.</p>
   <h3>Führen mit Auftrag</h3>
-  <p>Das Leitprinzip der Führung in der Bundeswehr heißt „Führen mit Auftrag“, auch Auftragstaktik, und gehört zur Inneren Führung. Vorgesetzte geben ihre Absicht vor, also was erreicht werden soll und warum, dazu Ziel, Mittel und Zeit. Den Weg wählen die Geführten selbst. Ändert sich die Lage, handeln sie im Sinne dieser Absicht, statt auf einen neuen Befehl zu warten. Das Prinzip stammt aus dem preußischen Heer des 19. Jahrhunderts und ist mit Generalfeldmarschall Helmuth von Moltke verbunden. Das Gegenstück heißt Befehlstaktik: Der Befehl schreibt auch den Weg im Detail vor.</p>
-  <div class="callout">„Kein Operationsplan reicht mit einiger Sicherheit über das erste Zusammentreffen mit der feindlichen Hauptmacht hinaus.“ Helmuth von Moltke, 1871. Heute meist verkürzt zu „Kein Plan überlebt die erste Feindberührung“. Genau deshalb zählt die Absicht mehr als der Plan. Daraus folgt der Leitsatz „Leben in der Lage“, den man im Dienst oft hört: Die Lage wird nicht einmal festgestellt und dann abgehakt, sondern ständig verfolgt. Wer weiß, was sich gerade ändert, kann sich und den Plan laufend anpassen und trotzdem im Sinne der Absicht handeln.</div>
+  <p>Das Leitprinzip der Führung in der Bundeswehr heißt „Führen mit Auftrag“, auch Auftragstaktik, und gehört zur Inneren Führung. Vorgesetzte geben ihre Absicht vor, also was erreicht werden soll und warum, dazu Ziel, Mittel und Zeit. Den Weg wählen die Geführten selbst. Ändert sich die Lage, handeln sie im Sinne dieser Absicht, statt auf einen neuen Befehl zu warten. Das Gegenstück heißt Befehlstaktik: Der Befehl schreibt auch den Weg im Detail vor.</p>
+  <div class="callout hist"><div class="lbl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17V5a2 2 0 0 0-2-2H4M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3M10 8h5M10 12.5h5"/></svg>Geschichte</div>„Führen mit Auftrag“ stammt aus dem preußischen Heer des 19. Jahrhunderts und ist mit Generalfeldmarschall Helmuth von Moltke verbunden. Von ihm stammt auch der Satz: „Kein Operationsplan reicht mit einiger Sicherheit über das erste Zusammentreffen mit der feindlichen Hauptmacht hinaus“ (1871). Heute wird der Satz meist verkürzt zu „Kein Plan überlebt die erste Feindberührung“.</div>
+  <div class="callout">Beim Führen mit Auftrag zählt die Absicht mehr als der Plan. Dazu gehört der Leitsatz „Leben in der Lage“, den man im Dienst oft hört: Die Lage wird nicht einmal festgestellt und dann abgehakt, sondern ständig verfolgt. Wer weiß, was sich gerade ändert, kann sich und den Plan laufend anpassen und trotzdem im Sinne der Absicht handeln.</div>
   <p>Wie ein Befehl entsteht, beschreibt der Führungsvorgang. Er ist ein Kreislauf aus drei Schritten:</p>
   <ol class="ladder">
    <li><strong>Lage&shy;feststellung</strong><span>Was hat sich geändert? Dazu gehören Aufklärung und die Kontrolle, ob frühere Befehle umgesetzt werden.</span></li>
@@ -268,7 +271,7 @@ nav.tabbar a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 var(
    <li><strong>5. Führungs&shy;unterstützung</strong><span>Funk, Meldewege, Gefechtsstand. Früher „Führung und Fernmeldewesen“.</span></li>
   </ol>
   <p>Lage, Auftrag und Durchführung sind immer dabei, die Punkte 4 und 5 je nach Umfang. Die Gliederung ist in der NATO gleich. Die US-Streitkräfte nennen sie <em>Situation, Mission, Execution, Sustainment, Command and Signal</em>. Auch die Auftragstaktik haben sie übernommen: Seit 2012 steht sie als <em>Mission Command</em> in der Doktrin der US Army.</p>
-  <div class="callout">Das Schema prägt auch Besprechungen. Ein Lagevortrag beginnt mit der Lage, und auf die Frage „Was ist die Absicht?“ wird die Antwort auf das Warum erwartet, nicht nur das Was.</div>
+  <div class="callout">Das Befehlsschema LADEF prägt auch Besprechungen. Ein Lagevortrag beginnt mit der Lage, und auf die Frage „Was ist die Absicht?“ wird die Antwort auf das Warum erwartet, nicht nur das Was.</div>
   <div class="actions"><div class="duo"><a class="btn primary" href="../../#/lernkarten/fuehrung">Mit Lernkarten üben</a><a class="btn primary" href="../../#/quiz/fuehrung">Im Quiz prüfen</a></div>
   <div class="pager"><a class="btn ghost prev" href="../staat/"><small>Zurück</small>Bundeswehr im Staat</a>
   <a class="btn ghost next" href="../dienstgrade/"><small>Weiter</small>Dienstgrade und Laufbahnen</a></div></div></div>
