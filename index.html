@@ -2024,17 +2024,12 @@ function renderHelp(){
   <p>Gelesene Lektionen und der Stand der Karten werden nur auf diesem Gerät gespeichert. Auf einem anderen Gerät beginnen Sie neu, und das Löschen der Browserdaten setzt ihn zurück. Auf iPhone und iPad hat die installierte App einen eigenen Lernstand, getrennt von Safari.</p>
   <button class="btn ghost" id="reset" style="flex:none;padding:10px 14px;font-size:16px">Lernstand zurücksetzen</button>
   <h2>So funktioniert die App</h2>
-  <h3>Grundlagen</h3>
-  <p>${LESSONS.length} Lektionen in sinnvoller Reihenfolge, mit Beispielen und Abzeichen. Am Ende jeder Lektion führen „Mit Lernkarten üben“ und „Im Quiz prüfen“ direkt zum passenden Thema. Wer dort ankommt, hat die Lektion gelesen, sie bekommt dann einen Haken. Die Übersicht zeigt außerdem, wie viele Karten schon sicher sitzen, und führt zur nächsten ungelesenen Lektion.</p>
-  <h3>Thema wählen</h3>
-  <p>Oben bei Lernkarten und Quiz steht das aktuelle Thema. Jede Lektion ist ein Thema. Antippen öffnet die Liste aller Themen in der Reihenfolge der Lektionen, mit ihrem Lernstand. „Alle Themen“ mischt alles.</p>
-  <h3>Lernkarten</h3>
-  <p>Frage lesen, selbst antworten, dann „Antwort zeigen“. Mit „Gewusst“ wandert die Karte ein Fach weiter, mit „Nochmal“ zurück in Fach 1. Es gibt fünf Fächer. Karten in niedrigen Fächern kommen häufiger dran, so üben Sie vor allem, was noch nicht sitzt. Ab Fach 4 zählt eine Karte als sicher.</p>
-  <p>Am Rechner geht es auch per Tastatur: Leertaste zeigt die Antwort, 1 für Nochmal, 2 für Gewusst.</p>
-  <h3>Quiz</h3>
-  <p>Zehn Fragen mit je vier Antworten aus dem gewählten Thema. Bei Abzeichen-Fragen sind die Antworten Bilder. Richtige Antworten schieben die Karte ein Fach weiter, falsche zurück in Fach 1, Quiz und Lernkarten teilen sich also denselben Lernstand.</p>
-  <h3>Nachschlagen</h3>
-  <p>Übersichten zum schnellen Nachsehen: Dienstgradleiter mit Marine-Entsprechung und NATO-Rangcode, alle Abzeichen, Gliederung mit NATO-Größenzeichen, Stabsabteilungen und ein durchsuchbares Verzeichnis aller Abkürzungen samt NATO-Alphabet. Die Leiste „Springe zu“ führt direkt zu jedem Abschnitt.</p>
+  <p><strong>Grundlagen:</strong> ${LESSONS.length} Lektionen in sinnvoller Reihenfolge. Als gelesen zählt eine Lektion, sobald Sie an ihrem Ende ankommen.</p>
+  <p><strong>Lernkarten:</strong> Jede Karte liegt in einem von fünf Fächern. „Gewusst“ schiebt sie ein Fach weiter, „Nochmal“ zurück in Fach 1. Karten in niedrigen Fächern kommen häufiger dran, ab Fach 4 gilt eine Karte als sicher.</p>
+  <p><strong>Quiz:</strong> Zehn Fragen mit je vier Antworten. Richtig zählt wie „Gewusst“, falsch wie „Nochmal“.</p>
+  <p><strong>Thema:</strong> Lernkarten und Quiz gibt es zu jeder Lektion einzeln oder gemischt, zu wählen ganz oben.</p>
+  <p><strong>Nachschlagen:</strong> Dienstgrade, Abzeichen, Gliederung, Stabsabteilungen und Abkürzungen auf einen Blick.</p>
+  <p><strong>Tastatur:</strong> Bei den Lernkarten zeigt die Leertaste die Antwort, 1 steht für „Nochmal“, 2 für „Gewusst“.</p>
   <h2 id="fehler">Fehler melden</h2>
   <p>Etwas stimmt nicht, ist veraltet oder unverständlich? Schreiben Sie mir, ein kurzer Satz reicht. Am schnellsten geht es direkt dort, wo es Ihnen auffällt: Unter jeder Lektion, Lernkarte und Quizfrage steht „Fehler gefunden?“. Bei Karten und Fragen erscheint die Zeile, sobald die Antwort zu sehen ist.</p>
   <p>Etwas funktioniert nicht oder Sie haben eine Idee? Schreiben Sie mir <a href="${esc(mailUrl('Rückmeldung','Version: '+VERSION))}">eine E-Mail</a>. Wer GitHub nutzt, kann es auch <a href="${esc(issueUrl('app',{version:VERSION}))}" target="_blank" rel="noopener">dort melden</a>.</p>
