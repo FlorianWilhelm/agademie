@@ -4,10 +4,6 @@ Neue Einträge kommen unter „Unveröffentlicht“. `release.sh` ersetzt die Ü
 beim Veröffentlichen durch Version und Datum und schreibt die letzten drei Versionen
 per `changes.sh` in `index.html`, die Hilfe-Seite der App zeigt sie an.
 
-## Unveröffentlicht
-
-- Abzeichen der Offiziere in Heer und Luftwaffe genauer gezeichnet: Die Sterne sind größer und haben mehr Abstand, beim General füllen die vier Sterne jetzt die ganze Schulterklappe. Der Eichenlaubkranz reicht etwas höher, der Äskulapstab der Sanitätsoffiziere sitzt ganz oben
-
 ## 1.2 (2026-12-27)
 
 - Abzeichen der Marine korrigiert: Vom Leutnant zur See bis zum Admiral fehlte der goldfarbene Stern über den Ärmelstreifen. Er ist jetzt überall gezeichnet, in Lektion, Nachschlagen, Lernkarten und Quiz, und in der Lektion „Dienstgradabzeichen“ erklärt, samt der umgangssprachlichen Bezeichnung Seestern
@@ -26,6 +22,7 @@ per `changes.sh` in `index.html`, die Hilfe-Seite der App zeigt sie an.
 - Neue Lektion „Orden und Abzeichen an der Uniform“: Die Auszeichnungen sind aus „Anrede und Umgang“ herausgelöst und haben eine eigene Lektion mit neuen Lernkarten und Quizfragen
 - Neu in dieser Lektion ist die Schützenschnur, mit Zeichnungen der drei Stufen und der blauen Ausführung der Marine
 - Unteroffizieranwärter mit bestandenem Lehrgang (UA mbL) der Luftwaffe: Die Tresse sitzt jetzt über der Schwinge, zwischen Schwinge und Streifen
+- Abzeichen der Offiziere in Heer und Luftwaffe genauer gezeichnet: Die Sterne sind größer und haben mehr Abstand, beim General füllen die vier Sterne jetzt die ganze Schulterklappe. Der Eichenlaubkranz reicht etwas höher, der Äskulapstab der Sanitätsoffiziere sitzt ganz oben
 
 ## 1.1 (2026-12-24)
 
