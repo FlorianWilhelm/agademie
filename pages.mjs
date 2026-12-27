@@ -52,7 +52,7 @@ const extraCss = `
 a.btn{display:block;text-align:center;text-decoration:none;color:inherit}
 a.btn.primary{color:var(--bg)}
 .pager a.btn{text-align:inherit}
-a.back{display:inline-block;text-decoration:none}
+a.back{text-decoration:none}
 .lessons a{width:100%;display:flex;gap:14px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;color:inherit;text-decoration:none}
 .note{margin-top:28px}
 nav.tabbar a{flex:1;padding:14px 2px;font:600 17px/1 var(--head);color:var(--muted);text-align:center;text-decoration:none}

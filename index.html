@@ -175,10 +175,10 @@ dd{margin:2px 0 0;color:var(--muted)}
 .lessons .lk{display:flex;align-items:center;gap:10px;margin-top:5px;font-size:13px;color:var(--muted)}
 .lessons .lk .bar{flex:0 1 120px;margin:0}
 .lessons .lk span:last-child{white-space:nowrap}
-.prog{margin:-8px 0 16px}
+.prog{margin:2px 0 16px}
 .prog .row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;color:var(--muted)}
-.prog button{flex:none;display:flex;align-items:center;gap:3px;min-height:44px;padding:0;border:0;background:none;color:var(--accent-ink);font-weight:600}
-.prog .bar{display:block;margin:0}
+.prog button{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:6px;background:var(--ink);color:var(--bg);font:600 17px/1 var(--head);letter-spacing:.02em}
+.prog .bar{display:block;margin:10px 0 0}
 .lessons .ld{display:block;font-size:14px;color:var(--muted)}
 .intro{color:var(--muted);margin:0 0 16px}
 .lesson h2{font:700 30px/1.1 var(--head);margin:6px 0 14px}
@@ -186,7 +186,8 @@ dd{margin:2px 0 0;color:var(--muted)}
 .lesson p{margin:0 0 12px}
 .help p,.lesson p,.callout{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:10 4 4;text-wrap:pretty}
 h1,h2,h3{text-wrap:balance}
-.back{border:0;background:none;color:var(--accent-ink);font-weight:600;padding:4px 0;font-size:15px}
+.back{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 16px 0 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:600;font-size:15px}
+.back::before{content:"";width:8px;height:8px;margin-left:3px;border:solid currentColor;border-width:0 0 2.4px 2.4px;transform:rotate(45deg)} /* Pfeil nach links */
 .callout{background:var(--surface);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 14px;margin:16px 0;font-size:16px}
 .hist{border-left-color:var(--muted)} /* historischer Hintergrund, abgesetzt vom Lernstoff */
 .hist .lbl{display:flex;align-items:center;gap:7px;margin-bottom:4px;font:600 15px/1.2 var(--head);color:var(--muted)}
@@ -1993,10 +1994,9 @@ function renderBasics(){
       ${nx?`<button class="btn ghost next" data-lesson="${nx.id}"><small>Weiter</small>${esc(nx.t)}</button>`:''}</div></div>${reportHTML(L.t,'Lektion: '+L.t,VERSION)}</div>`;
   }
   const N=LESSONS.length,n=LESSONS.filter(l=>store.read[l.id]).length,rows=topicRows().slice(1),next=LESSONS.findIndex(l=>!store.read[l.id]);
-  const chev='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>';
-  const more=next<0?`<button data-practice="all">Mit Lernkarten üben${chev}</button>`
-    :`<button data-lesson="${LESSONS[next].id}" title="${esc(LESSONS[next].t)}">${n?'Weiter':'Start'}: Lektion ${next+1}${chev}</button>`;
-  return `<section class="prog" aria-label="Lernstand"><div class="row"><span>${n===N?`Alle ${N}`:`${n} von ${N}`} Lektionen gelesen</span>${more}</div>${barHTML(n,N)}</section>
+  const more=next<0?`<button data-practice="all">Mit Lernkarten üben</button>`
+    :`<button data-lesson="${LESSONS[next].id}" title="${esc(LESSONS[next].t)}">${n?`Weiter mit Lektion ${next+1}`:'Mit Lektion 1 starten'}</button>`;
+  return `<section class="prog" aria-label="Lernstand"><div class="row"><span>${n===N?`Alle ${N}`:`${n} von ${N}`} gelesen</span>${more}</div>${barHTML(n,N)}</section>
    <ol class="lessons">${LESSONS.map((l,i)=>{const rd=store.read[l.id],{k,n:m}=rows[i];return `<li><button data-lesson="${l.id}"><span class="num${i===next?' next':''}">${i+1}</span>
    <span class="tx"><span class="lt">${esc(l.t)}${rd?'<svg class="chk" viewBox="0 0 24 24" role="img" aria-label="gelesen"><path d="M5 12.5l4.7 4.7L19 7.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</span><span class="ld">${esc(l.d)}</span>${k?`<span class="lk">${barHTML(k,m)}<span>${k} von ${m} Karten sicher</span></span>`:''}</span></button></li>`}).join('')}</ol>`;
 }
