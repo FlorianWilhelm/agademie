@@ -16,6 +16,7 @@ per `changes.sh` in `index.html`, die Hilfe-Seite der App zeigt sie an.
 - Lektion „Dienstgradabzeichen“: Neuer Abschnitt „Weitere Abzeichen“ mit den Zeichen der Militärseelsorge, evangelisch, katholisch und jüdisch, dazu Lyra und Globus als seltene Laufbahnabzeichen
 - Barettfarben korrigiert: Die Farbpunkte waren zu hell und sind jetzt an den dunkleren Barettstoff angeglichen, vor allem Korallenrot, Jägergrün und Bordeauxrot. Im Quiz haben gleichnamige Waffen- und Barettfarben jetzt jeweils ihren eigenen Farbton
 - Waffenfarben: Der goldgelbe Kragenspiegel der Luftwaffe ist neu dabei, mit Zeichnung in der Lektion „Waffenfarbe und Barett“ und unter Nachschlagen
+- Nachschlagen → Waffenfarben: Die Heeresflugabwehrtruppe ist nicht mehr als aufgelöst geführt, sie wurde im Dezember 2026 wieder aufgestellt
 - Lektionen: Historische Hintergründe stehen jetzt in einem eigenen Kasten „Geschichte“ mit einer Schriftrolle als Zeichen, getrennt vom Lernstoff, etwa die Herkunft des Wortes Portepee. Alle Kästen sind jetzt auch ohne den Text davor verständlich
 - Lektion „Aufbau der Bundeswehr“: Was mit den Ebenen der Truppe gemeint ist, steht jetzt mit Beispiel dabei
 - Neue Lektion „Orden und Abzeichen an der Uniform“: Die Auszeichnungen sind aus „Anrede und Umgang“ herausgelöst und haben eine eigene Lektion mit neuen Lernkarten und Quizfragen
