@@ -179,6 +179,8 @@ dd{margin:2px 0 0;color:var(--muted)}
 h1,h2,h3{text-wrap:balance}
 .back{border:0;background:none;color:var(--accent-ink);font-weight:600;padding:4px 0;font-size:15px}
 .callout{background:var(--surface);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 14px;margin:16px 0;font-size:16px}
+.hist{border-left-color:var(--muted)} /* historischer Hintergrund, abgesetzt vom Lernstoff */
+.hist .lbl{display:flex;align-items:center;gap:7px;margin-bottom:4px;font:600 15px/1.2 var(--head);color:var(--muted)}
 .ladder{list-style:none;margin:8px 0 14px;padding:0;border:1.5px solid var(--line);border-radius:8px;background:var(--surface)}
 .ladder li{display:flex;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:15px}
 .ladder li:last-child{border-bottom:0}
@@ -828,6 +830,8 @@ function jumpBadge(k,W=100){
   return `<svg width="${W}" height="${W/3}" viewBox="0 0 120 40" aria-hidden="true">${wing}<g transform="translate(120 0) scale(-1 1)">${wing}</g><ellipse cx="60" cy="20" rx="13" ry="16" fill="${d}"/>${leaves}
    <path d="M52.6 16.5 L59 29 M57.4 17.4 L59.6 29 M62.6 17.4 L60.4 29 M67.4 16.5 L61 29" stroke="${c}" stroke-width=".8"/><path d="M52 16.6 Q52 8.6 60 8.6 Q68 8.6 68 16.6 Q65.4 15.2 62.8 17.4 Q60 15.6 57.2 17.4 Q54.6 15.2 52 16.6 Z" fill="${c}"/><path d="M57.2 27.4 H62.8 L60 32 Z" fill="${c}"/></svg>`;
 }
+// Kasten für historische Hintergründe: Uhr mit rückwärts laufendem Pfeil und Überschrift
+const hist=t=>`<div class="callout hist"><div class="lbl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.4M3.5 3.6v4.8h4.8M12 7.4V12l3.2 2"/></svg>Geschichte</div>${t}</div>`;
 const dot=c=>`<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="10" fill="${c}" stroke="var(--muted)" stroke-width="1.5"/></svg>`;
 WAFF.slice(0,12).forEach(([f,,t,n])=>add('abz','wf','Waffenfarbe der '+t,f,n));
 WAFF.slice(0,12).forEach(([f,,t])=>add('abz','wfrev','Welche Truppengattung hat die Waffenfarbe '+f+'?',t));
@@ -1278,8 +1282,9 @@ const LESSONS=[
   </ol>
   <p>Die NATO ordnet ihre Doktrin in Stufen. An der Spitze steht als <em>Capstone</em> die AJP-01, <em>Allied Joint Doctrine</em>, aus der alle anderen abgeleitet sind. AJP steht für Allied Joint Publication. Darunter folgen als <em>Keystone</em> Grundlagenwerke für einzelne Bereiche, etwa AJP-3 für die Führung von Operationen, und darunter Werke für einzelne Aufgaben und Verfahren. Die Doktrin der Bündnispartner soll dazu passen. Im Heer stehen die Grundsätze der Truppenführung in einer Heeresdienstvorschrift (HDv), der Führungsvorschrift „Truppenführung von Landstreitkräften“.</p>
   <h3>Führen mit Auftrag</h3>
-  <p>Das Leitprinzip der Führung in der Bundeswehr heißt „Führen mit Auftrag“, auch Auftragstaktik, und gehört zur Inneren Führung. Vorgesetzte geben ihre Absicht vor, also was erreicht werden soll und warum, dazu Ziel, Mittel und Zeit. Den Weg wählen die Geführten selbst. Ändert sich die Lage, handeln sie im Sinne dieser Absicht, statt auf einen neuen Befehl zu warten. Das Prinzip stammt aus dem preußischen Heer des 19. Jahrhunderts und ist mit Generalfeldmarschall Helmuth von Moltke verbunden. Das Gegenstück heißt Befehlstaktik: Der Befehl schreibt auch den Weg im Detail vor.</p>
-  <div class="callout">„Kein Operationsplan reicht mit einiger Sicherheit über das erste Zusammentreffen mit der feindlichen Hauptmacht hinaus.“ Helmuth von Moltke, 1871. Heute meist verkürzt zu „Kein Plan überlebt die erste Feindberührung“. Genau deshalb zählt die Absicht mehr als der Plan. Daraus folgt der Leitsatz „Leben in der Lage“, den man im Dienst oft hört: Die Lage wird nicht einmal festgestellt und dann abgehakt, sondern ständig verfolgt. Wer weiß, was sich gerade ändert, kann sich und den Plan laufend anpassen und trotzdem im Sinne der Absicht handeln.</div>
+  <p>Das Leitprinzip der Führung in der Bundeswehr heißt „Führen mit Auftrag“, auch Auftragstaktik, und gehört zur Inneren Führung. Vorgesetzte geben ihre Absicht vor, also was erreicht werden soll und warum, dazu Ziel, Mittel und Zeit. Den Weg wählen die Geführten selbst. Ändert sich die Lage, handeln sie im Sinne dieser Absicht, statt auf einen neuen Befehl zu warten. Das Gegenstück heißt Befehlstaktik: Der Befehl schreibt auch den Weg im Detail vor.</p>
+  ${hist(`Das Prinzip stammt aus dem preußischen Heer des 19. Jahrhunderts und ist mit Generalfeldmarschall Helmuth von Moltke verbunden. Von ihm stammt auch der Satz: „Kein Operationsplan reicht mit einiger Sicherheit über das erste Zusammentreffen mit der feindlichen Hauptmacht hinaus“ (1871).`)}
+  <div class="callout">Moltkes Satz wird heute meist verkürzt zu „Kein Plan überlebt die erste Feindberührung“. Genau deshalb zählt die Absicht mehr als der Plan. Daraus folgt der Leitsatz „Leben in der Lage“, den man im Dienst oft hört: Die Lage wird nicht einmal festgestellt und dann abgehakt, sondern ständig verfolgt. Wer weiß, was sich gerade ändert, kann sich und den Plan laufend anpassen und trotzdem im Sinne der Absicht handeln.</div>
   <p>Wie ein Befehl entsteht, beschreibt der Führungsvorgang. Er ist ein Kreislauf aus drei Schritten:</p>
   <ol class="ladder">
    <li><strong>Lage&shy;feststellung</strong><span>Was hat sich geändert? Dazu gehören Aufklärung und die Kontrolle, ob frühere Befehle umgesetzt werden.</span></li>
@@ -1301,7 +1306,7 @@ const LESSONS=[
   <ol class="ladder">${Object.values(G).map(g=>`<li><strong>${esc(g)}</strong><span>${RANKS.filter(r=>r.g===g).map(r=>esc(r.k||r.h)).join(', ')}</span></li>`).join('')}</ol>
   <p>Sanitätsoffiziere, also Ärztinnen und Ärzte, haben eigene Dienstgrade. Sie stehen jeweils auf der Ebene eines Offiziers: Stabsarzt (Hauptmann), Oberstabsarzt (Major), Oberfeldarzt (Oberstleutnant), Oberstarzt (Oberst), Generalarzt (Brigadegeneral), Generalstabsarzt (Generalmajor) und Generaloberstabsarzt (Generalleutnant). Einen Sanitätsdienstgrad mit vier Sternen gibt es nicht. In der Marine heißen die Dienstgrade ab Oberfeldarzt anders, etwa Flottillenarzt oder Admiralarzt. Apotheker und Tierärzte haben eigene Namen, etwa Stabsapotheker oder Stabsveterinär.</p>
   <p>„Portepee“ trennt einfache Unteroffiziere von den Feldwebeldienstgraden. Feldwebel sind meist Spezialisten oder erfahrene Führer und tragen viel Verantwortung im Alltag einer Einheit.</p>
-  <p>Das Wort kommt aus dem Französischen: <em>porte-épée</em> heißt wörtlich „Degenträger“. Gemeint ist die Quaste am Griff von Degen oder Säbel. Sie war ursprünglich eine Schlaufe, damit die Waffe im Gefecht nicht verloren ging. In Preußen wurde daraus ein Rangzeichen: Offiziere und Feldwebel trugen ein Portepee in Silber oder Gold, einfache Unteroffiziere nicht. Daher kommen die Bezeichnungen „mit“ und „ohne Portepee“.</p>
+  ${hist(`Das Wort kommt aus dem Französischen: <em>porte-épée</em> heißt wörtlich „Degenträger“. Gemeint ist die Quaste am Griff von Degen oder Säbel. Sie war ursprünglich eine Schlaufe, damit die Waffe im Gefecht nicht verloren ging. In Preußen wurde daraus ein Rangzeichen: Offiziere und Feldwebel trugen ein Portepee in Silber oder Gold, einfache Unteroffiziere nicht. Daher kommen die Bezeichnungen „mit“ und „ohne Portepee“.`)}
   <p>Für internationale Zusammenarbeit gibt es die NATO-Rangcodes: OR-1 bis OR-9 für Mannschaften und Unteroffiziere, OF-1 bis OF-9 für Offiziere. Ein OF-4 ist in jeder NATO-Armee vergleichbar, in der Bundeswehr entspricht ihm der Oberstleutnant, in der Marine der Fregattenkapitän.</p>
   <div class="callout">Die Marine hat für fast alle Dienstgrade ab Unteroffizier eigene Namen: aus dem Feldwebel wird der Bootsmann, aus dem Major der Korvettenkapitän. Die Rangfolge ist identisch.</div>`},
  {id:'abzeichen',t:'Dienstgradabzeichen',d:'Das System hinter Streifen, Bögen, Rauten und Eichenlaub',b:()=>`
@@ -1527,7 +1532,7 @@ const LESSONS=[
    <li><strong>345</strong><span>Die Nummer des Verbands.</span></li>
   </ol>
   <p>Ausgeschrieben also: 1. Batterie des Artillerielehrbataillons 345. Ebenso steht 3./JgBtl 292 für die 3. Kompanie des Jägerbataillons 292 in Donaueschingen. Jg steht dabei für Jäger. Weitere Bausteine sind Kp für Kompanie, Rgt für Regiment, Brig für Brigade, Pz für Panzer, PzGren für Panzergrenadier, FschJg für Fallschirmjäger, GebJg für Gebirgsjäger, Pi für Pionier und Aufkl für Aufklärung. Alle stehen auch unter <a href="#/nachschlagen/begriffe/trt">Nachschlagen → Truppenteile</a>.</p>
-  <div class="callout">Namen und Standorte ändern sich. Das Artillerielehrbataillon 345 hieß bis 2007 Panzerartillerielehrbataillon 345 und lag bis 2014 in Kusel. Die Nummer stammt aus der Zeit, als es zur Panzerbrigade 34 gehörte. Nummern verraten daher oft eine frühere Gliederung, nicht die heutige.</div>
+  ${hist(`Namen und Standorte ändern sich. Das Artillerielehrbataillon 345 hieß bis 2007 Panzerartillerielehrbataillon 345 und lag bis 2014 in Kusel. Die Nummer stammt aus der Zeit, als es zur Panzerbrigade 34 gehörte. Nummern verraten daher oft eine frühere Gliederung, nicht die heutige.`)}
   <h3>Angaben zur Einheit einordnen</h3>
   <p>In Signaturen, Vorstellungsrunden und Lebensläufen tauchen vier Arten von Angaben auf, die leicht durcheinandergeraten:</p>
   <ol class="ladder">
