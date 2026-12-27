@@ -698,10 +698,11 @@ const BARETT=[ // Farbe, Farbwert (Barettstoff, dunkler als die gleichnamige Waf
 ];
 const swatches=l=>Object.fromEntries(l.map(([n,c])=>[n,c]));
 const SWATCH={wf:swatches(WAFF),bar:swatches(BARETT)}; // je Art, gleiche Namen haben verschiedene Töne
-// Kragenspiegel: Grund in Waffenfarbe mit silberner Doppellitze; Generale: goldene Stickerei auf Hochrot
+// Kragenspiegel: Grund in Waffenfarbe mit silberner Doppellitze; Generale: goldene Stickerei auf Hochrot; Luftwaffe: silberne Schwinge im Eichenlaubkranz auf Goldgelb
 function collar(c,W=30){
-  const gen=c==='gen',bg=gen?'#d3202a':c;
+  const gen=c==='gen',lw=c==='lw',bg=gen?'#d3202a':lw?'#f0a020':c;
   const inner=gen?`<path d="M15 6 V44 M15 14 L9 9 M15 14 L21 9 M15 22 L8 16 M15 22 L22 16 M15 30 L8 24 M15 30 L22 24 M15 38 L9 33 M15 38 L21 33" stroke="#e8b915" stroke-width="2.4" stroke-linecap="round" fill="none"/>`
+    :lw?`<g fill="#dfe3e6">${[[13,9.5],[10.4,12],[8.2,14.8],[6.6,18],[6.6,27],[8,30.4],[10,33.6],[13,36.4]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.9"/><circle cx="${30-x}" cy="${y}" r="1.9"/>`).join('')}<path d="M2.5 20 L11 20.6 Q14 21 15 23 Q16 21 19 20.6 L27.5 20 Q25.5 23.4 19.5 24.4 L15 28 L10.5 24.4 Q4.5 23.4 2.5 20 Z"/></g>`
     :`<rect x="7.5" y="6" width="5" height="38" rx="1" fill="#dfe3e6"/><rect x="17.5" y="6" width="5" height="38" rx="1" fill="#dfe3e6"/>`;
   return `<svg width="${W}" height="${W*5/3}" viewBox="0 0 30 50" aria-hidden="true"><rect x=".75" y=".75" width="28.5" height="48.5" rx="2" fill="${bg}" stroke="var(--line)" stroke-width="1.5"/>${inner}</svg>`;
 }
@@ -1366,11 +1367,11 @@ const LESSONS=[
   <p>An den Schulterklappen des Feldanzugs sitzt eine etwa 4 mm schmale Schlaufe in Waffenfarbe, die Litze. Grün heißt Infanterie, Rosa Panzertruppe, Schwarz Pioniere, Bordeauxrot ABC-Abwehr, also Schutz vor atomaren, biologischen und chemischen Gefahren. Die Dienstgradabzeichen selbst sind bei allen gleich.</p>
   <h3>Am Dienstanzug: der Kragenspiegel</h3>
   <p>Am grauen Dienstanzug erscheint dieselbe Farbe als Kragenspiegel mit silberner Doppellitze und als Umrandung der Schulterklappen. Zwei Ausnahmen fallen sofort auf: Generale tragen goldene Stickerei auf Hochrot, Offiziere im Generalstabsdienst einen karmesinroten Kragenspiegel.</p>
-  <div class="figs">${[...['Infanterie','Panzer','Aufklärer','Artillerie','Pioniere','Heeres­flieger','Fernmelder','Logistik','Sanität'].map((t,i)=>[WAFF[i][1],t]),['gen','Generale']].map(([c,t])=>`<figure>${collar(c,30)}<figcaption>${esc(t)}</figcaption></figure>`).join('')}</div>
+  <div class="figs">${[...['Infanterie','Panzer','Aufklärer','Artillerie','Pioniere','Heeres­flieger','Fernmelder','Logistik','Sanität'].map((t,i)=>[WAFF[i][1],t]),['gen','Generale'],['lw','Luftwaffe']].map(([c,t])=>`<figure>${collar(c,30)}<figcaption>${esc(t)}</figcaption></figure>`).join('')}</div>
   <h3>Das Barett</h3>
   <p>Die Barettfarbe fasst mehrere Truppengattungen zu Gruppen zusammen. Grün tragen Jäger und Panzergrenadiere, Schwarz Panzer und Aufklärer, Bordeauxrot Fallschirmjäger, Kommando Spezialkräfte (KSK) und Heeresflieger. Korallenrot steht für die meisten unterstützenden Truppen wie Artillerie, Pioniere und Fernmelder. Die genaue Truppengattung zeigt das Metallabzeichen am Barett.</p>
   <p>Die Gebirgsjäger tragen statt des Baretts die Bergmütze. Wer zum Cyber- und Informationsraum gehört, trägt unabhängig von der Truppengattung ein marineblaues Barett.</p>
-  <div class="callout">Luftwaffe und Marine haben keine Truppengattungen und deshalb auch keine bunten Litzen. Die Luftwaffe trägt meist das blaue Schiffchen, die Marine hat am Dienstanzug keine Kragenspiegel. Alle Farben stehen unter <a href="#/nachschlagen/abzeichen/waffenfarben">Nachschlagen → Waffenfarben</a>.</div>`},
+  <div class="callout">Luftwaffe und Marine haben keine Truppengattungen und deshalb auch keine bunten Litzen. In der Luftwaffe ist der Kragenspiegel einheitlich goldgelb, mit einer silbernen Schwinge im Eichenlaubkranz. Nur Generale und Offiziere im Generalstabsdienst tragen dieselben Farben wie im Heer. Die Marine hat am Dienstanzug keine Kragenspiegel. Statt des Baretts trägt die Luftwaffe meist das blaue Schiffchen. Alle Farben stehen unter <a href="#/nachschlagen/abzeichen/waffenfarben">Nachschlagen → Waffenfarben</a>.</div>`},
  {id:'anrede',t:'Anrede und Umgang',d:'Anrede, Zeremonien, ungeschriebene Regeln, Sprache und Auszeichnungen',b:()=>`
   <p>Angesprochen wird mit Herr oder Frau und dem Dienstgrad, gegebenenfalls mit Nachnamen: „Herr Oberstleutnant“, „Frau Hauptmann Müller“. Dienstgrade bleiben grammatisch männlich, eine „Hauptfrau“ gibt es nicht.</p>
   <p>Alle Generale werden mit „Herr General“ bzw. „Frau General“ angesprochen, auch Brigadegeneral, Generalmajor und Generalleutnant. Der Plural lautet in der Bundeswehr Generale. Ranghöchster Soldat ist der Generalinspekteur der Bundeswehr.</p>
@@ -1465,7 +1466,7 @@ const LESSONS=[
    <li><strong>Referats&shy;leiter (RL)</strong><span>Meist Ministerialrat, Oberst oder Kapitän zur See.</span></li>
    <li><strong>Referenten</strong><span>Bearbeiten die Vorgänge, etwa als Regierungsdirektor oder Oberstleutnant.</span></li>
   </ol>
-  <div class="callout">Viele Stabsoffiziere im Ministerium tragen hinter dem Dienstgrad den Zusatz i. G. für „im Generalstabsdienst“, etwa Oberst i. G. Sie haben die Generalstabsausbildung an der Führungsakademie der Bundeswehr in Hamburg durchlaufen. Am Dienstanzug des Heeres erkennt man sie am karmesinroten Kragenspiegel.</div>
+  <div class="callout">Viele Stabsoffiziere im Ministerium tragen hinter dem Dienstgrad den Zusatz i. G. für „im Generalstabsdienst“, etwa Oberst i. G. Sie haben die Generalstabsausbildung an der Führungsakademie der Bundeswehr in Hamburg durchlaufen. Am Dienstanzug von Heer und Luftwaffe erkennt man sie am karmesinroten Kragenspiegel.</div>
   <h3>Beamte und ihre Ämter</h3>
   <p>Beamtinnen und Beamte haben keine Dienstgrade, sondern Amtsbezeichnungen. Sie gehören zum einfachen, mittleren, gehobenen oder höheren Dienst. Anders als Dienstgrade stehen Amtsbezeichnungen in der weiblichen Form: Frau Hauptmann, aber Ministerialrätin. Tarifbeschäftigte haben weder Dienstgrad noch Amtsbezeichnung.</p>
   <p>Vergleichen lassen sich Ämter und Dienstgrade über die Besoldungsgruppe. Im Ministerium und in den Bundesämtern trifft man vor allem den höheren Dienst:</p>
@@ -1904,11 +1905,11 @@ function renderRef(){
     <h3 class="lg">Bezeichnungen im Vergleich</h3>
     <div class="scroll"><table><thead><tr><th>Heer, Luftwaffe</th><th>Marine</th><th>Ebene</th></tr></thead><tbody>${SAN.map(([e,n],i)=>`<tr><td>${esc(n)}</td><td>${esc(SANM[i])}</td><td>${esc(e)}</td></tr>`).join('')}</tbody></table></div>
     <p class="small">Apotheker und Veterinäre führen eigene Bezeichnungen, z. B. Stabsapotheker oder Stabsveterinär.</p>`;
-    h+=`<h2 id="waffenfarben">Waffenfarben (Heer)</h2>
-    <div class="scroll"><table><thead><tr><th></th><th>Waffenfarbe</th><th>Truppengattung</th></tr></thead><tbody>
-    ${[...WAFF.map(([f,c,t,n])=>[c,f,t,n]),['gen','Hochrot mit Gold','Generale']].map(([c,f,t,n])=>`<tr><td class="sym">${collar(c,24)}</td><td><strong>${esc(f)}</strong></td><td>${esc(t)}${n?`<br><span class="small">${esc(n)}</span>`:''}</td></tr>`).join('')}
+    h+=`<h2 id="waffenfarben">Waffenfarben</h2>
+    <div class="scroll"><table><thead><tr><th></th><th>Waffenfarbe</th><th>Getragen von</th></tr></thead><tbody>
+    ${[...WAFF.slice(0,-1).map(([f,c,t,n])=>[c,f,t,n]),['lw','Goldgelb','Luftwaffe','Mit silberner Schwinge im Eichenlaubkranz.'],...WAFF.slice(-1).map(([f,c,t])=>[c,f,t,'Heer und Luftwaffe.']),['gen','Hochrot mit Gold','Generale','Heer und Luftwaffe.']].map(([c,f,t,n])=>`<tr><td class="sym">${collar(c,24)}</td><td><strong>${esc(f)}</strong></td><td>${esc(t)}${n?`<br><span class="small">${esc(n)}</span>`:''}</td></tr>`).join('')}
     </tbody></table></div>
-    <p class="small">Am Feldanzug als Litze an den Schulterklappen, am Dienstanzug als Kragenspiegel und Umrandung der Schulterklappen. Luftwaffe und Marine haben keine Waffenfarben.</p>
+    <p class="small">Im Heer am Feldanzug als Litze an den Schulterklappen, am Dienstanzug als Kragenspiegel und Umrandung der Schulterklappen. Die Luftwaffe hat keine Truppengattungen und trägt am Dienstanzug einheitlich Goldgelb. Die Marine hat keine Waffenfarben.</p>
     <h2 id="barett">Barettfarben</h2>
     <div class="scroll"><table><thead><tr><th></th><th>Barett</th><th>Getragen von</th></tr></thead><tbody>
     ${BARETT.map(([f,c,ts])=>`<tr><td class="sym">${dot(c)}</td><td><strong>${esc(f)}</strong></td><td>${ts.map(esc).join(', ')}</td></tr>`).join('')}
