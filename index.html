@@ -451,14 +451,14 @@ function insignia(key,W=60){
   const lw=t!=='mar'&&t!=='sanmar', wing=t==='lw'||t==='sanlw', gold=spec.includes('gold');
   const board=lw?'#6e8160':'#0d2c4d', ink=lw?(gold?'#e8b915':'#141a14'):'#f2c21b';
   let s='';
-  const star=(cx,cy,r)=>{const pts=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*0.42:r;pts.push((cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1))}return `<polygon points="${pts.join(' ')}" fill="${ink}"/>`}; // Seestern der Marine
+  const star=(cx,cy,r)=>{const pts=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*0.48:r;pts.push((cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1))}return `<polygon points="${pts.join(' ')}" fill="${ink}"/>`}; // Seestern der Marine
   const staff=()=>`<rect x="29.2" y="14" width="1.6" height="23" rx=".8" fill="${ink}"/><circle cx="30" cy="13.6" r="1.4" fill="${ink}"/><path d="M30 36 C25 34.5 25 31.5 30 30.5 C35 29.5 35 26.5 30 25.5 C25 24.5 25 21.5 30 20.5 C33.5 19.8 34.5 18.2 33 17" fill="none" stroke="${ink}" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="32.4" cy="16.4" rx="1.6" ry="1.1" transform="rotate(-35 32.4 16.4)" fill="${ink}"/>`; // Äskulapstab: Stab mit Knauf, Schlange in drei Windungen, Kopf oben
   const sl=spec.find(x=>x.startsWith('sl:'));
   if(sl){ // Marine-Offiziere: Ärmelstreifen, darüber der Seestern, bei Sanitätsoffizieren stattdessen ganz oben der Äskulapstab
     s+=`<rect x="6" y="6" width="48" height="88" fill="${board}"/>`;
     const code=sl.slice(3).split('');const hgt={M:7,T:3,B:15};let y=92;
     code.slice().reverse().forEach(c=>{y-=hgt[c];s+=`<rect x="6" y="${y}" width="48" height="${hgt[c]}" fill="${ink}"/>`;y-=2.5});
-    s+=spec.includes('ask')?staff():star(30,y-7,6);
+    s+=spec.includes('ask')?staff():star(30,y-9.6,3.4);
   } else {
     const cord=wing&&spec.some(e=>e==='silver'||e==='fa'), tresse=wing&&spec.includes('mbl'); // Luftwaffe: Kordel und Tresse unter der Schwinge, dafür etwas längere Schlaufe
     s+=`<path d="M9 6 H51 L54 ${tresse?99:cord?97.5:94} H6 Z" fill="${board}"/>`;
@@ -484,7 +484,7 @@ function insignia(key,W=60){
         const sn=spec.find(x=>/^s\d$/.test(x)),n=sn?+sn[1]:0,arc=spec.includes('open')||spec.includes('closed');
         let y=n?Y0-(wing?2:0)-gap(n-1)-4-9:arc?(wing?72:76):(wing?70:74);
         for(let i=0;i<(e==='ba'?2:1);i++) s+=`<rect x="${arc?21:17}" y="${y-i*7}" width="${arc?18:26}" height="4" fill="${ink}"/>`}
-      else if(e==='star') s+=star(30,spec.includes('bar')?46:(spec.includes('c1')&&spec.includes('closed')?42:40),6);
+      else if(e==='star') s+=star(30,51,7.8); // Offizieranwärter: größer als bei den Offizieren, immer auf derselben Höhe
       else if(e==='ask') s+=staff();
       else if(e==='bar') s+=`<rect x="6.5" y="86" width="47" height="4" fill="${ink}"/>`;
       else if(e==='w'){ // Eichenlaub: zwei sichelförmige Wedel aus schmalen, gelappten Blättern, unten spitz zusammenlaufend
