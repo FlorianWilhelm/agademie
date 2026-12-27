@@ -1889,7 +1889,19 @@ function renderRef(){
       if(t==='hl') h+=hlSeg+`<div id="hlgrid">${hlGrid()}</div>`;else h+=insGrid(t);
     }
     h+=`<h2 id="anwaerter">Anwärter</h2>
-    <p class="small">Anwärter führen ihren Dienstgrad mit einem Zusatz und tragen dazu ein Kennzeichen. Offizieranwärter (OA): silberfarbene Kordel, in der Marine ein goldfarbener Stern. Unteroffizieranwärter (UA) und Maatanwärter (MA): ein Querbalken, mit bestandenem Lehrgang (UA mbL) dazu eine altgoldfarbene Tresse. Feldwebelanwärter (FA): altgoldfarbene Kordel. Bootsmannanwärter (BA): zwei Querbalken. Fahnenjunker, Fähnrich und Oberfähnrich sind eigene Dienstgrade der Offizieranwärter und stehen oben bei den Unteroffizieren.</p>
+    <p class="small">Anwärter führen ihren Dienstgrad mit einem Zusatz, etwa Gefreiter OA, und tragen dazu ein Kennzeichen:</p>
+    <div class="scroll"><table style="min-width:0"><thead><tr><th>Zusatz</th><th>Bedeutung</th><th>Kennzeichen</th></tr></thead><tbody>
+    <tr class="grp"><td colspan="3">Heer und Luftwaffe</td></tr>
+    <tr><td><strong>UA</strong></td><td>Unteroffizier&shy;anwärter</td><td>ein Querbalken</td></tr>
+    <tr><td><strong>UA mbL</strong></td><td>UA mit bestandenem Lehrgang</td><td>ein Querbalken und eine altgoldfarbene Tresse</td></tr>
+    <tr><td><strong>FA</strong></td><td>Feldwebel&shy;anwärter</td><td>altgoldfarbene Kordel</td></tr>
+    <tr><td><strong>OA</strong></td><td>Offizier&shy;anwärter</td><td>silberfarbene Kordel</td></tr>
+    <tr class="grp"><td colspan="3">Marine</td></tr>
+    <tr><td><strong>MA</strong></td><td>Maat&shy;anwärter</td><td>ein Querbalken</td></tr>
+    <tr><td><strong>BA</strong></td><td>Bootsmann&shy;anwärter</td><td>zwei Querbalken</td></tr>
+    <tr><td><strong>OA</strong></td><td>Offizier&shy;anwärter</td><td>goldfarbener Stern</td></tr>
+    </tbody></table></div>
+    <p class="small">Fahnenjunker, Fähnrich und Oberfähnrich, in der Marine Seekadett, Fähnrich zur See und Oberfähnrich zur See, sind eigene Dienstgrade der Offizieranwärter. Sie stehen oben bei den Unteroffizieren.</p>
     <h3 class="lg">Heer und Luftwaffe</h3>${hlSeg}<div class="insgrid" id="anwgrid">${anwGrid()}</div>
     <h3 class="lg">Marine</h3><div class="insgrid">${ANWM.map(([k,c])=>insFig('mar',k,c)).join('')}</div>`;
     h+=`<h2 id="sanitaet">Sanitätsoffiziere</h2>
