@@ -12,7 +12,7 @@ per `changes.sh` in `index.html`, die Hilfe-Seite der App zeigt sie an.
 - Offizieranwärter der Marine: Der Seestern ist größer und sitzt bei allen auf derselben Höhe, etwa beim Fähnrich zur See
 - Abzeichen der Unteroffiziere, Feldwebel und Bootsleute genauer gezeichnet: breiterer Bogen, kräftigere Winkel und ab Hauptfeldwebel und Hauptbootsmann eine sechseckige Schlaufe statt der kleinen Raute
 - Offiziere der Marine: Die Ärmelstreifen sind dicker und liegen enger beieinander
-- Nachschlagen → Abzeichen → Anwärter: Die Kennzeichen stehen jetzt übersichtlich in einer Tabelle, Matrose MA und Matrose BA sind ergänzt. Die Querbalken der Anwärter sind kräftiger gezeichnet
+- Nachschlagen → Abzeichen → Anwärter: Die Zusätze sind jetzt kurz direkt über den Zeichnungen erklärt, Matrose MA und Matrose BA sind ergänzt. Die Querbalken der Anwärter sind kräftiger gezeichnet
 - Lektion „Dienstgradabzeichen“: Neuer Abschnitt „Weitere Abzeichen“ mit den Zeichen der Militärseelsorge, evangelisch, katholisch und jüdisch, dazu Lyra und Globus als seltene Laufbahnabzeichen
 - Unteroffizieranwärter mit bestandenem Lehrgang (UA mbL) der Luftwaffe: Die Tresse sitzt jetzt über der Schwinge, zwischen Schwinge und Streifen
 

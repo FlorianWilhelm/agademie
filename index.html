@@ -1852,8 +1852,8 @@ function renderQuiz(){
 const oaTag=' <abbr class="tag" title="Offizieranwärter">OA</abbr>';
 const insFig=(t,n,c=n)=>`<figure>${insignia(t+':'+n,52)}<figcaption>${esc(trenn(c))}</figcaption></figure>`;
 /* Anwärterkennzeichen als Zusatz zum Dienstgrad, Heer/Luftwaffe und Marine */
-const ANWHL=[['Gefreiter+silver','Gefreiter OA'],['Gefreiter+ua','Gefreiter UA'],['Stabsgefreiter+ua+mbl','Stabsgefreiter UA mbL'],['Gefreiter+fa','Gefreiter FA'],['Unteroffizier+fa','Unteroffizier FA']];
-const ANWM=[['Matrose+ua','Matrose MA'],['Matrose+ba','Matrose BA'],['Gefreiter+star','Gefreiter OA'],['Gefreiter+ua','Gefreiter MA'],['Gefreiter+ba','Gefreiter BA'],['Obermaat+ba','Obermaat BA']];
+const ANWHL=[['Gefreiter+ua','Gefreiter UA'],['Stabsgefreiter+ua+mbl','Stabsgefreiter UA mbL'],['Gefreiter+fa','Gefreiter FA'],['Unteroffizier+fa','Unteroffizier FA'],['Gefreiter+silver','Gefreiter OA']];
+const ANWM=[['Matrose+ua','Matrose MA'],['Gefreiter+ua','Gefreiter MA'],['Matrose+ba','Matrose BA'],['Gefreiter+ba','Gefreiter BA'],['Obermaat+ba','Obermaat BA'],['Gefreiter+star','Gefreiter OA']];
 function insGrid(t){
   let h='';
   for(const [lg,subs] of INSGRP){
@@ -1889,21 +1889,13 @@ function renderRef(){
       if(t==='hl') h+=hlSeg+`<div id="hlgrid">${hlGrid()}</div>`;else h+=insGrid(t);
     }
     h+=`<h2 id="anwaerter">Anwärter</h2>
-    <p class="small">Anwärter führen ihren Dienstgrad mit einem Zusatz, etwa Gefreiter OA, und tragen dazu ein Kennzeichen:</p>
-    <div class="scroll"><table style="min-width:0"><thead><tr><th>Zusatz</th><th>Bedeutung</th><th>Kennzeichen</th></tr></thead><tbody>
-    <tr class="grp"><td colspan="3">Heer und Luftwaffe</td></tr>
-    <tr><td><strong>UA</strong></td><td>Unteroffizier&shy;anwärter</td><td>ein Querbalken</td></tr>
-    <tr><td><strong>UA mbL</strong></td><td>UA mit bestandenem Lehrgang</td><td>ein Querbalken und eine altgoldfarbene Tresse</td></tr>
-    <tr><td><strong>FA</strong></td><td>Feldwebel&shy;anwärter</td><td>altgoldfarbene Kordel</td></tr>
-    <tr><td><strong>OA</strong></td><td>Offizier&shy;anwärter</td><td>silberfarbene Kordel</td></tr>
-    <tr class="grp"><td colspan="3">Marine</td></tr>
-    <tr><td><strong>MA</strong></td><td>Maat&shy;anwärter</td><td>ein Querbalken</td></tr>
-    <tr><td><strong>BA</strong></td><td>Bootsmann&shy;anwärter</td><td>zwei Querbalken</td></tr>
-    <tr><td><strong>OA</strong></td><td>Offizier&shy;anwärter</td><td>goldfarbener Stern</td></tr>
-    </tbody></table></div>
-    <p class="small">Fahnenjunker, Fähnrich und Oberfähnrich, in der Marine Seekadett, Fähnrich zur See und Oberfähnrich zur See, sind eigene Dienstgrade der Offizieranwärter. Sie stehen oben bei den Unteroffizieren.</p>
-    <h3 class="lg">Heer und Luftwaffe</h3>${hlSeg}<div class="insgrid" id="anwgrid">${anwGrid()}</div>
-    <h3 class="lg">Marine</h3><div class="insgrid">${ANWM.map(([k,c])=>insFig('mar',k,c)).join('')}</div>`;
+    <p class="small">Anwärter führen ihren Dienstgrad mit einem Zusatz, etwa Gefreiter OA, und tragen dazu ein Kennzeichen. Fahnenjunker, Fähnrich und Oberfähnrich, in der Marine Seekadett, Fähnrich zur See und Oberfähnrich zur See, sind eigene Dienstgrade der Offizieranwärter. Sie stehen oben bei den Unteroffizieren.</p>
+    <h3 class="lg">Heer und Luftwaffe</h3>
+    <p class="small"><strong>UA:</strong> Unteroffizieranwärter. <strong>UA mbL:</strong> mit bestandenem Lehrgang. <strong>FA:</strong> Feldwebelanwärter, altgoldfarbene Kordel. <strong>OA:</strong> Offizieranwärter, silberfarbene Kordel.</p>
+    ${hlSeg}<div class="insgrid" id="anwgrid">${anwGrid()}</div>
+    <h3 class="lg">Marine</h3>
+    <p class="small"><strong>MA:</strong> Maatanwärter. <strong>BA:</strong> Bootsmannanwärter. <strong>OA:</strong> Offizieranwärter.</p>
+    <div class="insgrid">${ANWM.map(([k,c])=>insFig('mar',k,c)).join('')}</div>`;
     h+=`<h2 id="sanitaet">Sanitätsoffiziere</h2>
     <p class="small">Ärzte und Zahnärzte tragen den Äskulapstab über den Sternen, Apotheker und Veterinäre eine abgewandelte Form davon. In der Marine entfällt dafür der Seestern.</p>
     <h3 class="lg">Heer und Luftwaffe (Feldanzug)</h3>${hlSeg}<div class="insgrid" id="sangrid">${sanGrid()}</div>
