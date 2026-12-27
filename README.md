@@ -26,7 +26,8 @@ Strukturen verstehen wollen.
 * Beschaffung und Haushalt: Bedarfsträger, BAAINBw, BWI, Einzelplan 14, Sondervermögen
 * Beschaffungsverfahren PBN: Phasen, Auswahlentscheidung, vereinfachtes Vorgehen, Clusterlogik, Sofortinitiative für den Einsatz
 * Digitalisierung: C4ISR, Multi-Domain Operations, Wirkkette (Sensor-to-Shooter), Core, Fog, Edge, offene Architekturen
-* Anrede, ungeschriebene Regeln, Gelöbnis, Zeremonien und Auszeichnungen
+* Orden, Auszeichnungen und Abzeichen an der Uniform
+* Anrede, ungeschriebene Regeln, Gelöbnis und Zeremonien
 
 Lektionen, Lernkarten mit Karteikasten-System, Quiz und Nachschlagetabellen.
 Der Lernstand wird nur lokal im Browser gespeichert.

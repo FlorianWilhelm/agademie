@@ -18,7 +18,8 @@ per `changes.sh` in `index.html`, die Hilfe-Seite der App zeigt sie an.
 - Waffenfarben: Der goldgelbe Kragenspiegel der Luftwaffe ist neu dabei, mit Zeichnung in der Lektion „Waffenfarbe und Barett“ und unter Nachschlagen
 - Lektionen: Historische Hintergründe stehen jetzt in einem eigenen Kasten „Geschichte“ mit einer Schriftrolle als Zeichen, getrennt vom Lernstoff, etwa die Herkunft des Wortes Portepee. Alle Kästen sind jetzt auch ohne den Text davor verständlich
 - Lektion „Aufbau der Bundeswehr“: Was mit den Ebenen der Truppe gemeint ist, steht jetzt mit Beispiel dabei
-- Lektion „Anrede und Umgang“: Neuer Abschnitt zur Schützenschnur, mit Zeichnungen der drei Stufen und der blauen Ausführung der Marine
+- Neue Lektion „Orden und Abzeichen an der Uniform“: Die Auszeichnungen sind aus „Anrede und Umgang“ herausgelöst und haben eine eigene Lektion mit neuen Lernkarten und Quizfragen
+- Neu in dieser Lektion ist die Schützenschnur, mit Zeichnungen der drei Stufen und der blauen Ausführung der Marine
 - Unteroffizieranwärter mit bestandenem Lehrgang (UA mbL) der Luftwaffe: Die Tresse sitzt jetzt über der Schwinge, zwischen Schwinge und Streifen
 
 ## 1.1 (2026-12-24)
