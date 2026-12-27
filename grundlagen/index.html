@@ -161,8 +161,17 @@ dd{margin:2px 0 0;color:var(--muted)}
 .lessons li+li{margin-top:8px}
 .lessons button{width:100%;text-align:left;display:flex;gap:14px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px}
 .lessons .num{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 17px/1 var(--head);background:var(--bg);color:var(--muted)}
-.lessons .num.done{background:var(--accent);color:#06302e}
-.lessons .lt{display:block;font:600 20px/1.2 var(--head)}
+.lessons .num.next{background:var(--accent);color:#06302e} /* Farbe zeigt, wo es weitergeht, Gelesenes hat den Haken */
+.lessons .tx{flex:1;min-width:0}
+.lessons .lt{display:flex;justify-content:space-between;gap:10px;font:600 20px/1.2 var(--head)}
+.lessons .chk{flex:none;width:20px;height:20px;margin-top:2px;color:var(--accent-ink)}
+.lessons .lk{display:flex;align-items:center;gap:10px;margin-top:5px;font-size:13px;color:var(--muted)}
+.lessons .lk .bar{flex:0 1 120px;margin:0}
+.lessons .lk span:last-child{white-space:nowrap}
+.prog{margin:-8px 0 16px}
+.prog .row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;color:var(--muted)}
+.prog button{flex:none;display:flex;align-items:center;gap:3px;min-height:44px;padding:0;border:0;background:none;color:var(--accent-ink);font-weight:600}
+.prog .bar{display:block;margin:0}
 .lessons .ld{display:block;font-size:14px;color:var(--muted)}
 .intro{color:var(--muted);margin:0 0 16px}
 .lesson h2{font:700 30px/1.1 var(--head);margin:6px 0 14px}
@@ -224,7 +233,7 @@ nav.tabbar a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 var(
   <header class="top"><div style="flex:1"><a class="brand" href="../"><span class="aga">AGA</span>demie</a><p><span class="sr">Allgemeine Grundausbildung</span><strong aria-hidden="true"><span class="aga">A</span>llgemeine <span class="aga">G</span>rund<span class="aga">a</span>usbildung</strong> für Zivis: Bundeswehr-Grundwissen</p></div></header>
   <main id="view"><div class="lesson">
   <h1>Alle Lektionen</h1>
-  <p class="intro">20 kurze Lektionen vermitteln das Grundwissen über die Bundeswehr. Lernkarten und Quiz zu jeder Lektion gibt es in der App.</p>
+  <p class="intro">Bundeswehr-Grundwissen für Zivilisten in 20 kurzen Lektionen. Passende Lernkarten und ein Quiz gibt es in der App.</p>
   <ol class="lessons"><li><a href="aufbau/"><span class="num">1</span>
    <span><span class="lt">Aufbau der Bundeswehr</span><span class="ld">Streitkräfte, Teilstreitkräfte und die zivile Verwaltung</span></span></a></li><li><a href="staat/"><span class="num">2</span>
    <span><span class="lt">Bundeswehr im Staat</span><span class="ld">Parlamentsarmee, Befehlsgewalt, Innere Führung, Soldatenpflichten und wer dient</span></span></a></li><li><a href="fuehrung/"><span class="num">3</span>
