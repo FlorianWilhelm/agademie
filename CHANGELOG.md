@@ -4,7 +4,7 @@ Neue Einträge kommen unter „Unveröffentlicht“. `release.sh` ersetzt die Ü
 beim Veröffentlichen durch Version und Datum und schreibt die letzten drei Versionen
 per `changes.sh` in `index.html`, die Hilfe-Seite der App zeigt sie an.
 
-## Unveröffentlicht
+## 1.2.1 (2026-12-27)
 
 - Nachschlagen: Die Tabellen der Dienstgrade, Sanitätsoffiziere, Waffenfarben und Barettfarben passen auf dem Handy jetzt ganz auf den Bildschirm, seitliches Wischen ist dort nicht mehr nötig
 - Nachschlagen → Abzeichen → Anwärter: Es steht jetzt dabei, dass die Zeichnungen Beispiele sind und es dieselben Kennzeichen auch bei anderen Dienstgraden gibt. Obergefreiter OA ist ergänzt

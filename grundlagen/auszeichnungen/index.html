@@ -144,6 +144,13 @@ th{font:600 16px/1.2 var(--head);background:var(--bg)}
 tr.grp td{font:600 15px/1.2 var(--head);color:var(--accent-ink);background:var(--bg);padding-top:12px}
 td.sym{color:var(--frame);width:64px}
 tr.oa td{color:var(--muted)}
+@media (max-width:559px){ /* diese Tabellen passen ohne Wischen aufs Handy */
+  table.dgtab,table.santab,table.fit{min-width:0}
+  .dgtab,.santab{table-layout:fixed;hyphens:manual;-webkit-hyphens:manual} /* Namensspalten gleich breit, Trennstellen setzt trenn() */
+  .dgtab th:last-child{width:68px}
+  .fit td:last-child{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:10 4 4} /* Farbnamen bleiben ganz */
+  .fit td.sym{width:44px}
+}
 .tag{display:inline-block;font:600 11px/1 var(--body);letter-spacing:.04em;text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:2px 5px;margin-left:4px;vertical-align:1px;white-space:nowrap}
 .small{font-size:13px;color:var(--muted)}
 .search{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:4px}
@@ -212,6 +219,7 @@ nav.tabbar button{flex:1;border:0;background:none;padding:14px 2px;font:600 17px
 nav.tabbar button[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 var(--accent)}
 @media (prefers-reduced-motion: no-preference){
   .ans{animation:show .18s ease-out}
+  .jump::before,.jump::after{transition:opacity .15s}
   @keyframes show{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 }
 #view [id]{scroll-margin-top:64px}
@@ -220,6 +228,11 @@ nav.tabbar button[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0
 .jump .chip{color:var(--ink)}
 .jump .chip[aria-current="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .jump .chip[hidden]{display:none}
+/* Verlauf und Pfeil am Rand, solange dort noch etwas kommt (Klassen setzt cue()); nehmen im Layout keinen Platz ein */
+.jump::before,.jump::after{flex:none;position:sticky;z-index:1;width:48px;margin-block:-8px;display:flex;align-items:center;font:600 26px/1 var(--body);color:var(--accent-ink);pointer-events:none;opacity:0}
+.jump::before{content:'‹';content:'‹' / '';left:-16px;margin-right:-56px;padding:0 0 4px 8px;background:linear-gradient(to left,transparent,var(--bg) 60%)}
+.jump::after{content:'›';content:'›' / '';right:-16px;margin-left:-56px;justify-content:flex-end;padding:0 8px 4px 0;background:linear-gradient(to right,transparent,var(--bg) 60%)}
+.jump.more-l::before,.jump.more-r::after{opacity:1}
 
 .brand{font:700 clamp(24px,6.5vw,30px)/1.05 var(--head);letter-spacing:.01em;color:var(--ink);text-decoration:none}
 .lesson h1{font:700 30px/1.1 var(--head);margin:6px 0 14px}
