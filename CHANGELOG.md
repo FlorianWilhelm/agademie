@@ -13,6 +13,7 @@ per `changes.sh` in `index.html`, die Hilfe-Seite der App zeigt sie an.
 - Abzeichen der Unteroffiziere, Feldwebel und Bootsleute genauer gezeichnet: breiterer Bogen, kräftigere Winkel und ab Hauptfeldwebel und Hauptbootsmann eine sechseckige Schlaufe statt der kleinen Raute
 - Offiziere der Marine: Die Ärmelstreifen sind dicker und liegen enger beieinander
 - Nachschlagen → Abzeichen → Anwärter: Matrose MA und Matrose BA ergänzt. Die Querbalken der Anwärter sind kräftiger gezeichnet
+- Lektion „Dienstgradabzeichen“: Neuer Abschnitt „Weitere Abzeichen“ mit den Zeichen der Militärseelsorge, evangelisch, katholisch und jüdisch, dazu Lyra und Globus als seltene Laufbahnabzeichen
 
 ## 1.1 (2026-12-24)
 

@@ -750,6 +750,27 @@ function honorParts(k){
   const oak=k==='tapf'?[1,-1].map(m=>`<path transform="translate(30 0) scale(${m} 1) translate(-30 0)" d="${leaf}" fill="#f0cf63" stroke="${d}" stroke-width=".5" stroke-linejoin="round"/>`).join(''):'';
   return {d,shield,body,oak};
 }
+// Aufschiebeschlaufen der Militärseelsorge: 'ev' geteiltes Kreuz mit Schriftzug, 'kath' Kreuz aus vier Winkeln mit Krone, 'jued' Gesetzestafeln mit Davidstern
+function chaplain(k,W=72){
+  const bg='#6e8160',ink='#141a14',n=v=>v.toFixed(1);let g='',cy;
+  if(k==='ev'){
+    cy=54;
+    const arm=(l,r)=>`<path transform="rotate(${r})" d="M-16 0 V${14-l} L-23.5 ${-l} H23.5 L16 ${14-l} V0 Z" fill="${ink}"/>`;
+    g=arm(94,0)+arm(95,90)+arm(115,180)+arm(95,270)+`<path d="M0 -96 V117 M-97 0 H97" stroke="${bg}" stroke-width="6"/>`;
+    const word=(w,a0,st)=>[...w].map((c,i)=>{const a=(a0-i*st)*Math.PI/180;return `<text transform="translate(${n(118*Math.cos(a))} ${n(81+118*Math.sin(a))}) rotate(${n(a0-i*st-90)})" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="29" fill="${ink}">${c}</text>`}).join(''); // Buchstaben auf dem Kreisbogen, Oberkante zum Kreuz
+    g+=word('DOMINI',178,11)+word('SUMUS',54,13)+`<path d="M-50 188 A118 118 0 0 0 50 188" fill="none" stroke="${ink}" stroke-width="8"/>`;
+  }else if(k==='kath'){
+    cy=60.3;
+    g=[[1,1],[-1,1],[1,-1],[-1,-1]].map(([x,y])=>`<path transform="scale(${x} ${y})" d="M15.5 91 V40 A25 25 0 0 1 40 15.5 H91" fill="none" stroke="${ink}" stroke-width="19"/>`).join('')
+      +`<path d="M-25 -102 V-124 L-11 -113 L0 -124 L11 -113 L25 -124 V-102 Z" fill="${ink}"/>`;
+  }else{
+    cy=58.5;
+    const tri=(c,w)=>[0,180].map(r=>`<path transform="translate(0 -113) rotate(${r})" d="M0 -34 L29.4 17 H-29.4 Z" fill="none" stroke="${c}" stroke-width="${w}"/>`).join('');
+    const col=(x,t)=>[...t].map((c,i)=>`<text x="${x}" y="${-48+i*33}" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="32" fill="${bg}">${c}</text>`).join('');
+    g=`<path d="M-85 101 V-62 A40 40 0 0 1 -45 -102 H-24 Q-4 -84 -4 -64 V101 Z M85 101 V-62 A40 40 0 0 0 45 -102 H24 Q4 -84 4 -64 V101 Z" fill="${ink}"/>`+tri(bg,20)+tri(ink,6)+col(-45,'וזחטי')+col(45,'אבגדה');
+  }
+  return `<svg width="${W}" height="${W*100/60}" viewBox="0 0 60 100" role="img" aria-label="Aufschiebeschlaufe"><path d="M9 6 H51 L54 94 H6 Z" fill="${bg}"/><g transform="translate(30 ${cy}) scale(.155)">${g}</g></svg>`;
+}
 let honorN=0;
 function honor(k,W=62){
   const id='honor'+(++honorN),{d,body,oak}=honorParts(k);
@@ -1315,6 +1336,10 @@ const LESSONS=[
   ${figs([['heer:Gefreiter+fa','Gefreiter FA'],['heer:Unteroffizier+fa','Unteroffizier FA'],['heer:Fahnenjunker','Fahnenjunker (OA) zum Vergleich']])}
   <p>In der Marine heißen sie Maatanwärter (MA) und Bootsmannanwärter (BA). Sie tragen einen beziehungsweise zwei Querbalken.</p>
   ${figs([['mar:Gefreiter+ua','Gefreiter MA'],['mar:Gefreiter+ba','Gefreiter BA'],['mar:Obermaat+ba','Obermaat BA']])}
+  <h3>Weitere Abzeichen</h3>
+  <p>Militärgeistliche haben keinen Dienstgrad. Sie sind keine Soldaten, sondern Beamte. Im Feld tragen sie die Bekleidung der Bundeswehr als Schutzkleidung und auf der Schulterklappe das Zeichen ihrer Religion: Pfarrer ein Kreuz, das evangelische mit dem Schriftzug „Domini Sumus“ (wir gehören dem Herrn), das katholische mit einer Krone. Militärrabbiner tragen die Gesetzestafeln mit dem Davidstern.</p>
+  <div class="figs">${[['ev','Evangelisch'],['kath','Katholisch'],['jued','Jüdisch']].map(([k,c])=>`<figure style="width:86px">${chaplain(k)}<figcaption>${c}</figcaption></figure>`).join('')}</div>
+  <p>Selten zu sehen sind zwei weitere Laufbahnabzeichen von Offizieren: die Lyra im Militärmusikdienst und der Globus mit dem Schriftzug „GEO“ im Geoinformationsdienst.</p>
   <p>Alle Abzeichen der Luftwaffe und die der Marine-Unteroffiziere stehen unter <a href="#/nachschlagen/abzeichen">Nachschlagen → Abzeichen</a>.</p>`},
  {id:'anzuege',t:'Feldanzug und Dienstanzug',d:'Welcher Anzug wann getragen wird und woran man die Teilstreitkraft erkennt',b:()=>`
   <p>Im Alltag begegnen einem vor allem zwei Anzüge. Im Feldanzug sehen alle fast gleich aus. Am Dienstanzug erkennt man Heer, Luftwaffe und Marine schon von Weitem.</p>
