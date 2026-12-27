@@ -14,6 +14,7 @@ per `changes.sh` in `index.html`, die Hilfe-Seite der App zeigt sie an.
 - Offiziere der Marine: Die Ärmelstreifen sind dicker und liegen enger beieinander
 - Nachschlagen → Abzeichen → Anwärter: Die Zusätze sind jetzt kurz direkt über den Zeichnungen erklärt, Matrose MA und Matrose BA sind ergänzt. Die Querbalken der Anwärter sind kräftiger gezeichnet
 - Lektion „Dienstgradabzeichen“: Neuer Abschnitt „Weitere Abzeichen“ mit den Zeichen der Militärseelsorge, evangelisch, katholisch und jüdisch, dazu Lyra und Globus als seltene Laufbahnabzeichen
+- Barettfarben korrigiert: Die Farbpunkte waren zu hell und sind jetzt an den dunkleren Barettstoff angeglichen, vor allem Korallenrot, Jägergrün und Bordeauxrot. Im Quiz haben gleichnamige Waffen- und Barettfarben jetzt jeweils ihren eigenen Farbton
 - Unteroffizieranwärter mit bestandenem Lehrgang (UA mbL) der Luftwaffe: Die Tresse sitzt jetzt über der Schwinge, zwischen Schwinge und Streifen
 
 ## 1.1 (2026-12-24)

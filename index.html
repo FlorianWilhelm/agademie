@@ -686,17 +686,18 @@ const WAFF=[ // Farbe, Farbwert, Truppengattung, Hinweis
  ['Korallenrot','#e0504a','Heeresflugabwehrtruppe','Aufgelöst. Ehemalige Angehörige tragen die Farbe bis zum Ausscheiden weiter.'],
  ['Karmesinrot','#b42041','Offiziere im Generalstabsdienst']
 ];
-const BARETT=[ // Farbe, Farbwert, Träger
+const BARETT=[ // Farbe, Farbwert (Barettstoff, dunkler als die gleichnamige Waffenfarbe), Träger
  ['Schwarz','#1b1b1b',['Panzertruppe','Heeresaufklärungstruppe']],
- ['Jägergrün','#17804a',['Jägertruppe','Panzergrenadiertruppe','Wachbataillon']],
- ['Bordeauxrot','#8a2846',['Fallschirmjägertruppe','Kommando Spezialkräfte','Heeresfliegertruppe']],
- ['Korallenrot','#d4302c',['Artillerietruppe','Pioniertruppe','ABC-Abwehrkräfte','Feldjägertruppe','Fernmeldetruppe','Nachschubtruppe','Instandsetzungstruppe','Geoinformationsdienst','Operative Kommunikation']],
- ['Kobaltblau','#1f4c7a',['Sanitätstruppe']],
- ['Steingrau-oliv','#7d7461',['Heimatschutzkräfte']],
- ['Marineblau','#1d2a4a',['Cyber- und Informationsraum','multinationale Verbände wie Eurokorps','Luftwaffe und Marine in einigen Verwendungen']],
- ['UN-Blau','#3fa7e0',['Einsätze der Vereinten Nationen']]
+ ['Jägergrün','#1d4432',['Jägertruppe','Panzergrenadiertruppe','Wachbataillon']],
+ ['Bordeauxrot','#5a1c2e',['Fallschirmjägertruppe','Kommando Spezialkräfte','Heeresfliegertruppe']],
+ ['Korallenrot','#96201f',['Artillerietruppe','Pioniertruppe','ABC-Abwehrkräfte','Feldjägertruppe','Fernmeldetruppe','Nachschubtruppe','Instandsetzungstruppe','Geoinformationsdienst','Operative Kommunikation']],
+ ['Kobaltblau','#1b3c66',['Sanitätstruppe']],
+ ['Steingrau-oliv','#656853',['Heimatschutzkräfte']],
+ ['Marineblau','#1b2444',['Cyber- und Informationsraum','multinationale Verbände wie Eurokorps','Luftwaffe und Marine in einigen Verwendungen']],
+ ['UN-Blau','#4a90bd',['Einsätze der Vereinten Nationen']]
 ];
-const SWATCH=Object.fromEntries([...WAFF,...BARETT].map(([n,c])=>[n,c]));
+const swatches=l=>Object.fromEntries(l.map(([n,c])=>[n,c]));
+const SWATCH={wf:swatches(WAFF),bar:swatches(BARETT)}; // je Art, gleiche Namen haben verschiedene Töne
 // Kragenspiegel: Grund in Waffenfarbe mit silberner Doppellitze; Generale: goldene Stickerei auf Hochrot
 function collar(c,W=30){
   const gen=c==='gen',bg=gen?'#d3202a':c;
@@ -826,7 +827,7 @@ function jumpBadge(k,W=100){
   return `<svg width="${W}" height="${W/3}" viewBox="0 0 120 40" aria-hidden="true">${wing}<g transform="translate(120 0) scale(-1 1)">${wing}</g><ellipse cx="60" cy="20" rx="13" ry="16" fill="${d}"/>${leaves}
    <path d="M52.6 16.5 L59 29 M57.4 17.4 L59.6 29 M62.6 17.4 L60.4 29 M67.4 16.5 L61 29" stroke="${c}" stroke-width=".8"/><path d="M52 16.6 Q52 8.6 60 8.6 Q68 8.6 68 16.6 Q65.4 15.2 62.8 17.4 Q60 15.6 57.2 17.4 Q54.6 15.2 52 16.6 Z" fill="${c}"/><path d="M57.2 27.4 H62.8 L60 32 Z" fill="${c}"/></svg>`;
 }
-const dot=c=>`<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="10" fill="${c}" stroke="var(--line)" stroke-width="1.5"/></svg>`;
+const dot=c=>`<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="10" fill="${c}" stroke="var(--muted)" stroke-width="1.5"/></svg>`;
 WAFF.slice(0,12).forEach(([f,,t,n])=>add('abz','wf','Waffenfarbe der '+t,f,n));
 WAFF.slice(0,12).forEach(([f,,t])=>add('abz','wfrev','Welche Truppengattung hat die Waffenfarbe '+f+'?',t));
 add('abz','wf','Waffenfarbe der Offiziere im Generalstabsdienst','Karmesinrot');
@@ -1775,7 +1776,7 @@ function distractors(c,n=3){
 }
 function answerHTML(c,a){
   if(c.kind.startsWith('abzrev')) return insignia(a,44);
-  if((c.kind==='wf'||c.kind==='bar')&&SWATCH[a]) return `${dot(SWATCH[a])}<span>${esc(a)}</span>`;
+  if(SWATCH[c.kind]?.[a]) return `${dot(SWATCH[c.kind][a])}<span>${esc(a)}</span>`;
   if(c.kind==='symrev') return `<span style="color:var(--frame)">${unitSym(a,48)}</span><span>${esc(a)}</span>`;
   return esc(a);
 }
