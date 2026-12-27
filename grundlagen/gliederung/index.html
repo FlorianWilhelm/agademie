@@ -168,18 +168,23 @@ dd{margin:2px 0 0;color:var(--muted)}
 .lessons .lk{display:flex;align-items:center;gap:10px;margin-top:5px;font-size:13px;color:var(--muted)}
 .lessons .lk .bar{flex:0 1 120px;margin:0}
 .lessons .lk span:last-child{white-space:nowrap}
-.prog{margin:-8px 0 16px}
-.prog .row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;color:var(--muted)}
-.prog button{flex:none;display:flex;align-items:center;gap:3px;min-height:44px;padding:0;border:0;background:none;color:var(--accent-ink);font-weight:600}
-.prog .bar{display:block;margin:0}
+.prog{margin:2px 0 16px}
+.prog .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.prog h2{font:600 22px/1.15 var(--head);margin:0}
+.prog p{margin:1px 0 0}
+.prog button{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:6px;background:var(--ink);color:var(--bg);font:600 17px/1 var(--head);letter-spacing:.02em}
+.prog .bar{display:block;margin:10px 0 0}
 .lessons .ld{display:block;font-size:14px;color:var(--muted)}
 .intro{color:var(--muted);margin:0 0 16px}
+.lnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:2px 0 18px}
+.lnav .small{font-size:15px}
 .lesson h2{font:700 30px/1.1 var(--head);margin:6px 0 14px}
 .lesson h3{font:600 20px/1.2 var(--head);margin:22px 0 4px}
 .lesson p{margin:0 0 12px}
 .help p,.lesson p,.callout{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:10 4 4;text-wrap:pretty}
 h1,h2,h3{text-wrap:balance}
-.back{border:0;background:none;color:var(--accent-ink);font-weight:600;padding:4px 0;font-size:15px}
+.back{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 16px 0 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:600;font-size:15px}
+.back::before{content:"";width:8px;height:8px;margin-left:3px;border:solid currentColor;border-width:0 0 2.4px 2.4px;transform:rotate(45deg)} /* Pfeil nach links */
 .callout{background:var(--surface);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 14px;margin:16px 0;font-size:16px}
 .hist{border-left-color:var(--muted)} /* historischer Hintergrund, abgesetzt vom Lernstoff */
 .hist .lbl{display:flex;align-items:center;gap:7px;margin-bottom:4px;font:600 15px/1.2 var(--head);color:var(--muted)}
@@ -221,7 +226,7 @@ nav.tabbar button[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0
 a.btn{display:block;text-align:center;text-decoration:none;color:inherit}
 a.btn.primary{color:var(--bg)}
 .pager a.btn{text-align:inherit}
-a.back{display:inline-block;text-decoration:none}
+a.back{text-decoration:none}
 .lessons a{width:100%;display:flex;gap:14px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;color:inherit;text-decoration:none}
 .note{margin-top:28px}
 nav.tabbar a{flex:1;padding:14px 2px;font:600 17px/1 var(--head);color:var(--muted);text-align:center;text-decoration:none}
@@ -231,8 +236,8 @@ nav.tabbar a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 var(
 <body>
 <div class="app">
   <header class="top"><div style="flex:1"><a class="brand" href="../../"><span class="aga">AGA</span>demie</a><p><span class="sr">Allgemeine Grundausbildung</span><strong aria-hidden="true"><span class="aga">A</span>llgemeine <span class="aga">G</span>rund<span class="aga">a</span>usbildung</strong> für Zivis: Bundeswehr-Grundwissen</p></div></header>
-  <main id="view"><div class="lesson"><a class="back" href="../">Alle Lektionen</a>
-  <p class="small" style="margin:10px 0 0">Lektion 11 von 20</p><h1>Vom Trupp zur Division</h1>
+  <main id="view"><div class="lesson"><div class="lnav"><a class="back" href="../">Alle Lektionen</a><span class="small">Lektion 11 von 20</span></div>
+  <h1>Vom Trupp zur Division</h1>
   <p>Die Bundeswehr ist in Ebenen gegliedert, die jeweils mehrere Elemente der Ebene darunter bündeln. Ab der Kompanie wächst die Größe nicht mehr gleichmäßig, weil Fahrzeuge, Waffensysteme und Unterstützungspersonal den Umfang bestimmen.</p>
   <ol class="ladder"><li><strong>Trupp</strong><span>ab 2 Personen. Truppführer.</span></li><li><strong>Gruppe</strong><span>ca. 4 bis 15. Gruppenführer, meist Unteroffizier oder Feldwebel.</span></li><li><strong>Zug</strong><span>bis ca. 40. Zugführer, meist Leutnant oder Oberleutnant, auch erfahrener Feldwebel.</span></li><li><strong>Kompanie, Batterie</strong><span>ca. 60 bis 150. Kompaniechef, meist Hauptmann, auch Major.</span></li><li><strong>Bataillon</strong><span>bis 1.200. Kommandeur, meist Oberstleutnant.</span></li><li><strong>Regiment</strong><span>2 bis 4 Bataillone. Kommandeur, meist Oberst.</span></li><li><strong>Brigade</strong><span>ca. 4.600 bis 6.000. Kommandeur, Dienstposten für Brigadegeneral, bei Übernahme oft noch Oberst.</span></li><li><strong>Division</strong><span>ca. 19.000 bis über 23.000. Kommandeur, meist Generalmajor.</span></li></ol>
   <p>Die vier Sammelbegriffe tauchen ständig auf: Teileinheit (Trupp bis Zug), Einheit (Kompanie, Batterie, Staffel), Verband (ab Bataillon) und Großverband (ab Brigade).</p>
