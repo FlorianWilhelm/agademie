@@ -1889,7 +1889,7 @@ function renderRef(){
       if(t==='hl') h+=hlSeg+`<div id="hlgrid">${hlGrid()}</div>`;else h+=insGrid(t);
     }
     h+=`<h2 id="anwaerter">Anwärter</h2>
-    <p class="small">Anwärter führen ihren Dienstgrad mit einem Zusatz und tragen dazu ein Kennzeichen. Offizieranwärter (OA): silberfarbene Kordel, in der Marine ein goldfarbener Stern, umgangssprachlich Seestern genannt. Unteroffizieranwärter (UA) und Maatanwärter (MA): ein Querbalken, mit bestandenem Lehrgang (UA mbL) dazu eine altgoldfarbene Tresse. Feldwebelanwärter (FA): altgoldfarbene Kordel. Bootsmannanwärter (BA): zwei Querbalken. Fahnenjunker, Fähnrich und Oberfähnrich sind eigene Dienstgrade der Offizieranwärter und stehen oben bei den Unteroffizieren.</p>
+    <p class="small">Anwärter führen ihren Dienstgrad mit einem Zusatz und tragen dazu ein Kennzeichen. Offizieranwärter (OA): silberfarbene Kordel, in der Marine ein goldfarbener Stern. Unteroffizieranwärter (UA) und Maatanwärter (MA): ein Querbalken, mit bestandenem Lehrgang (UA mbL) dazu eine altgoldfarbene Tresse. Feldwebelanwärter (FA): altgoldfarbene Kordel. Bootsmannanwärter (BA): zwei Querbalken. Fahnenjunker, Fähnrich und Oberfähnrich sind eigene Dienstgrade der Offizieranwärter und stehen oben bei den Unteroffizieren.</p>
     <h3 class="lg">Heer und Luftwaffe</h3>${hlSeg}<div class="insgrid" id="anwgrid">${anwGrid()}</div>
     <h3 class="lg">Marine</h3><div class="insgrid">${ANWM.map(([k,c])=>insFig('mar',k,c)).join('')}</div>`;
     h+=`<h2 id="sanitaet">Sanitätsoffiziere</h2>
