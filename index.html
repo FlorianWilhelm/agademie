@@ -456,9 +456,9 @@ function insignia(key,W=60){
   const sl=spec.find(x=>x.startsWith('sl:'));
   if(sl){ // Marine-Offiziere: Ärmelstreifen, darüber der Seestern, bei Sanitätsoffizieren stattdessen ganz oben der Äskulapstab
     s+=`<rect x="6" y="6" width="48" height="88" fill="${board}"/>`;
-    const code=sl.slice(3).split('');const hgt={M:7,T:3,B:15};let y=92;
-    code.slice().reverse().forEach(c=>{y-=hgt[c];s+=`<rect x="6" y="${y}" width="48" height="${hgt[c]}" fill="${ink}"/>`;y-=2.5});
-    s+=spec.includes('ask')?staff():star(30,y-9.8,4.8);
+    const code=sl.slice(3).split('');const hgt={M:10.4,T:5.2,B:21.3};let y=89.7; // Maße nach Vorlage
+    code.slice().reverse().forEach(c=>{y-=hgt[c];s+=`<rect x="6" y="${y}" width="48" height="${hgt[c]}" fill="${ink}"/>`;y-=2});
+    s+=spec.includes('ask')?`<g transform="translate(30 9.5) scale(.65) translate(-30 -12.2)">${staff()}</g>`:star(30,y-10.3,4.8);
   } else {
     const cord=wing&&spec.some(e=>e==='silver'||e==='fa'), tresse=wing&&spec.includes('mbl'); // Luftwaffe: Kordel und Tresse unter der Schwinge, dafür etwas längere Schlaufe
     s+=`<path d="M9 6 H51 L54 ${tresse?99:cord?97.5:94} H6 Z" fill="${board}"/>`;
@@ -486,7 +486,7 @@ function insignia(key,W=60){
         for(let i=0;i<(e==='ba'?2:1);i++) s+=`<rect x="${arc?17.5:17}" y="${y-i*7}" width="${arc?25:26}" height="4" fill="${ink}"/>`}
       else if(e==='star') s+=star(30,51,7.8); // Offizieranwärter: größer als bei den Offizieren, immer auf derselben Höhe
       else if(e==='ask') s+=staff();
-      else if(e==='bar') s+=`<rect x="6.5" y="86" width="47" height="4" fill="${ink}"/>`;
+      else if(e==='bar') s+=`<rect x="6.5" y="84.6" width="47" height="5.1" fill="${ink}"/>`;
       else if(e==='w'){ // Eichenlaub: zwei sichelförmige Wedel aus schmalen, gelappten Blättern, unten spitz zusammenlaufend
         const leaf='M0 0 C-.8 -.6 -1.4 -1.6 -1.1 -2.6 C-1.8 -3 -1.8 -4 -1.2 -4.4 C-1.7 -5 -1.4 -6 -.8 -6.2 C-.8 -7.2 -.3 -7.8 0 -8 C.3 -7.8 .8 -7.2 .8 -6.2 C1.4 -6 1.7 -5 1.2 -4.4 C1.8 -4 1.8 -3 1.1 -2.6 C1.4 -1.6 .8 -.6 0 0 Z';
         const f=v=>v.toFixed(2),P=[[.8,88],[9,85.5],[20.5,79.5],[15.5,64.5]]; // Bézier-Stützpunkte des Zweigs (x nach außen)
