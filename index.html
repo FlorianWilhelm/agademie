@@ -176,7 +176,9 @@ dd{margin:2px 0 0;color:var(--muted)}
 .lessons .lk .bar{flex:0 1 120px;margin:0}
 .lessons .lk span:last-child{white-space:nowrap}
 .prog{margin:2px 0 16px}
-.prog .row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;color:var(--muted)}
+.prog .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.prog h2{font:600 22px/1.15 var(--head);margin:0}
+.prog p{margin:1px 0 0}
 .prog button{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:6px;background:var(--ink);color:var(--bg);font:600 17px/1 var(--head);letter-spacing:.02em}
 .prog .bar{display:block;margin:10px 0 0}
 .lessons .ld{display:block;font-size:14px;color:var(--muted)}
@@ -1996,7 +1998,7 @@ function renderBasics(){
   const N=LESSONS.length,n=LESSONS.filter(l=>store.read[l.id]).length,rows=topicRows().slice(1),next=LESSONS.findIndex(l=>!store.read[l.id]);
   const more=next<0?`<button data-practice="all">Mit Lernkarten üben</button>`
     :`<button data-lesson="${LESSONS[next].id}" title="${esc(LESSONS[next].t)}">${n?`Weiter mit Lektion ${next+1}`:'Mit Lektion 1 starten'}</button>`;
-  return `<section class="prog" aria-label="Lernstand"><div class="row"><span>${n===N?`Alle ${N}`:`${n} von ${N}`} gelesen</span>${more}</div>${barHTML(n,N)}</section>
+  return `<div class="prog"><div class="row"><div><h2>Alle Lektionen</h2><p class="small">${n} von ${N} gelesen</p></div>${more}</div>${barHTML(n,N)}</div>
    <ol class="lessons">${LESSONS.map((l,i)=>{const rd=store.read[l.id],{k,n:m}=rows[i];return `<li><button data-lesson="${l.id}"><span class="num${i===next?' next':''}">${i+1}</span>
    <span class="tx"><span class="lt">${esc(l.t)}${rd?'<svg class="chk" viewBox="0 0 24 24" role="img" aria-label="gelesen"><path d="M5 12.5l4.7 4.7L19 7.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</span><span class="ld">${esc(l.d)}</span>${k?`<span class="lk">${barHTML(k,m)}<span>${k} von ${m} Karten sicher</span></span>`:''}</span></button></li>`}).join('')}</ol>`;
 }

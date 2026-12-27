@@ -6,7 +6,7 @@ per `changes.sh` in `index.html`, die Hilfe-Seite der App zeigt sie an.
 
 ## Unveröffentlicht
 
-- Grundlagen: Zur nächsten Lektion und zurück zur Übersicht führen jetzt richtige Knöpfe statt Textlinks
+- Grundlagen: Zur nächsten Lektion und zurück zur Übersicht führen jetzt richtige Knöpfe statt Textlinks, und die Liste hat eine Überschrift
 
 ## 1.2 (2026-12-27)
 
