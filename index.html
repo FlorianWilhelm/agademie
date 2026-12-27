@@ -183,6 +183,8 @@ dd{margin:2px 0 0;color:var(--muted)}
 .prog .bar{display:block;margin:10px 0 0}
 .lessons .ld{display:block;font-size:14px;color:var(--muted)}
 .intro{color:var(--muted);margin:0 0 16px}
+.lnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:2px 0 18px}
+.lnav .small{font-size:15px}
 .lesson h2{font:700 30px/1.1 var(--head);margin:6px 0 14px}
 .lesson h3{font:600 20px/1.2 var(--head);margin:22px 0 4px}
 .lesson p{margin:0 0 12px}
@@ -1989,8 +1991,8 @@ function renderBasics(){
   if(lesson){
     const i=LESSONS.findIndex(l=>l.id===lesson);const L=LESSONS[i];
     const pv=LESSONS[i-1],nx=LESSONS[i+1];
-    return `<div class="lesson"><button class="back" data-lesson="">Alle Lektionen</button>
-      <p class="small" style="margin:10px 0 0">Lektion ${i+1} von ${LESSONS.length}</p><h2>${esc(L.t)}</h2>${L.b()}
+    return `<div class="lesson"><div class="lnav"><button class="back" data-lesson="">Alle Lektionen</button><span class="small">Lektion ${i+1} von ${LESSONS.length}</span></div>
+      <h2>${esc(L.t)}</h2>${L.b()}
       <div class="actions"><div class="duo"><button class="btn primary" data-practice="${L.id}">Mit Lernkarten üben</button><button class="btn primary" data-practice="${L.id}" data-pm="quiz">Im Quiz prüfen</button></div>
       <div class="pager">${pv?`<button class="btn ghost prev" data-lesson="${pv.id}"><small>Zurück</small>${esc(pv.t)}</button>`:''}
       ${nx?`<button class="btn ghost next" data-lesson="${nx.id}"><small>Weiter</small>${esc(nx.t)}</button>`:''}</div></div>${reportHTML(L.t,'Lektion: '+L.t,VERSION)}</div>`;

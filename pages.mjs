@@ -132,8 +132,8 @@ lessons.forEach((l, i) => {
   out.set(`grundlagen/${l.id}/index.html`, page({
     up: '../../', url, title: l.t + ' · AGAdemie', desc: l.d, crumbs: [home, basics, [l.t, url]],
     report: [l.t, 'Lektion: ' + l.t],
-    body: `<div class="lesson"><a class="back" href="../">Alle Lektionen</a>
-  <p class="small" style="margin:10px 0 0">Lektion ${i + 1} von ${lessons.length}</p><h1>${esc(l.t)}</h1>${links(l.html, '../../')}
+    body: `<div class="lesson"><div class="lnav"><a class="back" href="../">Alle Lektionen</a><span class="small">Lektion ${i + 1} von ${lessons.length}</span></div>
+  <h1>${esc(l.t)}</h1>${links(l.html, '../../')}
   <div class="actions"><div class="duo"><a class="btn primary" href="../../#/lernkarten/${l.id}">Mit Lernkarten üben</a><a class="btn primary" href="../../#/quiz/${l.id}">Im Quiz prüfen</a></div>
   <div class="pager">${pv ? `<a class="btn ghost prev" href="../${pv.id}/"><small>Zurück</small>${esc(pv.t)}</a>` : ''}
   ${nx ? `<a class="btn ghost next" href="../${nx.id}/"><small>Weiter</small>${esc(nx.t)}</a>` : ''}</div></div></div>`,
