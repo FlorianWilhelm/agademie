@@ -450,11 +450,13 @@ function insignia(key,W=60){
   const lw=t!=='mar', wing=t==='lw'||t==='sanlw', gold=spec.includes('gold');
   const board=lw?'#6e8160':'#0d2c4d', ink=lw?(gold?'#e8b915':'#141a14'):'#f2c21b';
   let s='';
+  const star=(cx,cy,r)=>{const pts=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*0.42:r;pts.push((cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1))}return `<polygon points="${pts.join(' ')}" fill="${ink}"/>`}; // Seestern der Marine
   const sl=spec.find(x=>x.startsWith('sl:'));
-  if(sl){ // Marine-Offiziere: Ärmelstreifen
+  if(sl){ // Marine-Offiziere: Ärmelstreifen, darüber der Seestern
     s+=`<rect x="6" y="6" width="48" height="88" fill="${board}"/>`;
     const code=sl.slice(3).split('');const hgt={M:7,T:3,B:15};let y=92;
     code.slice().reverse().forEach(c=>{y-=hgt[c];s+=`<rect x="6" y="${y}" width="48" height="${hgt[c]}" fill="${ink}"/>`;y-=2.5});
+    s+=star(30,y-7,6);
   } else {
     const cord=wing&&spec.some(e=>e==='silver'||e==='fa'), tresse=wing&&spec.includes('mbl'); // Luftwaffe: Kordel und Tresse unter der Schwinge, dafür etwas längere Schlaufe
     s+=`<path d="M9 6 H51 L54 ${tresse?99:cord?97.5:94} H6 Z" fill="${board}"/>`;
@@ -480,7 +482,7 @@ function insignia(key,W=60){
         const sn=spec.find(x=>/^s\d$/.test(x)),n=sn?+sn[1]:0,arc=spec.includes('open')||spec.includes('closed');
         let y=n?Y0-(wing?2:0)-((n-1)*6+(n>3?4.5:0))-4-9:arc?(wing?72:76):(wing?70:74);
         for(let i=0;i<(e==='ba'?2:1);i++) s+=`<rect x="${arc?21:17}" y="${y-i*7}" width="${arc?18:26}" height="4" fill="${ink}"/>`}
-      else if(e==='star'){const cx=30,cy=spec.includes('bar')?46:(spec.includes('c1')&&spec.includes('closed')?42:40),r=6,pts=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*0.42:r;pts.push((cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1))}s+=`<polygon points="${pts.join(' ')}" fill="${ink}"/>`}
+      else if(e==='star') s+=star(30,spec.includes('bar')?46:(spec.includes('c1')&&spec.includes('closed')?42:40),6);
       else if(e==='ask'){ // Äskulapstab: Stab mit Knauf, Schlange in drei Windungen, Kopf oben
         s+=`<rect x="29.2" y="14" width="1.6" height="23" rx=".8" fill="${ink}"/><circle cx="30" cy="13.6" r="1.4" fill="${ink}"/>`;
         s+=`<path d="M30 36 C25 34.5 25 31.5 30 30.5 C35 29.5 35 26.5 30 25.5 C25 24.5 25 21.5 30 20.5 C33.5 19.8 34.5 18.2 33 17" fill="none" stroke="${ink}" stroke-width="1.6" stroke-linecap="round"/>`;
@@ -1298,10 +1300,10 @@ const LESSONS=[
   <p>Am Feldanzug trägt die Luftwaffe dieselben Abzeichen wie das Heer, unten auf der Schulterklappe kommt die Schwinge dazu. Streifen, Bogen, Sterne und Eichenlaub rücken ein Stück nach oben. Auch die Namen sind gleich, nur der niedrigste Dienstgrad heißt in der Luftwaffe Flieger.</p>
   ${figs([['lw:Flieger','Flieger'],['lw:Major','Major']])}
   <h3>Marine-Offiziere: Ärmelstreifen</h3>
-  <p>Gezählt werden die mittelbreiten Streifen: einer beim Leutnant zur See, vier beim Kapitän zur See. Ein dünner Zusatzstreifen markiert die Zwischenstufe. Admirale erkennt man am breiten Streifen unten.</p>
+  <p>Gezählt werden die mittelbreiten Streifen: einer beim Leutnant zur See, vier beim Kapitän zur See. Ein dünner Zusatzstreifen markiert die Zwischenstufe. Admirale erkennt man am breiten Streifen unten. Über den Streifen steht bei allen ein goldfarbener fünfzackiger Stern, umgangssprachlich Seestern genannt. Er ist das Laufbahnabzeichen der Offiziere und sagt nichts über den Rang. Bei Sanitätsoffizieren entfällt er, sie tragen stattdessen ganz oben den Äskulapstab.</p>
   ${figs([['mar:Leutnant zur See','Leutnant zur See'],['mar:Oberleutnant zur See','Oberleutnant zur See'],['mar:Kapitänleutnant','Kapitänleutnant'],['mar:Stabskapitänleutnant','Stabskapitänleutnant'],['mar:Korvettenkapitän','Korvettenkapitän'],['mar:Fregattenkapitän','Fregattenkapitän'],['mar:Kapitän zur See','Kapitän zur See'],['mar:Flottillenadmiral','Flottillenadmiral'],['mar:Konteradmiral','Konteradmiral'],['mar:Vizeadmiral','Vizeadmiral'],['mar:Admiral','Admiral']])}
   <h3>Offizieranwärter: Kordel und Stern</h3>
-  <p>Offizieranwärter (OA) sind auf dem Weg zum Offizier, stehen aber noch auf der Ebene von Mannschaften oder Unteroffizieren. In Heer und Luftwaffe tragen sie eine silberfarbene Kordel, die über die Schulterklappe gezogen wird. In der Marine tragen sie stattdessen einen goldfarbenen fünfzackigen Stern auf Schulterklappe und Ärmel, das Laufbahnabzeichen der Offiziere, oft Seestern genannt.</p>
+  <p>Offizieranwärter (OA) sind auf dem Weg zum Offizier, stehen aber noch auf der Ebene von Mannschaften oder Unteroffizieren. In Heer und Luftwaffe tragen sie eine silberfarbene Kordel, die über die Schulterklappe gezogen wird. In der Marine tragen sie stattdessen schon den Seestern der Offiziere auf Schulterklappe und Ärmel.</p>
   ${figs([['heer:Fahnenjunker','Fahnenjunker'],['heer:Fähnrich','Fähnrich'],['heer:Oberfähnrich','Oberfähnrich'],['mar:Seekadett','Seekadett'],['mar:Fähnrich zur See','Fähnrich zur See'],['mar:Oberfähnrich zur See','Oberfähnrich zur See']])}
   <p>Auf der Ebene der Unteroffiziere haben Offizieranwärter eigene Dienstgrade: Fahnenjunker, Fähnrich und Oberfähnrich, in der Marine Seekadett, Fähnrich zur See und Oberfähnrich zur See. Davor führen sie ihren Mannschaftsdienstgrad mit dem Zusatz OA, etwa Gefreiter OA. Bei Fahnenjunker, Fähnrich und Co. entfällt der Zusatz, weil der Dienstgrad die Laufbahn schon verrät.</p>
   <h3>Unteroffizier- und Feldwebelanwärter: Balken und Kordel</h3>
@@ -1860,11 +1862,11 @@ function renderRef(){
       if(t==='hl') h+=hlSeg+`<div id="hlgrid">${hlGrid()}</div>`;else h+=insGrid(t);
     }
     h+=`<h2 id="anwaerter">Anwärter</h2>
-    <p class="small">Anwärter führen ihren Dienstgrad mit einem Zusatz und tragen dazu ein Kennzeichen. Offizieranwärter (OA): silberfarbene Kordel, in der Marine ein goldfarbener Stern. Unteroffizieranwärter (UA) und Maatanwärter (MA): ein Querbalken, mit bestandenem Lehrgang (UA mbL) dazu eine altgoldfarbene Tresse. Feldwebelanwärter (FA): altgoldfarbene Kordel. Bootsmannanwärter (BA): zwei Querbalken. Fahnenjunker, Fähnrich und Oberfähnrich sind eigene Dienstgrade der Offizieranwärter und stehen oben bei den Unteroffizieren.</p>
+    <p class="small">Anwärter führen ihren Dienstgrad mit einem Zusatz und tragen dazu ein Kennzeichen. Offizieranwärter (OA): silberfarbene Kordel, in der Marine ein goldfarbener Stern, umgangssprachlich Seestern genannt. Unteroffizieranwärter (UA) und Maatanwärter (MA): ein Querbalken, mit bestandenem Lehrgang (UA mbL) dazu eine altgoldfarbene Tresse. Feldwebelanwärter (FA): altgoldfarbene Kordel. Bootsmannanwärter (BA): zwei Querbalken. Fahnenjunker, Fähnrich und Oberfähnrich sind eigene Dienstgrade der Offizieranwärter und stehen oben bei den Unteroffizieren.</p>
     <h3 class="lg">Heer und Luftwaffe</h3>${hlSeg}<div class="insgrid" id="anwgrid">${anwGrid()}</div>
     <h3 class="lg">Marine</h3><div class="insgrid">${ANWM.map(([k,c])=>insFig('mar',k,c)).join('')}</div>`;
     h+=`<h2 id="sanitaet">Sanitätsoffiziere (Feldanzug)</h2>
-    <p class="small">Ärzte und Zahnärzte tragen den Äskulapstab über den Sternen, in der Marine über den Ärmelstreifen.</p>
+    <p class="small">Ärzte und Zahnärzte tragen den Äskulapstab über den Sternen, in der Marine immer ganz oben, der Seestern über den Ärmelstreifen entfällt.</p>
     ${hlSeg}<div class="insgrid" id="sangrid">${sanGrid()}</div>
     <div class="scroll"><table><thead><tr><th>Heer, Luftwaffe</th><th>Marine</th><th>Ebene</th></tr></thead><tbody>${SAN.map(([e,n],i)=>`<tr><td>${esc(n)}</td><td>${esc(SANM[i])}</td><td>${esc(e)}</td></tr>`).join('')}</tbody></table></div>
     <p class="small">Apotheker und Veterinäre führen eigene Bezeichnungen, z. B. Stabsapotheker oder Stabsveterinär.</p>`;
