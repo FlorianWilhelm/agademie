@@ -271,10 +271,17 @@ nav.tabbar button[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0
 
 <script>
 /* ---------- Version: setzt release.sh passend zum Git-Tag, nicht von Hand ändern ---------- */
-const VERSION='1.2.2', UPDATED='2026-12-27';
+const VERSION='1.2.3', UPDATED='2026-12-28';
 document.getElementById('ver').textContent=`v${VERSION} · ${UPDATED}`;
 // Was ist neu: die letzten Versionen aus CHANGELOG.md, setzt release.sh zusammen mit der Version
 const CHANGES=[
+{v:"1.2.3",d:"2026-12-28",items:[
+"Nachschlagen → Gliederung: Über der Tabelle lässt sich jetzt zwischen Heer, Luftwaffe und Marine umschalten. Stärke und Führung gelten jeweils für die gewählte Teilstreitkraft, etwa Kommodore beim Geschwader der Luftwaffe. Die Spalten sind neu geordnet: Symbol, Stärke, Bezeichnung, Führung. Auf dem Handy passt die Tabelle jetzt ganz auf den Bildschirm",
+"Gliederung der Luftwaffe ergänzt: Neben Geschwader und Gruppe gibt es dort auch ein Regiment und Bataillone, beim Objektschutz und in der Grundausbildung. Das steht jetzt unter Nachschlagen, in der Lektion „Vom Trupp zur Division“ und bei den Lernkarten",
+"Nachschlagen → Abzeichen → Anwärter: Die Erklärung über den Zeichnungen ist verständlicher und beginnt jetzt mit den Kennzeichen, die man sieht. Bei Fahnenjunker, Fähnrich und Oberfähnrich steht der ranggleiche Dienstgrad dabei",
+"Nachschlagen: Die eigenen Dienstgrade der Offizieranwärter sind unter „Abzeichen“ jetzt genauso grau und mit OA gekennzeichnet wie unter „Dienstgrade“. Dort trägt nun auch die Marinespalte das Zeichen, etwa beim Seekadetten",
+"Abzeichen der Mannschaften genauer gezeichnet: Die Schrägstreifen und die Balken von Korporal und Stabskorporal sitzen tiefer auf der Schulterklappe. In Heer und Luftwaffe ist der Abstand nach dem dritten Streifen größer, so lassen sich Stabsgefreiter und Oberstabsgefreiter leichter abzählen",
+]},
 {v:"1.2.2",d:"2026-12-27",items:[
 "Waffenfarben: Der Kragenspiegel der Generale ist nach dem Vorbild der echten Larisch-Stickerei neu gezeichnet, mit Schweif, gezackten Blättern und Ranken. Bisher war sie nur als eine Art Zweig angedeutet",
 ]},
@@ -284,30 +291,6 @@ const CHANGES=[
 "Nachschlagen: Die Leiste mit den Abschnitten unter „Abzeichen“ und „Begriffe“ zeigt jetzt mit einem Verlauf und einem kleinen Pfeil am Rand, in welche Richtung man noch wischen kann. Der markierte Abschnitt bleibt beim Scrollen jetzt auch am großen Bildschirm immer in der Leiste sichtbar",
 "Nachschlagen → Gliederung: Unter der Tabelle steht jetzt, warum sie bei der Division endet und wo es noch Korps gibt",
 "Lektion „Vom Trupp zur Division“: Die Zeichen auf der Lagekarte heißen jetzt militärische Symbole, wie heute in der Bundeswehr üblich. Der frühere Name taktische Zeichen steht dabei",
-]},
-{v:"1.2",d:"2026-12-27",items:[
-"Abzeichen der Marine korrigiert: Vom Leutnant zur See bis zum Admiral fehlte der goldfarbene Stern über den Ärmelstreifen. Er ist jetzt überall gezeichnet, in Lektion, Nachschlagen, Lernkarten und Quiz, und in der Lektion „Dienstgradabzeichen“ erklärt, samt der umgangssprachlichen Bezeichnung Seestern",
-"Lektion „Dienstgradabzeichen“: Der Abschnitt zu den Sanitätsoffizieren steht jetzt nach der Marine und zeigt auch deren Dienstgrade vom Stabsarzt bis zum Admiraloberstabsarzt mit Abzeichen, dazu ein Hinweis auf die Bezeichnungen der Apotheker. Unter Nachschlagen → Abzeichen sind sie ebenfalls neu dabei. Lektion und Nachschlagen erklären, dass in der Marine dafür der Seestern entfällt, und Nachschlagen nennt die abgewandelte Form des Äskulapstabs bei Apothekern und Veterinären",
-"Abzeichen der Mannschaften genauer gezeichnet: Die Schrägstreifen sind dicker und liegen enger beieinander, die Balken von Korporal und Stabskorporal sind deutlich höher",
-"Offizieranwärter der Marine: Der Seestern ist größer und sitzt bei allen auf derselben Höhe, etwa beim Fähnrich zur See",
-"Abzeichen der Unteroffiziere, Feldwebel und Bootsleute genauer gezeichnet: breiterer Bogen, kräftigere Winkel und ab Hauptfeldwebel und Hauptbootsmann eine sechseckige Schlaufe statt der kleinen Raute",
-"Offiziere der Marine: Die Ärmelstreifen sind dicker und liegen enger beieinander",
-"Nachschlagen → Abzeichen → Anwärter: Die Zusätze sind jetzt kurz direkt über den Zeichnungen erklärt, Matrose MA und Matrose BA sind ergänzt. Die Querbalken der Anwärter sind kräftiger gezeichnet",
-"Lektion „Dienstgradabzeichen“: Neuer Abschnitt „Weitere Abzeichen“ mit den Zeichen der Militärseelsorge, evangelisch, katholisch und jüdisch, dazu Lyra und Globus als seltene Laufbahnabzeichen",
-"Barettfarben korrigiert: Die Farbpunkte waren zu hell und sind jetzt an den dunkleren Barettstoff angeglichen, vor allem Korallenrot, Jägergrün und Bordeauxrot. Im Quiz haben gleichnamige Waffen- und Barettfarben jetzt jeweils ihren eigenen Farbton",
-"Waffenfarben: Der goldgelbe Kragenspiegel der Luftwaffe ist neu dabei, mit Zeichnung in der Lektion „Waffenfarbe und Barett“ und unter Nachschlagen",
-"Nachschlagen → Waffenfarben: Die Heeresflugabwehrtruppe ist nicht mehr als aufgelöst geführt, sie wurde im Dezember 2026 wieder aufgestellt",
-"Lektionen: Historische Hintergründe stehen jetzt in einem eigenen Kasten „Geschichte“ mit einer Schriftrolle als Zeichen, getrennt vom Lernstoff, etwa die Herkunft des Wortes Portepee. Alle Kästen sind jetzt auch ohne den Text davor verständlich",
-"Lektion „Aufbau der Bundeswehr“: Was mit den Ebenen der Truppe gemeint ist, steht jetzt mit Beispiel dabei",
-"Neue Lektion „Orden und Abzeichen an der Uniform“: Die Auszeichnungen sind aus „Anrede und Umgang“ herausgelöst und haben eine eigene Lektion mit neuen Lernkarten und Quizfragen",
-"Neu in dieser Lektion ist die Schützenschnur, mit Zeichnungen der drei Stufen und der blauen Ausführung der Marine",
-"Unteroffizieranwärter mit bestandenem Lehrgang (UA mbL) der Luftwaffe: Die Tresse sitzt jetzt über der Schwinge, zwischen Schwinge und Streifen",
-"Abzeichen der Offiziere in Heer und Luftwaffe genauer gezeichnet: Die Sterne sind größer und haben mehr Abstand, beim General füllen die vier Sterne jetzt die ganze Schulterklappe. Der Eichenlaubkranz reicht etwas höher, der Äskulapstab der Sanitätsoffiziere sitzt ganz oben",
-"Grundlagen: Über den Lektionen zeigt jetzt ein Balken, wie viele gelesen sind, daneben geht es direkt zur nächsten ungelesenen Lektion",
-"Grundlagen: Gelesene Lektionen haben einen Haken, die nächste ist farbig markiert, und bei jeder Lektion steht, wie viele ihrer Karten schon sicher sitzen",
-"Eine Lektion gilt erst als gelesen, wenn man an ihrem Ende ankommt, nicht schon beim Öffnen",
-"Hilfe neu sortiert, das Wichtigste steht jetzt oben: Der Lernstand lässt sich gleich am Anfang zurücksetzen, danach folgen Bedienung, Fehler melden und Installation. Die Anleitung zur Bedienung ist nur noch halb so lang",
-"Grundlagen: Zur nächsten Lektion und zurück zur Übersicht führen jetzt richtige Knöpfe statt Textlinks, und die Liste hat eine Überschrift. In der Lektion stehen Rückweg und „Lektion 1 von 20“ in einer Zeile",
 ]},
 ]; // Ende CHANGES
 /* ---------- Daten ---------- */

@@ -127,6 +127,8 @@ dialog::backdrop{background:rgba(8,16,30,.55)}
 .insgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:12px 8px;margin-bottom:22px}
 .insgrid figure{margin:0;text-align:center;font-size:13px;line-height:1.25;min-width:0;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:anywhere} /* Trennstellen setzt trenn() */
 .insgrid svg{display:block;margin:0 auto 4px}
+.insgrid .oa{color:var(--muted)}
+.insgrid .tag{display:table;margin:3px auto 0} /* OA steht unter dem Namen */
 h3.lg{font:600 18px/1.2 var(--head);margin:18px 0 8px;padding-bottom:4px;border-bottom:1.5px solid var(--line)}
 h4.dgg{font:600 14px/1.2 var(--head);color:var(--accent-ink);margin:0 0 8px}
 .insgrid+h4.dgg{margin-top:-8px}
@@ -150,6 +152,13 @@ tr.oa td{color:var(--muted)}
   .dgtab th:last-child{width:68px}
   .fit td:last-child{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:10 4 4} /* Farbnamen bleiben ganz */
   .fit td.sym{width:44px}
+  .gltab,.gltab thead,.gltab tbody{display:block} /* Gliederung: Führung steht unter der Bezeichnung */
+  .gltab tr{display:grid;grid-template-columns:66px 108px 1fr;border-bottom:1px solid var(--line)}
+  .gltab th,.gltab td{border-bottom:0}
+  .gltab td.sym{width:auto}
+  .gltab :is(th,td):nth-child(-n+2){grid-row:span 2}
+  .gltab :is(th,td):nth-child(4){grid-column:3;padding-top:0}
+  .gltab td.none{display:none}
 }
 .tag{display:inline-block;font:600 11px/1 var(--body);letter-spacing:.04em;text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:2px 5px;margin-left:4px;vertical-align:1px;white-space:nowrap}
 .small{font-size:13px;color:var(--muted)}
@@ -255,7 +264,7 @@ nav.tabbar a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 3px 0 var(
   <p>Zur Erinnerung die Ebenen aus der Lektion <a href="../../grundlagen/gliederung/">Vom Trupp zur Division</a>: Teileinheit (Trupp bis Zug), Einheit (Kompanie, Batterie, Staffel), Verband (Bataillon und Regiment, in Luftwaffe und Marine auch das Geschwader) und Großverband (Brigade und Division).</p>
   <h3>Wie Truppenteile heißen</h3>
   <p>Im Heer setzt sich der Name aus Truppengattung, Ebene und Nummer zusammen: Jägerbataillon 292, Panzerbrigade 45, Artillerielehrbataillon 345. Der Zusatz „Lehr“ zeigt, dass der Verband die Schule seiner Truppengattung bei der Ausbildung unterstützt. Das Artillerielehrbataillon 345 liegt wie die Artillerieschule in Idar-Oberstein.</p>
-  <p>Die Einheiten innerhalb eines Bataillons sind durchnummeriert. Im Gespräch fällt oft nur die Zahl: „die Zweite“ ist die 2. Kompanie. In der Luftwaffe heißen die Verbände Geschwader, etwa das Taktische Luftwaffengeschwader 31 „Boelcke“ in Nörvenich, ihre Einheiten Staffeln. In der Marine zählt vor allem das Schiff oder Boot, etwa die Fregatte „Sachsen“.</p>
+  <p>Die Einheiten innerhalb eines Bataillons sind durchnummeriert. Im Gespräch fällt oft nur die Zahl: „die Zweite“ ist die 2. Kompanie. In der Luftwaffe heißen die Verbände meist Geschwader, etwa das Taktische Luftwaffengeschwader 31 „Boelcke“ in Nörvenich, ihre Einheiten Staffeln. In der Marine zählt vor allem das Schiff oder Boot, etwa die Fregatte „Sachsen“.</p>
   <h3>Kurzbezeichnungen lesen</h3>
   <p>In Schriftverkehr, Adressen und Lebensläufen stehen Truppenteile als Kurzbezeichnung. Ein Beispiel ist 1./ArtLehrBtl 345:</p>
   <ol class="ladder">

@@ -4,7 +4,7 @@ Neue Einträge kommen unter „Unveröffentlicht“. `release.sh` ersetzt die Ü
 beim Veröffentlichen durch Version und Datum und schreibt die letzten drei Versionen
 per `changes.sh` in `index.html`, die Hilfe-Seite der App zeigt sie an.
 
-## Unveröffentlicht
+## 1.2.3 (2026-12-28)
 
 - Nachschlagen → Gliederung: Über der Tabelle lässt sich jetzt zwischen Heer, Luftwaffe und Marine umschalten. Stärke und Führung gelten jeweils für die gewählte Teilstreitkraft, etwa Kommodore beim Geschwader der Luftwaffe. Die Spalten sind neu geordnet: Symbol, Stärke, Bezeichnung, Führung. Auf dem Handy passt die Tabelle jetzt ganz auf den Bildschirm
 - Gliederung der Luftwaffe ergänzt: Neben Geschwader und Gruppe gibt es dort auch ein Regiment und Bataillone, beim Objektschutz und in der Grundausbildung. Das steht jetzt unter Nachschlagen, in der Lektion „Vom Trupp zur Division“ und bei den Lernkarten
