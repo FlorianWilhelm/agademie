@@ -4,6 +4,14 @@ Neue Einträge kommen unter „Unveröffentlicht“. `release.sh` ersetzt die Ü
 beim Veröffentlichen durch Version und Datum und schreibt die letzten drei Versionen
 per `changes.sh` in `index.html`, die Hilfe-Seite der App zeigt sie an.
 
+## Unveröffentlicht
+
+- Nachschlagen → Gliederung: Über der Tabelle lässt sich jetzt zwischen Heer, Luftwaffe und Marine umschalten. Stärke und Führung gelten jeweils für die gewählte Teilstreitkraft, etwa Kommodore beim Geschwader der Luftwaffe. Die Spalten sind neu geordnet: Symbol, Stärke, Bezeichnung, Führung. Auf dem Handy passt die Tabelle jetzt ganz auf den Bildschirm
+- Gliederung der Luftwaffe ergänzt: Neben Geschwader und Gruppe gibt es dort auch ein Regiment und Bataillone, beim Objektschutz und in der Grundausbildung. Das steht jetzt unter Nachschlagen, in der Lektion „Vom Trupp zur Division“ und bei den Lernkarten
+- Nachschlagen → Abzeichen → Anwärter: Die Erklärung über den Zeichnungen ist verständlicher und beginnt jetzt mit den Kennzeichen, die man sieht. Bei Fahnenjunker, Fähnrich und Oberfähnrich steht der ranggleiche Dienstgrad dabei
+- Nachschlagen: Die eigenen Dienstgrade der Offizieranwärter sind unter „Abzeichen“ jetzt genauso grau und mit OA gekennzeichnet wie unter „Dienstgrade“. Dort trägt nun auch die Marinespalte das Zeichen, etwa beim Seekadetten
+- Abzeichen der Mannschaften genauer gezeichnet: Die Schrägstreifen und die Balken von Korporal und Stabskorporal sitzen tiefer auf der Schulterklappe. In Heer und Luftwaffe ist der Abstand nach dem dritten Streifen größer, so lassen sich Stabsgefreiter und Oberstabsgefreiter leichter abzählen
+
 ## 1.2.2 (2026-12-27)
 
 - Waffenfarben: Der Kragenspiegel der Generale ist nach dem Vorbild der echten Larisch-Stickerei neu gezeichnet, mit Schweif, gezackten Blättern und Ranken. Bisher war sie nur als eine Art Zweig angedeutet

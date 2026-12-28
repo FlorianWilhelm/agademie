@@ -134,6 +134,8 @@ dialog::backdrop{background:rgba(8,16,30,.55)}
 .insgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:12px 8px;margin-bottom:22px}
 .insgrid figure{margin:0;text-align:center;font-size:13px;line-height:1.25;min-width:0;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:anywhere} /* Trennstellen setzt trenn() */
 .insgrid svg{display:block;margin:0 auto 4px}
+.insgrid .oa{color:var(--muted)}
+.insgrid .tag{display:table;margin:3px auto 0} /* OA steht unter dem Namen */
 h3.lg{font:600 18px/1.2 var(--head);margin:18px 0 8px;padding-bottom:4px;border-bottom:1.5px solid var(--line)}
 h4.dgg{font:600 14px/1.2 var(--head);color:var(--accent-ink);margin:0 0 8px}
 .insgrid+h4.dgg{margin-top:-8px}
@@ -157,6 +159,13 @@ tr.oa td{color:var(--muted)}
   .dgtab th:last-child{width:68px}
   .fit td:last-child{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:10 4 4} /* Farbnamen bleiben ganz */
   .fit td.sym{width:44px}
+  .gltab,.gltab thead,.gltab tbody{display:block} /* Gliederung: Führung steht unter der Bezeichnung */
+  .gltab tr{display:grid;grid-template-columns:66px 108px 1fr;border-bottom:1px solid var(--line)}
+  .gltab th,.gltab td{border-bottom:0}
+  .gltab td.sym{width:auto}
+  .gltab :is(th,td):nth-child(-n+2){grid-row:span 2}
+  .gltab :is(th,td):nth-child(4){grid-column:3;padding-top:0}
+  .gltab td.none{display:none}
 }
 .tag{display:inline-block;font:600 11px/1 var(--body);letter-spacing:.04em;text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:2px 5px;margin-left:4px;vertical-align:1px;white-space:nowrap}
 .small{font-size:13px;color:var(--muted)}
@@ -353,15 +362,16 @@ const SYMS=[
  {m:'XXX',l:'Korps'},
  {m:'XXXX',l:'Armee'}
 ];
+// e, n, f: Bezeichnung, Stärke und Führung im Heer; lw und mar dasselbe für Luftwaffe und Marine, fehlt ohne Entsprechung
 const GL=[
- {e:'Trupp',n:'ab 2 Personen',lw:'Trupp',mar:'',s:'●',f:'Truppführer'},
- {e:'Gruppe',n:'ca. 4 bis 15',lw:'Gruppe',mar:'Teilabschnitt',s:'●●',f:'Gruppenführer, meist Unteroffizier oder Feldwebel'},
- {e:'Zug',n:'bis ca. 40',lw:'Zug',mar:'Hauptabschnitt',s:'●●●',f:'Zugführer, meist Leutnant oder Oberleutnant, auch erfahrener Feldwebel'},
- {e:'Kompanie, Batterie',n:'ca. 60 bis 150',lw:'Staffel (fliegend), Kompanie (Boden)',mar:'Boot',s:'I',f:'Kompaniechef, meist Hauptmann, auch Major'},
- {e:'Bataillon',n:'bis 1.200',lw:'Gruppe',mar:'Schiff (Fregatte 120 bis 200)',s:'II',f:'Kommandeur, meist Oberstleutnant'},
- {e:'Regiment',n:'2 bis 4 Bataillone',lw:'Geschwader',mar:'Geschwader',s:'III',f:'Kommandeur, meist Oberst'},
- {e:'Brigade',n:'ca. 4.600 bis 6.000',lw:'',mar:'Einsatzflottille',s:'X',f:'Kommandeur, Dienstposten für Brigadegeneral, bei Übernahme oft noch Oberst'},
- {e:'Division',n:'ca. 19.000 bis über 23.000',lw:'',mar:'',s:'XX',f:'Kommandeur, meist Generalmajor'}
+ {e:'Trupp',n:'ab 2 Personen',s:'●',f:'Truppführer',lw:['Trupp','ab 2 Personen','Truppführer']},
+ {e:'Gruppe',n:'ca. 4 bis 15',s:'●●',f:'Gruppenführer, meist Unteroffizier oder Feldwebel',lw:['Gruppe','ca. 4 bis 15','Gruppenführer, meist Unteroffizier oder Feldwebel'],mar:['Teilabschnitt','je nach Schiff oder Boot','']},
+ {e:'Zug',n:'bis ca. 40',s:'●●●',f:'Zugführer, meist Leutnant oder Oberleutnant, auch erfahrener Feldwebel',lw:['Zug','bis ca. 40','Zugführer, meist Leutnant oder Oberleutnant, auch erfahrener Feldwebel'],mar:['Hauptabschnitt','je nach Schiff oder Boot','Hauptabschnittsleiter']},
+ {e:'Kompanie, Batterie',n:'ca. 60 bis 150',s:'I',f:'Kompaniechef, meist Hauptmann, auch Major',lw:['Staffel, auch Kompanie','ca. 60 bis 150','Staffelkapitän oder Staffelchef, bei Kompanien Kompaniechef'],mar:['Boot','Korvette rund 60','Kommandant, Kapitänleutnant bis Fregattenkapitän']},
+ {e:'Bataillon',n:'bis 1.200',s:'II',f:'Kommandeur, meist Oberstleutnant',lw:['Gruppe, auch Bataillon','ca. 400 bis 1.000','Kommandeur, meist Oberstleutnant'],mar:['Schiff','Fregatte 120 bis 200','Kommandant, meist Fregattenkapitän']},
+ {e:'Regiment',n:'2 bis 4 Bataillone',s:'III',f:'Kommandeur, meist Oberst',lw:['Geschwader, auch Regiment','ca. 1.100 bis 2.700','Kommodore, beim Regiment Kommandeur, meist Oberst'],mar:['Geschwader','Korvetten\u00adgeschwader knapp 800','Kommandeur, meist Fregattenkapitän, bei den Marinefliegern Kommodore']},
+ {e:'Brigade',n:'ca. 4.600 bis 6.000',s:'X',f:'Kommandeur, Dienstposten für Brigadegeneral, bei Übernahme oft noch Oberst',mar:['Einsatzflottille','rund 4.500','Kommandeur, meist Flottillenadmiral']},
+ {e:'Division',n:'ca. 19.000 bis über 23.000',s:'XX',f:'Kommandeur, meist Generalmajor'}
 ];
 const CARDS=[];
 // Karten-ID aus dem Inhalt (FNV-1a), damit Karten an beliebiger Stelle eingefügt werden können, ohne den Lernstand zu verschieben
@@ -395,9 +405,9 @@ const GLc=[
  ['tsk','Kompanie-Ebene bei der Artillerie','Batterie'],
  ['tsk','Kompanie-Ebene bei Heeresfliegern und fliegenden Teilen der Luftwaffe','Staffel'],
  ['tsk','Kompanie-Ebene der Marine bei seegehenden Einheiten','Boot','Die komplette Besatzung eines Bootes, z. B. Korvette oder Minenjagdboot.'],
- ['tsk','Bataillons-Ebene in der Luftwaffe','Gruppe','Geführt vom Gruppenkommandeur, rund 1.000 Personen.'],
+ ['tsk','Bataillons-Ebene in der Luftwaffe','Gruppe','Geführt vom Gruppenkommandeur, rund 1.000 Personen. Objektschutz und Grundausbildung haben auch in der Luftwaffe Bataillone.'],
  ['tsk','Bataillons-Ebene in der Marine','Schiff','Z. B. Fregatte mit 120 bis 200 Personen Besatzung.'],
- ['tsk','Regiments-Ebene bei Luftwaffe und Marine','Geschwader'],
+ ['tsk','Regiments-Ebene bei Luftwaffe und Marine','Geschwader','Eine Ausnahme ist das Objektschutzregiment der Luftwaffe.'],
  ['tsk','Brigade-Ebene in der Marine','Einsatzflottille'],
  ['tsk','So heißt die Gruppe in der Marine','Teilabschnitt'],
  ['tsk','So heißt der Zug in der Marine','Hauptabschnitt'],
@@ -507,13 +517,14 @@ function insignia(key,W=60){
     const cord=wing&&spec.some(e=>e==='silver'||e==='fa'); // Luftwaffe: Kordel unter der Schwinge, dafür etwas längere Schlaufe
     s+=`<path d="M9 6 H51 L54 ${cord?97.5:94} H6 Z" fill="${board}"/>`;
     const arcB=wing?84.5:88.5, chev=i=>arcB-26.6-i*12.8; // Unterkante des Bogens, Spitze des i-ten Winkels von unten (Maße nach Vorlage, Maßstab 0,64)
-    const Y0=66.8,TH=4.6,gap=i=>i*6.5+(i>2?1.8:0); // unterster Schrägstreifen, Streifendicke, Versatz der weiteren nach oben (ab dem 4. mit etwas mehr Abstand)
-    const stripe=(y,th)=>{y-=wing?2:0;return `<path d="M17 ${y+8} L43 ${y-4} L43 ${y-4+th} L17 ${y+8+th} Z" fill="${ink}"/>`}; // Luftwaffe: Platz für die Schwinge
+    // Schrägstreifen nach Vorlage: Unterkante des untersten in der Mitte, Dicke, Versatz der weiteren nach oben. Ab dem 4. mehr Abstand, im Heer deutlicher als in der Marine
+    const low=80-(spec.includes('mbl')?(wing?8.2:6.2):wing?4.5:0),TH=4.7,gap=i=>i*6.5+(i>2?(lw?3.2:1.8):0); // höher, wenn darunter Schwinge oder Tresse Platz brauchen
+    const stripe=(y,th)=>`<path d="M17 ${y-th+5.6} L43 ${y-th-5.6} V${y-5.6} L17 ${y+5.6} Z" fill="${ink}"/>`; // y: Unterkante in der Mitte
     spec.forEach(e=>{
       let m;
-      if((m=e.match(/^s(\d)$/))){for(let i=0;i<+m[1];i++) s+=stripe(Y0-gap(i),TH)}
-      else if(e==='k') s+=stripe(41,24);
-      else if(e==='sk'){s+=stripe(34.5,TH);s+=stripe(41.5,23.5)}
+      if((m=e.match(/^s(\d)$/))){for(let i=0;i<+m[1];i++) s+=stripe(low-gap(i),TH)}
+      else if(e==='k') s+=stripe(low-7.8,23.8);
+      else if(e==='sk') s+=stripe(low-7.8,23.8)+stripe(low-33.3,TH);
       else if(e==='open'||e==='closed'){
         s+=`<path d="M12.6 ${arcB} V29.8 A17.4 17.4 0 0 1 47.4 29.8 V${arcB}" fill="none" stroke="${ink}" stroke-width="4.8"/>`;
         if(e==='closed') s+=`<path d="M10.2 ${arcB-2.4} H49.8" stroke="${ink}" stroke-width="4.8"/>`;
@@ -526,7 +537,7 @@ function insignia(key,W=60){
       else if(e==='mbl') s+=`<rect x="7" y="${wing?78.7:83}" width="46" height="${wing?5:5.5}" fill="#cdb77c"/>`; // UA mit bestandenem Lehrgang: hellaltgoldene Tresse am unteren Ende, bei der Luftwaffe zwischen Schwinge und Streifen
       else if(e==='ua'||e==='ba'){ // Querbalken der Unteroffizier-/Maat- (einer) und Bootsmannanwärter (zwei)
         const sn=spec.find(x=>/^s\d$/.test(x)),n=sn?+sn[1]:0,arc=spec.includes('open')||spec.includes('closed');
-        const b=n?Y0-(wing?2:0)-gap(n-1)-7.8:arc?arcB-12.8:(wing?69.3:71.3),h=e==='ba'?4.8:6.4; // Unterkante und Dicke, ein einzelner Balken ist dicker
+        const b=n?low-gap(n-1)-TH-9.6:arc?arcB-12.8:low-7,h=e==='ba'?4.8:6.4; // Unterkante und Dicke, ein einzelner Balken ist dicker
         for(let i=0;i<(e==='ba'?2:1);i++) s+=`<rect x="${arc?17.5:17}" y="${b-h-i*8}" width="${arc?25:26}" height="${h}" fill="${ink}"/>`}
       else if(e==='star') s+=star(30,51,7.8); // Offizieranwärter: größer als bei den Offizieren, immer auf derselben Höhe
       else if(e==='ask') s+=`<g transform="translate(30 7.4) scale(1 ${wing?.65:.72}) translate(-30 -12.2)">${staff()}</g>`; // ganz oben, über bis zu drei Sternen
@@ -1581,7 +1592,7 @@ const LESSONS=[
   <ol class="ladder">${GL.map(r=>`<li><strong>${esc(r.e)}</strong><span>${esc(r.n)}. ${esc(r.f)}.</span></li>`).join('')}</ol>
   <p>Die vier Sammelbegriffe tauchen ständig auf: Teileinheit (Trupp bis Zug), Einheit (Kompanie, Batterie, Staffel), Verband (ab Bataillon) und Großverband (ab Brigade).</p>
   <p>Auch die Führungsbezeichnung verrät die Ebene: Teileinheiten haben einen Führer (Gruppenführer, Zugführer), die Kompanie hat einen Chef, ab dem Bataillon führt ein Kommandeur. Der Kompaniechef hat nach der Wehrdisziplinarordnung die unterste Stufe der Disziplinarbefugnis.</p>
-  <div class="callout">Luftwaffe und Marine benennen dieselben Ebenen anders. Die Kompanie heißt in der Luftwaffe Staffel, in der Marine entspricht ihr die Besatzung eines Bootes. Ein Geschwader steht auf Regimentsebene. Die Tabelle unter <a href="#/nachschlagen/gliederung">Nachschlagen → Gliederung</a> zeigt alle Entsprechungen.</div>
+  <div class="callout">Luftwaffe und Marine benennen dieselben Ebenen anders. Die Kompanie heißt in der Luftwaffe meist Staffel, in der Marine entspricht ihr die Besatzung eines Bootes. Ein Geschwader steht auf Regimentsebene. In der Luftwaffe gliedert es sich in Gruppen, die dem Bataillon entsprechen. Objektschutz und Grundausbildung haben auch dort Bataillone. Die Tabelle unter <a href="#/nachschlagen/gliederung">Nachschlagen → Gliederung</a> zeigt die Ebenen für jede Teilstreitkraft.</div>
   <h3>Die Großverbände</h3>
   <p>Das Heer hat vier Divisionen: zwei Panzerdivisionen (PzDiv), die 1. mit Stab in Oldenburg und die 10. in Veitshöchheim, zu der auch die Panzerbrigade 45 in Litauen gehört, dazu die Division Schnelle Kräfte (DSK) in Stadtallendorf mit Fallschirmjägern und dem Kommando Spezialkräfte (KSK) sowie seit 2025 die Heimatschutzdivision (HSchDiv) in Berlin. Die Marine führt ihre Schiffe und Boote in zwei Einsatzflottillen, in Kiel und in Wilhelmshaven.</p>
   <p>Über der Division endet die deutsche Gliederung. Die Divisionen führt das Kommando Heer in Strausberg, eine Führungsbehörde, kein Großverband. Korps gibt es nur noch multinational: Deutsche Truppen gehören etwa zum 1. Deutsch-Niederländischen Korps in Münster, zum Multinationalen Korps Nordost in Stettin und zum Eurokorps in Straßburg.</p>
@@ -1594,7 +1605,7 @@ const LESSONS=[
   <p>Zur Erinnerung die Ebenen aus der Lektion <a href="#/grundlagen/gliederung">Vom Trupp zur Division</a>: Teileinheit (Trupp bis Zug), Einheit (Kompanie, Batterie, Staffel), Verband (Bataillon und Regiment, in Luftwaffe und Marine auch das Geschwader) und Großverband (Brigade und Division).</p>
   <h3>Wie Truppenteile heißen</h3>
   <p>Im Heer setzt sich der Name aus Truppengattung, Ebene und Nummer zusammen: Jägerbataillon 292, Panzerbrigade 45, Artillerielehrbataillon 345. Der Zusatz „Lehr“ zeigt, dass der Verband die Schule seiner Truppengattung bei der Ausbildung unterstützt. Das Artillerielehrbataillon 345 liegt wie die Artillerieschule in Idar-Oberstein.</p>
-  <p>Die Einheiten innerhalb eines Bataillons sind durchnummeriert. Im Gespräch fällt oft nur die Zahl: „die Zweite“ ist die 2. Kompanie. In der Luftwaffe heißen die Verbände Geschwader, etwa das Taktische Luftwaffengeschwader 31 „Boelcke“ in Nörvenich, ihre Einheiten Staffeln. In der Marine zählt vor allem das Schiff oder Boot, etwa die Fregatte „Sachsen“.</p>
+  <p>Die Einheiten innerhalb eines Bataillons sind durchnummeriert. Im Gespräch fällt oft nur die Zahl: „die Zweite“ ist die 2. Kompanie. In der Luftwaffe heißen die Verbände meist Geschwader, etwa das Taktische Luftwaffengeschwader 31 „Boelcke“ in Nörvenich, ihre Einheiten Staffeln. In der Marine zählt vor allem das Schiff oder Boot, etwa die Fregatte „Sachsen“.</p>
   <h3>Kurzbezeichnungen lesen</h3>
   <p>In Schriftverkehr, Adressen und Lebensläufen stehen Truppenteile als Kurzbezeichnung. Ein Beispiel ist 1./ArtLehrBtl 345:</p>
   <ol class="ladder">
@@ -1833,7 +1844,7 @@ const boxOf=c=>store.box[c.id]||0;
 const setBox=(c,b)=>{store.box[c.id]=Math.max(0,Math.min(4,b));save()};
 
 /* ---------- Zustand ---------- */
-let glossQ='', lesson=null, mode='basics', topic='all', refTab='dg', hl='heer', last=null, cur=null, revealed=false, quiz=null;
+let glossQ='', lesson=null, mode='basics', topic='all', refTab='dg', hl='heer', glT='heer', last=null, cur=null, revealed=false, quiz=null;
 const pool=()=>topic==='all'?CARDS:CARDS.filter(c=>c.lesson===topic);
 const topicName=id=>LESSONS.find(l=>l.id===id).t;
 // Langform von Abkürzungen fürs Aufdecken der Lernkarten, das Quiz zeigt nur die Abkürzung
@@ -1930,7 +1941,8 @@ function renderQuiz(){
      ${done?`<div class="actions"><button class="btn primary" data-act="next">${quiz.i+1<quiz.qs.length?'Nächste Frage':'Ergebnis zeigen'}</button></div>${reportCard(q.c)}`:''}`;
 }
 const oaTag=' <abbr class="tag" title="Offizieranwärter">OA</abbr>';
-const insFig=(t,n,c=n)=>`<figure>${insignia(t+':'+n,52)}<figcaption>${esc(trenn(c))}</figcaption></figure>`;
+const OANAMES=new Set(OA.flatMap(o=>[o.h,o.m])); // eigene Dienstgrade der Offizieranwärter, in Tabelle und Abzeichen gleich gekennzeichnet
+const insFig=(t,n,c=n)=>`<figure${OANAMES.has(c)?' class="oa"':''}>${insignia(t+':'+n,52)}<figcaption>${esc(trenn(c))}${OANAMES.has(c)?oaTag:''}</figcaption></figure>`;
 /* Anwärterkennzeichen als Zusatz zum Dienstgrad, Heer/Luftwaffe und Marine */
 const ANWHL=[['Gefreiter+ua','Gefreiter UA'],['Stabsgefreiter+ua+mbl','Stabsgefreiter UA mbL'],['Gefreiter+fa','Gefreiter FA'],['Unteroffizier+fa','Unteroffizier FA'],['Gefreiter+silver','Gefreiter OA'],['Obergefreiter+silver','Obergefreiter OA']];
 const ANWM=[['Matrose+ua','Matrose MA'],['Gefreiter+ua','Gefreiter MA'],['Matrose+ba','Matrose BA'],['Gefreiter+ba','Gefreiter BA'],['Obermaat+ba','Obermaat BA'],['Gefreiter+star','Gefreiter OA']];
@@ -1938,6 +1950,7 @@ function insGrid(t){
   let h='';
   for(const [lg,subs] of INSGRP){
     h+=`<h3 class="lg">${lg}</h3>`;
+    if(lg==='Unteroffiziere') h+=`<p class="small"><strong>OA:</strong> Dienstgrad nur für Offizieranwärter, erklärt unter <a href="#/nachschlagen/abzeichen/anwaerter">Anwärter</a>.</p>`;
     for(const [g,a,b] of subs) h+=`${g!==lg?`<h4 class="dgg">${esc(g)}</h4>`:''}<div class="insgrid">${INS[t].slice(a,b).map(([n])=>insFig(t,n)).join('')}</div>`;
   }
   return h;
@@ -1951,6 +1964,24 @@ function setHl(t){ // Heer/Luftwaffe umschalten, ohne die Seite neu aufzubauen
   const s=document.getElementById('sangrid');if(s) s.innerHTML=sanGrid();
   const a=document.getElementById('anwgrid');if(a) a.innerHTML=anwGrid();
 }
+const GLTSK=[['heer','Heer'],['lw','Luftwaffe'],['mar','Marine']];
+const GLNOTE={
+  heer:'Die deutsche Gliederung endet bei der Division. Korps (XXX) gibt es nur noch multinational, etwa das 1. Deutsch-Niederländische Korps in Münster. Die Ebene darüber, die Armee (XXXX), hat die Bundeswehr nicht.',
+  lw:'Fliegende Verbände und Flugabwehrraketen gliedern sich in Geschwader, Gruppen und Staffeln. Der Objektschutz ist ein Regiment mit Bataillonen und Staffeln, die Grundausbildung hat Bataillone mit Kompanien. Das Wort Gruppe steht in der Luftwaffe für zwei Ebenen: die Teileinheit mit wenigen Soldaten und den Verband mit bis zu 1.000. Brigade und Division gibt es in der Luftwaffe heute nicht.',
+  mar:'Die Tabelle zeigt die Gliederung der Schiffe und Boote. An Land hat auch die Marine ein Bataillon, das Seebataillon, und Kompanien, etwa bei den Kampfschwimmern. Die Marineflieger haben Staffeln. Eine Division hat die Marine nicht.'};
+function glTable(){
+  const rows=GL.map(r=>[r,glT==='heer'?[r.e,r.n,r.f]:r[glT]]).filter(([,u])=>u);
+  return `<div class="scroll"><table class="fit gltab"><thead><tr><th>Symbol</th><th>Stärke</th><th>Bezeichnung</th><th>Führung (typisch)</th></tr></thead><tbody>
+    ${rows.map(([r,[e,n,f]])=>`<tr><td class="sym">${unitSym(r.s,44)}</td><td>${esc(n)}</td><td><strong>${esc(e)}</strong></td><td${f?'':' class="none"'}>${esc(f)||'–'}</td></tr>`).join('')}
+    </tbody></table></div>
+    <p class="small">Teileinheit: Trupp bis Zug. Einheit: Kompanie, Batterie, Staffel. Verband: ab Bataillon. Großverband: ab Brigade.</p>
+    <p class="small">${GLNOTE[glT]}</p>`;
+}
+function setGl(t){ // Teilstreitkraft der Gliederung umschalten, ohne die Seite neu aufzubauen
+  glT=t;
+  document.querySelectorAll('[data-gl]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gl===glT));
+  document.getElementById('gltab').innerHTML=glTable();
+}
 function renderRef(){
   const tabs=[['dg','Dienstgrade'],['abz','Abzeichen'],['gl','Gliederung'],['stab','Stäbe'],['beh','Begriffe']];
   let h=`<div class="seg" role="group" aria-label="Nachschlagen">${tabs.map(([k,n])=>`<button data-ref="${k}" aria-pressed="${refTab===k}">${n}</button>`).join('')}</div>`;
@@ -1958,7 +1989,7 @@ function renderRef(){
   if(refTab==='dg'){
     let rows='',g='';
     RANKS.flatMap(r=>[r,...OA.filter(o=>o.nach===r.h).map(o=>({...o,g:r.g,oa:1}))]).forEach(r=>{if(r.g!==g){g=r.g;rows+=`<tr class="grp"><td colspan="3">${esc(g)}</td></tr>`}
-      rows+=`<tr${r.oa?' class="oa"':''}><td>${esc(trenn(r.h))}${r.oa?oaTag:''}</td><td>${esc(trenn(r.m))}</td><td>${r.n}</td></tr>`});
+      rows+=`<tr${r.oa?' class="oa"':''}><td>${esc(trenn(r.h))}${r.oa?oaTag:''}</td><td>${esc(trenn(r.m))}${r.oa?oaTag:''}</td><td>${r.n}</td></tr>`});
     h+=`<div class="scroll"><table class="dgtab"><thead><tr><th>Heer, Luftwaffe</th><th>Marine</th><th>NATO</th></tr></thead><tbody>${rows}</tbody></table></div>
     <p class="small">OA: Dienstgrade nur für Offizieranwärter, jeweils ranggleich mit dem Dienstgrad darüber. Vorher führen Offizieranwärter ihren Mannschaftsdienstgrad mit dem Zusatz OA, etwa Gefreiter OA. Anwärter der anderen Laufbahnen haben keine eigenen Dienstgrade, nur einen Zusatz: UA (Unteroffizieranwärter) und FA (Feldwebelanwärter), in der Marine MA (Maatanwärter) und BA (Bootsmannanwärter), etwa Gefreiter UA. UA mbL heißt „mit bestandenem Lehrgang“. Die Kennzeichen stehen unter <a href="#/nachschlagen/abzeichen/anwaerter">Abzeichen → Anwärter</a>.</p>
     <p class="small">Sanitätsoffiziere: ${SAN.map(([e,s])=>`${s} (wie ${e})`).join(', ')}.</p>`;
@@ -1969,7 +2000,8 @@ function renderRef(){
       if(t==='hl') h+=hlSeg+`<div id="hlgrid">${hlGrid()}</div>`;else h+=insGrid(t);
     }
     h+=`<h2 id="anwaerter">Anwärter</h2>
-    <p class="small">Anwärter führen ihren Dienstgrad mit einem Zusatz, etwa Gefreiter OA, und tragen dazu ein Kennzeichen. Die Zeichnungen sind Beispiele: Dieselben Kennzeichen gibt es auch bei anderen Dienstgraden, etwa beim Obergefreiten UA. Fahnenjunker, Fähnrich und Oberfähnrich, in der Marine Seekadett, Fähnrich zur See und Oberfähnrich zur See, sind eigene Dienstgrade der Offizieranwärter. Sie stehen oben bei den Unteroffizieren.</p>
+    <p class="small">Anwärter tragen zum Dienstgradabzeichen ein zusätzliches Kennzeichen, etwa eine Kordel, einen Querbalken oder einen Stern. An den Dienstgrad wird ein Kürzel angehängt: Ein Gefreiter, der Offizieranwärter ist, heißt Gefreiter OA. Unten finden sich Beispiele aus Heer, Luftwaffe und Marine.</p>
+    <p class="small">Drei Dienstgrade der Unteroffiziere heißen bei Offizieranwärtern anders, der Rang bleibt gleich: Fahnenjunker statt Unteroffizier OA, Fähnrich statt Feldwebel OA und Oberfähnrich statt Hauptfeldwebel OA. In der Marine heißt es Seekadett statt Maat OA, Fähnrich zur See statt Bootsmann OA und Oberfähnrich zur See statt Hauptbootsmann OA. Oben bei den Unteroffizieren sind sie mit OA gekennzeichnet.</p>
     <h3 class="lg">Beispiele aus Heer und Luftwaffe</h3>
     <p class="small"><strong>UA:</strong> Unteroffizieranwärter. <strong>UA mbL:</strong> mit bestandenem Lehrgang. <strong>FA:</strong> Feldwebelanwärter, altgoldfarbene Kordel. <strong>OA:</strong> Offizieranwärter, silberfarbene Kordel.</p>
     ${hlSeg}<div class="insgrid" id="anwgrid">${anwGrid()}</div>
@@ -1994,11 +2026,7 @@ function renderRef(){
     </tbody></table></div>
     <p class="small">Das Barettabzeichen zeigt die genaue Truppengattung. Gebirgsjäger tragen die Bergmütze, der Militärmusikdienst trägt sein Abzeichen zu unterschiedlichen Barettfarben. Quelle: BMVg, Bekleidung und Uniformen der Bundeswehr (Stand April 2026).</p>`;
   } else if(refTab==='gl'){
-    h+=`<div class="scroll"><table><thead><tr><th></th><th>Heer</th><th>Stärke</th><th>Luftwaffe</th><th>Marine</th><th>Führung (typisch)</th></tr></thead><tbody>
-    ${GL.map(r=>`<tr><td class="sym">${unitSym(r.s,44)}</td><td><strong>${esc(r.e)}</strong></td><td>${esc(r.n)}</td><td>${esc(r.lw)}</td><td>${esc(r.mar)}</td><td>${esc(r.f)}</td></tr>`).join('')}
-    </tbody></table></div>
-    <p class="small">Teileinheit: Trupp bis Zug. Einheit: Kompanie, Batterie, Staffel. Verband: ab Bataillon. Großverband: ab Brigade.</p>
-    <p class="small">Die deutsche Gliederung endet bei der Division. Korps (XXX) gibt es nur noch multinational, etwa das 1. Deutsch-Niederländische Korps in Münster. Die Ebene darüber, die Armee (XXXX), hat die Bundeswehr nicht.</p>`;
+    h+=`<div class="seg sm" role="group" aria-label="Teilstreitkraft">${GLTSK.map(([k,n])=>`<button data-gl="${k}" aria-pressed="${glT===k}">${n}</button>`).join('')}</div><div id="gltab">${glTable()}</div>`;
   } else if(refTab==='stab'){
     h+=`<dl>${STAB.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
     <p class="small">Präfixe: ${PRE.map(([k,v])=>`${k} ${esc(v)}`).join('; ')}. Die Nummer bleibt gleich, der Buchstabe zeigt Ebene oder Teilstreitkraft: Ein Bataillon hat typischerweise S1 bis S6 (S3 dort inkl. Ausbildung), J1 bis J9 voll ausgeprägt gibt es in streitkräftegemeinsamen Stäben.</p>`;
@@ -2180,6 +2208,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.topic){closeSheet();if(t.dataset.topic===topic){cur=null;quiz=null}go(topicHash(mode,t.dataset.topic));return}
   if(t.dataset.jump){jumpTo=t.dataset.jump;const el=document.getElementById(t.dataset.jump);if(el){el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});history.replaceState(null,'',hashOf(mode,t.dataset.jump))}return}
   if(t.dataset.hl){setHl(t.dataset.hl);return}
+  if(t.dataset.gl){setGl(t.dataset.gl);return}
   if(t.dataset.ref){go('#/nachschlagen/'+slug(REFS,t.dataset.ref));return}
   if(t.dataset.opt!==undefined){const q=quiz.qs[quiz.i];q.chosen=+t.dataset.opt;const ok=q.opts[q.chosen]===q.c.a;
     if(ok){quiz.score++;setBox(q.c,boxOf(q.c)+1)}else setBox(q.c,0);render();return}
